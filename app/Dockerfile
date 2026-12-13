@@ -18,7 +18,7 @@ FROM ${BASE_IMAGE}
 LABEL org.opencontainers.image.title="iWGCNA Shiny application" \
       maintainer="Po Jung Huang <pjhuang@gap.cgu.edu.tw>"
 
-# App source, demo data, STRING and DAVID annotation files
+# App source, demo data and STRING interaction tables
 COPY iWGCNA/ /root/iWGCNA/
 
 # Data/ is where the app writes each analysis session (relative path in Server/2_preprocessing.R)

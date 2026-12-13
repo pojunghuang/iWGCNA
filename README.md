@@ -34,7 +34,7 @@ app/                       iWGCNA Shiny application        -> dockerpjhuang/iwgc
   Dockerfile
   Rprofile.site              shiny.port = 3838, shiny.host = 0.0.0.0
   fetch_app_data.sh          restores Demo/ and stringdb/ (not stored in git)
-  iWGCNA/                    app.R, UI/, Server/, www/, david_database/
+  iWGCNA/                    app.R, UI/, Server/, www/
     DATA_SHA256SUMS          checksums of Demo/ and stringdb/
 r_env/                     R environment (build context shared by both BLAS variants)
   Dockerfile.refblas         R 4.5.2 + reference BLAS     -> dockerpjhuang/iwgcna:refblas
@@ -159,7 +159,6 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 |---|---|---|---|
 | `app/iWGCNA/Demo/` | 3.4 GB | no | GSE15459 expression matrix and traits (GEO), precomputed demo results (`demo_*.RDS`) |
 | `app/iWGCNA/stringdb/` | 862 MB | no | STRING v11.5, v12.0 and v12.5 identifier maps and protein–protein interaction tables for 14 organisms (`<taxid>_<version>_map.RDS`, `<taxid>_<version>_<score>_ppi.RDS`) |
-| `app/iWGCNA/david_database/` | 4.5 MB | yes | DAVID annotation files (human, *T. vaginalis*) |
 | `app/iWGCNA/www/` | 3.1 MB | yes | images and styles of the web interface |
 
 `Demo/` and `stringdb/` are included in the `dockerpjhuang/iwgcna` image and are restored by `app/fetch_app_data.sh`; `app/iWGCNA/DATA_SHA256SUMS` lists their checksums.
@@ -187,7 +186,6 @@ The code in this repository is released under the [MIT licence](LICENSE). Data b
 - STRING (protein–protein interactions, enrichment): CC BY 4.0, <https://string-db.org>
 - GEO GSE15459 (demo data): <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15459>
 - ENCODE (benchmark input): ENCODE data use policy, <https://www.encodeproject.org/help/citing-encode/>
-- DAVID annotation files: DAVID terms of use, <https://davidbioinformatics.nih.gov>
 - KEGG (KEGG.db in the images): KEGG licence, <https://www.kegg.jp/kegg/legal.html>
 - TrichDB (org.Tvaginalis.eg.db): <https://trichdb.org>
 
