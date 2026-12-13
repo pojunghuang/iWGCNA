@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Benchmark outputs
+results/
+results_*/
+
+# Downloaded ENCODE files (rebuilt by scripts/build_input_matrix.sh)
+data/encode_raw/*
+!data/encode_raw/.gitkeep

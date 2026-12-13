@@ -1,0 +1,211 @@
+Processing: Arabidopsis_thaliana
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/3702.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 3442113 bytes (3.3 MB)
+==================================================
+downloaded 3.3 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/3702.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 1379185 bytes (1.3 MB)
+==================================================
+downloaded 1.3 MB
+
+Warning:  we couldn't map to STRING 4% of your identifiers
+Completed: Arabidopsis_thaliana
+Processing: Bos_taurus
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/9913.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 6138612 bytes (5.9 MB)
+==================================================
+downloaded 5.9 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/9913.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 1034463 bytes (1010 KB)
+==================================================
+downloaded 1010 KB
+
+Warning:  we couldn't map to STRING 6% of your identifiers
+Completed: Bos_taurus
+Processing: Caenorhabditis_elegans
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/6239.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 4800820 bytes (4.6 MB)
+==================================================
+downloaded 4.6 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/6239.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 602316 bytes (588 KB)
+==================================================
+downloaded 588 KB
+
+
+Completed: Caenorhabditis_elegans
+Processing: Danio_rerio
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/7955.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 7796222 bytes (7.4 MB)
+==================================================
+downloaded 7.4 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/7955.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 853626 bytes (833 KB)
+==================================================
+downloaded 833 KB
+
+Warning:  we couldn't map to STRING 5% of your identifiers
+Completed: Danio_rerio
+Processing: Drosophila_melanogaster
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/7227.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 4617999 bytes (4.4 MB)
+==================================================
+downloaded 4.4 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/7227.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 798367 bytes (779 KB)
+==================================================
+downloaded 779 KB
+
+
+Completed: Drosophila_melanogaster
+Processing: Glycine_max
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/3847.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 4100801 bytes (3.9 MB)
+==================================================
+downloaded 3.9 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/3847.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 859584 bytes (839 KB)
+==================================================
+downloaded 839 KB
+
+Warning:  we couldn't map to STRING 4% of your identifiers
+Completed: Glycine_max
+Processing: Mus_musculus
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/10090.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 11695521 bytes (11.2 MB)
+==================================================
+downloaded 11.2 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/10090.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 1922919 bytes (1.8 MB)
+==================================================
+downloaded 1.8 MB
+
+Warning:  we couldn't map to STRING 4% of your identifiers
+Completed: Mus_musculus
+Processing: Oryza_sativa
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/39947.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 2248066 bytes (2.1 MB)
+==================================================
+downloaded 2.1 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/39947.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 898537 bytes (877 KB)
+==================================================
+downloaded 877 KB
+
+
+Completed: Oryza_sativa
+Processing: Plasmodium_falciparum
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/36329.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 411991 bytes (402 KB)
+==================================================
+downloaded 402 KB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/36329.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 106902 bytes (104 KB)
+==================================================
+downloaded 104 KB
+
+Warning:  we couldn't map to STRING 8% of your identifiers
+Completed: Plasmodium_falciparum
+Processing: Rattus_norvegicus
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/10116.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 7206100 bytes (6.9 MB)
+==================================================
+downloaded 6.9 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/10116.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 1300525 bytes (1.2 MB)
+==================================================
+downloaded 1.2 MB
+
+Warning:  we couldn't map to STRING 2% of your identifiers
+Completed: Rattus_norvegicus
+Processing: Sus_scrofa
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/9823.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 6103656 bytes (5.8 MB)
+==================================================
+downloaded 5.8 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/9823.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 646112 bytes (630 KB)
+==================================================
+downloaded 630 KB
+
+Warning:  we couldn't map to STRING 24% of your identifiers
+Completed: Sus_scrofa
+Processing: Trichomonas_vaginalis
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/5722.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 3433262 bytes (3.3 MB)
+==================================================
+downloaded 3.3 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/5722.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 566866 bytes (553 KB)
+==================================================
+downloaded 553 KB
+
+
+Completed: Trichomonas_vaginalis
+Processing: Zea_mays
+trying URL 'https://stringdb-downloads.org/download/protein.aliases.v12.5/4577.protein.aliases.v12.5.txt.gz'
+Content type 'application/octet-stream' length 2736321 bytes (2.6 MB)
+==================================================
+downloaded 2.6 MB
+
+trying URL 'https://stringdb-downloads.org/download/protein.info.v12.5/4577.protein.info.v12.5.txt.gz'
+Content type 'application/octet-stream' length 805518 bytes (786 KB)
+==================================================
+downloaded 786 KB
+
+Warning:  we couldn't map to STRING 9% of your identifiers
+Completed: Zea_mays
+                 Species Taxon_ID Organism_group Input_genes Mapped_genes
+    Arabidopsis_thaliana     3702          Plant        1455         1394
+              Bos_taurus     9913         Mammal          63           59
+  Caenorhabditis_elegans     6239       Nematode          35           35
+             Danio_rerio     7955           Fish        2787         2645
+ Drosophila_melanogaster     7227         Insect         125          125
+             Glycine_max     3847          Plant        1289         1233
+            Mus_musculus    10090         Mammal          45           43
+            Oryza_sativa    39947          Plant         115          115
+   Plasmodium_falciparum    36329        Protist         690          633
+       Rattus_norvegicus    10116         Mammal         244          239
+              Sus_scrofa     9823         Mammal         189          142
+   Trichomonas_vaginalis     5722        Protist          50           50
+                Zea_mays     4577          Plant        1045          946
+ Mapping_rate STRING_proteins Significant_GO_BP Significant_GO_MF
+        95.81            1397                61                18
+        93.65              59                75                11
+       100.00              35                12                11
+        94.90            2645                 9                 5
+       100.00             125               110                29
+        95.66            1178               139                70
+        95.56              45               108                23
+       100.00             115                10                 4
+        91.74             633                 0                 0
+        97.95             239                66                21
+        75.13             141                20                 1
+       100.00              43                16                 9
+        90.53             946                71                34
+ Significant_GO_CC Significant_GO_terms Significant_KEGG_pathways Status
+                43                  122                        16     ok
+                 3                   89                        12     ok
+                14                   37                         0     ok
+                10                   24                         0     ok
+                23                  162                         2     ok
+                87                  296                        14     ok
+                14                  145                         9     ok
+                30                   44                         5     ok
+                 0                    0                         0     ok
+                49                  136                         6     ok
+                 2                   23                         2     ok
+                11                   36                         1     ok
+                 5                  110                         4     ok

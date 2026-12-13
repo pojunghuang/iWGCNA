@@ -1,0 +1,6 @@
+date: 2026-12-13T14:15:22+08:00
+image: dockerpjhuang/iwgcna:openblas_py
+image_id: sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7
+image_digest: dockerpjhuang/iwgcna@sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7
+docker: 29.5.2
+host: Linux 5.14.0-570.58.1.el9_6.x86_64 x86_64

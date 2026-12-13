@@ -1,0 +1,59 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/dockerpjhuang/iwgcna:openblas_py
+#4 DONE 0.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 89B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 ...
+
+#7 [1/4] FROM docker.io/dockerpjhuang/iwgcna:openblas_py@sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7
+#7 resolve docker.io/dockerpjhuang/iwgcna:openblas_py@sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7 0.1s done
+#7 DONE 0.2s
+
+#6 [internal] load build context
+#6 transferring context: 619.09MB 5.0s
+#6 transferring context: 1.26GB 10.1s
+#6 transferring context: 1.85GB 15.1s
+#6 transferring context: 2.45GB 20.2s
+#6 transferring context: 3.04GB 25.3s
+#6 transferring context: 3.64GB 30.3s
+#6 transferring context: 4.26GB 35.3s
+#6 transferring context: 4.53GB 37.4s done
+#6 DONE 37.4s
+
+#8 [2/4] COPY iWGCNA/ /root/iWGCNA/
+#8 DONE 44.2s
+
+#9 [3/4] RUN mkdir -p /root/iWGCNA/Data && rm -f /root/iWGCNA/Data/.gitkeep
+#9 DONE 5.5s
+
+#10 [4/4] COPY Rprofile.site /usr/lib/R/etc/
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 365.5s done
+#11 exporting manifest sha256:e68e0ed50d18a6596ffa36f12ad5d8b5eebadc91e89d241c27714477ac3ecc87
+#11 exporting manifest sha256:e68e0ed50d18a6596ffa36f12ad5d8b5eebadc91e89d241c27714477ac3ecc87 done
+#11 exporting config sha256:34ed8744d268eb21aec1a26d3495da1a0d410b0bb0da59022806e4e992d50647 done
+#11 exporting attestation manifest sha256:927edb77711ead6d30ebe139c2e3398787c36f95e6c2442282707e8a6b3bb9ef done
+#11 exporting manifest list sha256:a64c8df56811b9bce9b672aab09b460c251376ec470857966de3d9d6393a3d9e done
+#11 naming to docker.io/dockerpjhuang/iwgcna:latest done
+#11 unpacking to docker.io/dockerpjhuang/iwgcna:latest
+#11 unpacking to docker.io/dockerpjhuang/iwgcna:latest 24.1s done
+#11 DONE 389.9s

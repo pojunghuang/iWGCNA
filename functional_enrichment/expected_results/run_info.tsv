@@ -1,0 +1,7 @@
+timestamp	2026-12-13T06:18:43+0000
+string_version	12.5
+string_api	https://version-12-5.string-db.org
+score_threshold	400
+fdr_threshold	0.05
+stringdb_version	2.22.0
+r_version	R version 4.5.2 (2025-10-31)

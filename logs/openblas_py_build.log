@@ -1,0 +1,105 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.96kB done
+#1 DONE 0.2s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.9s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/iwgcna/base_openblas:v20261205
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 46B done
+#5 DONE 0.1s
+
+#6 [1/6] FROM docker.io/iwgcna/base_openblas:v20261205
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 2.15kB done
+#7 DONE 0.2s
+
+#8 [3/6] COPY requirements.lock /opt/pywgcna-check/requirements.lock
+#8 CACHED
+
+#9 [2/6] RUN apt-get update  && apt-get -o Acquire::Retries=10 install -y --no-install-recommends       python3-venv=3.13.9-3       python3-pip=26.0.1+dfsg-1       python3-numpy=1:2.3.5+ds-3       python3-scipy=1.16.3-4       python3-pandas=2.3.3+dfsg-3       python3-sklearn=1.8.0+dfsg-3       python3-statsmodels=0.14.6+dfsg-1       python3-matplotlib=3.10.7+dfsg1-3       python3-seaborn=0.13.2-6       python3-networkx=3.4.2-4       python3-requests=2.32.5+dfsg-1       python3-psutil=7.1.0-1  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/6] RUN python3 -m venv --system-site-packages /opt/pywgcna  && /opt/pywgcna/bin/pip install --no-cache-dir --no-deps -r /opt/pywgcna-check/requirements.lock  && /opt/pywgcna/bin/pip check
+#10 CACHED
+
+#11 [5/6] COPY verify_pywgcna.py /opt/pywgcna-check/verify_pywgcna.py
+#11 DONE 0.3s
+
+#12 [6/6] RUN python /opt/pywgcna-check/verify_pywgcna.py  && Rscript /opt/iwgcna/verify_env.R
+#12 3.211 versions: {'numpy': '2.3.5', 'pandas': '2.3.3', 'PyWGCNA': '2.2.1'}
+#12 3.211 BLAS: openblas 0.3.31 /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.31.so
+#12 3.211 [1m[94mPre-processing...[0m
+#12 3.211 	Detecting genes and samples with too many missing values...
+#12 3.235 	Done pre-processing..
+#12 3.235 
+#12 3.235 [1m[94mRun WGCNA...[0m
+#12 3.235 [96mpickSoftThreshold: calculating connectivity for given powers...[0m
+#12 3.235 will use block size  700
+#12 3.557    Power SFT.R.sq     slope truncated R.sq   mean(k) median(k)    max(k)
+#12 3.557 0      6  0.15745 -1.903444       0.227365  1.974679  1.950284  7.160488
+#12 3.557 [92mNo power detected to have scale free network!
+#12 3.557 Found the best given power which is 6.[0m
+#12 3.557 [96mcalculating adjacency matrix ...[0m
+#12 3.557 	Done..
+#12 3.557 
+#12 3.557 [96mcalculating TOM similarity matrix ...[0m
+#12 3.557 	Done..
+#12 3.557 
+#12 3.557 [96mGoing through the merge tree...[0m
+#12 3.557 ..cutHeight not given, setting it to 0.999  ===>  99% of the (truncated) height range in dendro.
+#12 4.982 	Done..
+#12 4.982 
+#12 4.982 [96mCalculating 4 module eigengenes in given set...[0m
+#12 4.982 	Done..
+#12 4.982 
+#12 4.982 mergeCloseModules: Merging modules whose distance is less than 0.2
+#12 4.982 fixDataStructure: data is not a Dictionary: converting it into one.
+#12 4.982 multiSetMEs: Calculating module MEs.
+#12 4.982   Working on set 1 ...
+#12 5.073 [96mCalculating 4 module eigengenes in given set...[0m
+#12 5.073 	Done..
+#12 5.073 
+#12 5.073 multiSetMEs: Calculating module MEs.
+#12 5.073   Working on set 1 ...
+#12 5.155 [96mCalculating 3 module eigengenes in given set...[0m
+#12 5.155 	Done..
+#12 5.155 
+#12 5.155   Calculating new MEs...
+#12 5.155 multiSetMEs: Calculating module MEs.
+#12 5.155   Working on set 1 ...
+#12 5.307 [96mCalculating 3 module eigengenes in given set...[0m
+#12 5.307 	Done..
+#12 5.307 
+#12 5.307 [96mCalculating 3 module eigengenes in given set...[0m
+#12 5.307 	Done..
+#12 5.307 
+#12 5.307 fixDataStructure: data is not a Dictionary: converting it into one.
+#12 5.307 orderMEs: order not given, calculating using given set 0
+#12 5.310 	Done running WGCNA..
+#12 5.310 
+#12 5.310 modules found: {'black': 450, 'darkgrey': 180, 'silver': 70}
+#12 5.310 PyWGCNA environment OK
+#12 6.238 R version 4.5.2 (2025-10-31) 
+#12 6.238 BLAS:    /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+#12 6.238 LAPACK:  /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.31.so 
+#12 6.238 Packages checked: 375, mismatched/missing: 0
+#12 6.239 Environment OK
+#12 DONE 6.4s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.5s done
+#13 writing image sha256:b5cb8667c1c470a2344dc04937e535b7fcc87fd32840264db956279846a62dc9 0.0s done
+#13 naming to docker.io/iwgcna/base_openblas_py:v20261205 0.0s done
+#13 DONE 0.7s

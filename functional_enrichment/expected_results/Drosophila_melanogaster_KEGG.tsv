@@ -1,0 +1,3 @@
+category	term	number_of_genes	number_of_genes_in_background	ncbiTaxonId	inputGenes	preferredNames	p_value	fdr	description
+KEGG	dme04350	5	48	7227	7227.FBpp0078721,7227.FBpp0087922,7227.FBpp0099971,7227.FBpp0300982,7227.FBpp0303260	tkv,Cul1,SkpA,sax,put	6.71e-5	0.0105	TGF-beta signaling pathway
+KEGG	dme05100	4	43	7227	7227.FBpp0076342,7227.FBpp0076897,7227.FBpp0099871,7227.FBpp0297440	Cbl,Sep1,Pax,Cortactin	5.8e-4	0.0452	Bacterial invasion of epithelial cells

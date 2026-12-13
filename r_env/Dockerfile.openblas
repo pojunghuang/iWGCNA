@@ -1,0 +1,102 @@
+# syntax=docker/dockerfile:1
+#
+# Reproducible build of the iWGCNA base environment
+# (environment matching image iwgcna:v20261205: R 4.5.2, 391 R packages)
+#
+#   - R 4.5.2 (Rocker r-base, Debian testing/sid)
+#   - OpenBLAS 0.3.31 (pthread) as BLAS/LAPACK
+#   - 372 R packages: CRAN + Bioconductor 3.22 + GitHub (pinned by renv.lock)
+#     + 3 locally provided packages in ./local_pkgs
+#
+# OpenBLAS variant (the reference-BLAS variant is Dockerfile.refblas). This image is the
+# parent of dockerpjhuang/iwgcna:openblas_py (../openblas_py) and is not published on its own.
+#
+# Build (from this folder):
+#   docker build -f Dockerfile.openblas -t dockerpjhuang/iwgcna:openblas .
+# Check:
+#   docker run --rm dockerpjhuang/iwgcna:openblas Rscript /opt/iwgcna/verify_env.R
+
+FROM r-base:4.5.2@sha256:c84d2d97cb9c4d895b219d83a5fd480302a6ad0d2fd449f3cda7978583909a02
+
+LABEL org.opencontainers.image.title="iWGCNA base environment (R 4.5.2 + OpenBLAS)"
+
+# Debian snapshot date used for every apt install (keeps system libraries fixed over time)
+ARG DEBIAN_SNAPSHOT=20260331T000000Z
+# CRAN snapshot used only to install renv itself (renv 1.3.1, same version that wrote renv.lock)
+ARG RENV_REPO=https://packagemanager.posit.co/cran/2026-12-06
+# Parallel compilation of R packages
+ARG MAKE_JOBS=16
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LC_ALL=en_US.UTF-8 \
+    LANG=en_US.UTF-8
+
+# ---------------------------------------------------------------------------
+# 1. Pin apt sources to snapshot.debian.org
+# ---------------------------------------------------------------------------
+RUN sed -i \
+      -e "s|http://deb.debian.org/debian-security|http://snapshot.debian.org/archive/debian-security/${DEBIAN_SNAPSHOT}|" \
+      -e "s|http://deb.debian.org/debian|http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}|" \
+      /etc/apt/sources.list.d/debian.sources \
+ && echo "deb http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT} sid main" \
+      > /etc/apt/sources.list.d/debian-unstable.list \
+ && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99snapshot \
+ && echo 'Acquire::Retries "5";' >> /etc/apt/apt.conf.d/99snapshot
+
+# ---------------------------------------------------------------------------
+# 2. System libraries needed to compile the R packages
+#    + OpenBLAS (pthread) selected as the system BLAS/LAPACK
+# ---------------------------------------------------------------------------
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      build-essential cmake gfortran curl \
+      libcurl4-openssl-dev libssl-dev libxml2-dev \
+      libfreetype-dev libharfbuzz-dev libfribidi-dev \
+      libpng-dev libtiff5-dev libjpeg-dev \
+      libcairo2-dev libfontconfig1-dev libxt-dev \
+      libnlopt-dev libuv1-dev \
+      libopenblas-dev \
+ && update-alternatives --set libblas.so.3-x86_64-linux-gnu \
+      /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 \
+ && update-alternatives --set liblapack.so.3-x86_64-linux-gnu \
+      /usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3 \
+ && rm -rf /var/lib/apt/lists/*
+
+# ---------------------------------------------------------------------------
+# 3. R packages from CRAN / Bioconductor 3.22 / GitHub, exact versions via renv
+# ---------------------------------------------------------------------------
+ENV RENV_CONFIG_PPM_ENABLED=FALSE \
+    RENV_CONFIG_CACHE_ENABLED=FALSE \
+    RENV_CONFIG_INSTALL_VERBOSE=TRUE \
+    RENV_CONFIG_INSTALL_TRANSACTIONAL=FALSE \
+    RENV_CONFIG_INSTALL_JOBS=1 \
+    MAKEFLAGS=-j${MAKE_JOBS}
+
+COPY renv.lock install_r_packages.R /opt/iwgcna/
+
+RUN mkdir -p /opt/renv-lib \
+ && Rscript -e "install.packages('renv', lib = '/opt/renv-lib', repos = '${RENV_REPO}')" \
+ && cd /opt/iwgcna \
+ && Rscript /opt/iwgcna/install_r_packages.R \
+ && rm -rf /opt/iwgcna/renv /opt/iwgcna/.Rprofile /tmp/Rtmp* /tmp/downloaded_packages /root/.cache/R/renv
+
+# ---------------------------------------------------------------------------
+# 4. Packages that are not available from any public repository
+#      ClusterGVis 0.1.4          - GitHub release tarball (junjunlab/ClusterGVis, MIT)
+#      KEGG.db 1.0                - built with createKEGGdb (KEGG snapshot 2025-11-07)
+#      org.Tvaginalis.eg.db 0.1   - custom OrgDb for Trichomonas vaginalis (TvDB release 68)
+# ---------------------------------------------------------------------------
+COPY local_pkgs/ /tmp/local_pkgs/
+RUN R CMD INSTALL -l /usr/local/lib/R/site-library \
+      /tmp/local_pkgs/ClusterGVis_0.1.4.tar.gz \
+      /tmp/local_pkgs/KEGG.db_1.0.tar.gz \
+      /tmp/local_pkgs/org.Tvaginalis.eg.db_0.1.tar.gz \
+ && rm -rf /tmp/local_pkgs
+
+# ---------------------------------------------------------------------------
+# 5. Verify the environment (fails the build if anything is missing)
+# ---------------------------------------------------------------------------
+COPY verify_env_openblas.R /opt/iwgcna/verify_env.R
+RUN Rscript /opt/iwgcna/verify_env.R
+
+CMD ["bash"]

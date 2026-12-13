@@ -1,0 +1,5 @@
+*.log
+.git
+**/.Rhistory
+**/.RData
+**/.Rproj.user

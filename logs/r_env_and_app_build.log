@@ -1,0 +1,1409 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 4.92kB done
+#1 DONE 0.4s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 ...
+
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/r-base:4.5.2@sha256:c84d2d97cb9c4d895b219d83a5fd480302a6ad0d2fd449f3cda7978583909a02
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 51B done
+#6 DONE 0.4s
+
+#7 [1/9] FROM docker.io/library/r-base:4.5.2@sha256:c84d2d97cb9c4d895b219d83a5fd480302a6ad0d2fd449f3cda7978583909a02
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 30.36MB 0.4s done
+#8 DONE 0.8s
+
+#9 [6/9] COPY local_pkgs/ /tmp/local_pkgs/
+#9 CACHED
+
+#10 [8/9] COPY verify_env.R /opt/iwgcna/verify_env.R
+#10 CACHED
+
+#11 [4/9] COPY renv.lock install_r_packages.R /opt/iwgcna/
+#11 CACHED
+
+#12 [5/9] RUN mkdir -p /opt/renv-lib  && Rscript -e "install.packages('renv', lib = '/opt/renv-lib', repos = 'https://packagemanager.posit.co/cran/2026-12-06')"  && cd /opt/iwgcna  && Rscript /opt/iwgcna/install_r_packages.R  && rm -rf /opt/iwgcna/renv /opt/iwgcna/.Rprofile /tmp/Rtmp* /tmp/downloaded_packages /root/.cache/R/renv
+#12 CACHED
+
+#13 [7/9] RUN R CMD INSTALL -l /usr/local/lib/R/site-library       /tmp/local_pkgs/ClusterGVis_0.1.4.tar.gz       /tmp/local_pkgs/KEGG.db_1.0.tar.gz       /tmp/local_pkgs/org.Tvaginalis.eg.db_0.1.tar.gz  && rm -rf /tmp/local_pkgs
+#13 CACHED
+
+#14 [2/9] RUN sed -i       -e "s|http://deb.debian.org/debian-security|http://snapshot.debian.org/archive/debian-security/20260331T000000Z|"       -e "s|http://deb.debian.org/debian|http://snapshot.debian.org/archive/debian/20260331T000000Z|"       /etc/apt/sources.list.d/debian.sources  && echo "deb http://snapshot.debian.org/archive/debian/20260331T000000Z sid main"       > /etc/apt/sources.list.d/debian-unstable.list  && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99snapshot  && echo 'Acquire::Retries "5";' >> /etc/apt/apt.conf.d/99snapshot
+#14 CACHED
+
+#15 [3/9] RUN apt-get update  && apt-get install -y --no-install-recommends       build-essential cmake gfortran curl       libcurl4-openssl-dev libssl-dev libxml2-dev       libfreetype-dev libharfbuzz-dev libfribidi-dev       libpng-dev libtiff5-dev libjpeg-dev       libcairo2-dev libfontconfig1-dev libxt-dev       libnlopt-dev libuv1-dev       libblas3 libblas-dev liblapack3 liblapack-dev  && apt-get purge -y 'libopenblas*'  && update-alternatives --set libblas.so.3-x86_64-linux-gnu       /usr/lib/x86_64-linux-gnu/blas/libblas.so.3  && update-alternatives --set liblapack.so.3-x86_64-linux-gnu       /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3  && rm -rf /var/lib/apt/lists/*
+#15 CACHED
+
+#16 [9/9] RUN Rscript /opt/iwgcna/verify_env.R
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 writing image sha256:f3872a3d3aab27f9ec58842dec16616bfd85f6a595e3fb50b28ffec26b4f2edd 0.0s done
+#17 naming to docker.io/iwgcna/base_refblas:v20261205 0.0s done
+#17 DONE 0.2s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 701B done
+#1 DONE 0.4s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/iwgcna/base_refblas:v20261205
+#4 DONE 0.0s
+
+#5 [context app] load .dockerignore
+#5 transferring app:
+#5 transferring app: 2B done
+#5 DONE 0.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 2B done
+#6 DONE 0.4s
+
+#7 [stage-0 1/3] FROM docker.io/iwgcna/base_refblas:v20261205
+#7 ...
+
+#8 [internal] load build context
+#8 transferring context: 103B done
+#8 DONE 1.2s
+
+#9 [context app] load from client
+#9 ...
+
+#7 [stage-0 1/3] FROM docker.io/iwgcna/base_refblas:v20261205
+#7 DONE 2.7s
+
+#9 [context app] load from client
+#9 transferring app: 263.39MB 3.8s
+#9 transferring app: 612.46MB 8.8s
+#9 transferring app: 959.54MB 13.8s
+#9 transferring app: 1.31GB 18.9s
+#9 transferring app: 1.67GB 23.9s
+#9 transferring app: 2.03GB 28.9s
+#9 transferring app: 2.40GB 33.9s
+#9 transferring app: 2.77GB 39.0s
+#9 transferring app: 3.13GB 44.0s
+#9 transferring app: 3.50GB 49.0s
+#9 transferring app: 3.86GB 54.1s
+#9 transferring app: 4.23GB 59.2s
+#9 transferring app: 4.53GB 63.3s done
+#9 DONE 63.9s
+
+#10 [stage-0 2/3] COPY --from=app . /root/iWGCNA
+#10 DONE 28.7s
+
+#11 [stage-0 3/3] COPY Rprofile.site /usr/lib/R/etc/
+#11 DONE 3.6s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 48.9s done
+#12 writing image sha256:971eb6bf86aec943a53579665ae347e4ffb56d9efb61dd1e2970a3e7c6f9683d 0.0s done
+#12 naming to docker.io/library/iwgcna:v20261205-refblas 0.1s done
+#12 DONE 49.1s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 4.73kB done
+#1 DONE 0.5s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.9s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/r-base:4.5.2@sha256:c84d2d97cb9c4d895b219d83a5fd480302a6ad0d2fd449f3cda7978583909a02
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 51B done
+#5 DONE 0.4s
+
+#6 [1/9] FROM docker.io/library/r-base:4.5.2@sha256:c84d2d97cb9c4d895b219d83a5fd480302a6ad0d2fd449f3cda7978583909a02
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 30.36MB 0.4s done
+#7 DONE 0.8s
+
+#8 [2/9] RUN sed -i       -e "s|http://deb.debian.org/debian-security|http://snapshot.debian.org/archive/debian-security/20260331T000000Z|"       -e "s|http://deb.debian.org/debian|http://snapshot.debian.org/archive/debian/20260331T000000Z|"       /etc/apt/sources.list.d/debian.sources  && echo "deb http://snapshot.debian.org/archive/debian/20260331T000000Z sid main"       > /etc/apt/sources.list.d/debian-unstable.list  && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99snapshot  && echo 'Acquire::Retries "5";' >> /etc/apt/apt.conf.d/99snapshot
+#8 CACHED
+
+#9 [3/9] RUN apt-get update  && apt-get install -y --no-install-recommends       build-essential cmake gfortran curl       libcurl4-openssl-dev libssl-dev libxml2-dev       libfreetype-dev libharfbuzz-dev libfribidi-dev       libpng-dev libtiff5-dev libjpeg-dev       libcairo2-dev libfontconfig1-dev libxt-dev       libnlopt-dev libuv1-dev       libopenblas-dev  && update-alternatives --set libblas.so.3-x86_64-linux-gnu       /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3  && update-alternatives --set liblapack.so.3-x86_64-linux-gnu       /usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/9] COPY renv.lock install_r_packages.R /opt/iwgcna/
+#10 DONE 0.5s
+
+#11 [5/9] RUN mkdir -p /opt/renv-lib  && Rscript -e "install.packages('renv', lib = '/opt/renv-lib', repos = 'https://packagemanager.posit.co/cran/2026-12-06')"  && cd /opt/iwgcna  && Rscript /opt/iwgcna/install_r_packages.R  && rm -rf /opt/iwgcna/renv /opt/iwgcna/.Rprofile /tmp/Rtmp* /tmp/downloaded_packages /root/.cache/R/renv
+#11 3.949 trying URL 'https://packagemanager.posit.co/cran/2026-12-06/src/contrib/renv_1.3.1.tar.gz'
+#11 5.676 Content type 'binary/octet-stream' length 1563989 bytes (1.5 MB)
+#11 5.676 ==================================================
+#11 6.016 downloaded 1.5 MB
+#11 6.016 
+#11 6.902 * installing *source* package ‘renv’ ...
+#11 6.902 ** this is package ‘renv’ version ‘1.3.1’
+#11 6.929 ** package ‘renv’ successfully unpacked and MD5 sums checked
+#11 6.929 ** using staged installation
+#11 6.950 ** R
+#11 7.106 ** inst
+#11 7.118 ** byte-compile and prepare package for lazy loading
+#11 21.87 ** libs
+#11 21.87 using C compiler: ‘gcc (Debian 15.2.0-14) 15.2.0’
+#11 21.87 gcc -I"/usr/share/R/include" -DNDEBUG       -fpic  -g -O2 -ffile-prefix-map=/build/reproducible-path/r-base-4.5.2=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -c renv.c -o renv.o
+#11 21.87 gcc -shared -L/usr/lib/R/lib -Wl,-z,relro -o renv.so renv.o -L/usr/lib/R/lib -lR
+#11 21.87 ** help
+#11 22.09 *** installing help indices
+#11 22.29 *** copying figures
+#11 22.29 ** building package indices
+#11 22.67 ** installing vignettes
+#11 22.68 ** testing if installed package can be loaded from temporary location
+#11 23.12 ** checking absolute paths in shared objects and dynamic libraries
+#11 23.13 ** testing if installed package can be loaded from final location
+#11 23.88 ** testing if installed package keeps a record of temporary installation path
+#11 23.89 * DONE (renv)
+#11 23.95 
+#11 23.95 The downloaded source packages are in
+#11 23.95 	‘/tmp/RtmpUCxjXd/downloaded_packages’
+#11 24.35 
+#11 24.35 Attaching package: ‘renv’
+#11 24.35 
+#11 24.35 The following objects are masked from ‘package:stats’:
+#11 24.35 
+#11 24.35     embed, update
+#11 24.35 
+#11 24.35 The following objects are masked from ‘package:utils’:
+#11 24.35 
+#11 24.35     history, upgrade
+#11 24.35 
+#11 24.35 The following objects are masked from ‘package:base’:
+#11 24.35 
+#11 24.35     autoload, load, remove, use
+#11 24.35 
+#11 28.24 [?25l[?25hThe following package(s) will be updated:
+#11 33.34 
+#11 33.34 # Bioconductor ---------------------------------------------------------------
+#11 33.34 - GO.db                  [* -> 3.22.0]
+#11 33.34 - org.At.tair.db         [* -> 3.22.0]
+#11 33.34 - org.Ce.eg.db           [* -> 3.22.0]
+#11 33.34 - org.Dm.eg.db           [* -> 3.22.0]
+#11 33.34 - org.Dr.eg.db           [* -> 3.22.0]
+#11 33.34 - org.Hs.eg.db           [* -> 3.22.0]
+#11 33.34 - org.Mm.eg.db           [* -> 3.22.0]
+#11 33.34 - org.Pf.plasmo.db       [* -> 3.22.0]
+#11 33.34 - org.Rn.eg.db           [* -> 3.22.0]
+#11 33.34 - org.Sc.sgd.db          [* -> 3.22.0]
+#11 33.34 
+#11 33.34 # Bioconductor 3.22 ----------------------------------------------------------
+#11 33.34 - AnnotationDbi          [* -> 1.72.0]
+#11 33.34 - Biobase                [* -> 2.70.0]
+#11 33.34 - BiocGenerics           [* -> 0.56.0]
+#11 33.34 - BiocParallel           [* -> 1.44.0]
+#11 33.34 - BiocVersion            [* -> 3.22.0]
+#11 33.34 - Biostrings             [* -> 2.78.0]
+#11 33.34 - clusterProfiler        [* -> 4.18.4]
+#11 33.34 - ComplexHeatmap         [* -> 2.26.1]
+#11 33.34 - DelayedArray           [* -> 0.36.0]
+#11 33.34 - DESeq2                 [* -> 1.50.2]
+#11 33.34 - DOSE                   [* -> 4.4.0]
+#11 33.34 - edgeR                  [* -> 4.8.2]
+#11 33.34 - enrichplot             [* -> 1.30.5]
+#11 33.34 - fgsea                  [* -> 1.36.2]
+#11 33.34 - GenomicRanges          [* -> 1.62.1]
+#11 33.34 - GEOquery               [* -> 2.78.0]
+#11 33.34 - ggtree                 [* -> 4.0.5]
+#11 33.34 - GOSemSim               [* -> 2.36.0]
+#11 33.34 - impute                 [* -> 1.84.0]
+#11 33.34 - IRanges                [* -> 2.44.0]
+#11 33.34 - KEGGREST               [* -> 1.50.0]
+#11 33.34 - limma                  [* -> 3.66.0]
+#11 33.34 - MatrixGenerics         [* -> 1.22.0]
+#11 33.34 - preprocessCore         [* -> 1.72.0]
+#11 33.34 - qvalue                 [* -> 2.42.0]
+#11 33.34 - S4Arrays               [* -> 1.10.1]
+#11 33.34 - S4Vectors              [* -> 0.48.0]
+#11 33.34 - Seqinfo                [* -> 1.0.0]
+#11 33.34 - SingleCellExperiment   [* -> 1.32.0]
+#11 33.34 - SparseArray            [* -> 1.10.10]
+#11 33.34 - STRINGdb               [* -> 2.22.0]
+#11 33.34 - SummarizedExperiment   [* -> 1.40.0]
+#11 33.34 - treeio                 [* -> 1.34.0]
+#11 33.34 - XVector                [* -> 0.50.0]
+#11 33.34 
+#11 33.34 # CRAN -----------------------------------------------------------------------
+#11 33.34 - Matrix                 [1.7-4 -> 1.7-5]
+#11 33.34 - nlme                   [3.1-168 -> 3.1-169]
+#11 33.34 - rpart                  [4.1.24 -> 4.1.27]
+#11 33.34 - abind                  [* -> 1.4-8]
+#11 33.34 - ape                    [* -> 5.8-1]
+#11 33.34 - aplot                  [* -> 0.2.9]
+#11 33.34 - AsioHeaders            [* -> 1.30.2-1]
+#11 33.34 - askpass                [* -> 1.2.1]
+#11 33.34 - backports              [* -> 1.5.0]
+#11 33.34 - base64enc              [* -> 0.1-6]
+#11 33.34 - BH                     [* -> 1.90.0-1]
+#11 33.34 - bit                    [* -> 4.6.0]
+#11 33.34 - bit64                  [* -> 4.6.0-1]
+#11 33.34 - bitops                 [* -> 1.0-9]
+#11 33.34 - blob                   [* -> 1.3.0]
+#11 33.34 - brew                   [* -> 1.0-10]
+#11 33.34 - brio                   [* -> 1.1.5]
+#11 33.34 - broom                  [* -> 1.0.12]
+#11 33.34 - bs4Dash                [* -> 2.3.5]
+#11 33.34 - bslib                  [* -> 0.10.0]
+#11 33.34 - cachem                 [* -> 1.1.0]
+#11 33.34 - callr                  [* -> 3.7.6]
+#11 33.34 - car                    [* -> 3.1-5]
+#11 33.34 - carData                [* -> 3.0-6]
+#11 33.34 - caTools                [* -> 1.18.3]
+#11 33.34 - cellranger             [* -> 1.1.0]
+#11 33.34 - checkmate              [* -> 2.3.4]
+#11 33.34 - chromote               [* -> 0.5.1]
+#11 33.34 - chron                  [* -> 2.3-62]
+#11 33.34 - circlize               [* -> 0.4.17]
+#11 33.34 - cli                    [* -> 3.6.5]
+#11 33.34 - clipr                  [* -> 0.8.0]
+#11 33.34 - clue                   [* -> 0.3-68]
+#11 33.34 - colorRamp2             [* -> 0.1.0]
+#11 33.34 - colorRamps             [* -> 2.3.4]
+#11 33.34 - colorspace             [* -> 2.1-2]
+#11 33.34 - commonmark             [* -> 2.0.0]
+#11 33.34 - confintr               [* -> 1.0.2]
+#11 33.34 - conflicted             [* -> 1.2.0]
+#11 33.34 - corrplot               [* -> 0.95]
+#11 33.34 - cowplot                [* -> 1.2.0]
+#11 33.34 - cpp11                  [* -> 0.5.3]
+#11 33.34 - crayon                 [* -> 1.5.3]
+#11 33.34 - credentials            [* -> 2.0.3]
+#11 33.34 - crosstalk              [* -> 1.2.2]
+#11 33.34 - curl                   [* -> 7.0.0]
+#11 33.34 - dashboardthemes        [* -> 1.1.6]
+#11 33.34 - data.table             [* -> 1.18.2.1]
+#11 33.34 - DBI                    [* -> 1.3.0]
+#11 33.34 - dbplyr                 [* -> 2.5.2]
+#11 33.34 - dendextend             [* -> 1.19.1]
+#11 33.34 - Deriv                  [* -> 4.2.0]
+#11 33.34 - desc                   [* -> 1.4.3]
+#11 33.34 - devtools               [* -> 2.5.0]
+#11 33.34 - diffobj                [* -> 0.3.6]
+#11 33.34 - digest                 [* -> 0.6.39]
+#11 33.34 - doBy                   [* -> 4.7.1]
+#11 33.34 - doParallel             [* -> 1.0.17]
+#11 33.34 - downlit                [* -> 0.4.5]
+#11 33.34 - dplyr                  [* -> 1.2.0]
+#11 33.34 - DT                     [* -> 0.34.0]
+#11 33.34 - dtplyr                 [* -> 1.3.3]
+#11 33.34 - dynamicTreeCut         [* -> 1.63-1]
+#11 33.34 - e1071                  [* -> 1.7-17]
+#11 33.34 - ellipse                [* -> 0.5.0]
+#11 33.34 - ellipsis               [* -> 0.3.2]
+#11 33.34 - emmeans                [* -> 2.0.2]
+#11 33.34 - estimability           [* -> 1.5.1]
+#11 33.34 - evaluate               [* -> 1.0.5]
+#11 33.34 - factoextra             [* -> 2.0.0]
+#11 33.34 - FactoMineR             [* -> 2.13]
+#11 33.34 - fansi                  [* -> 1.0.7]
+#11 33.34 - farver                 [* -> 2.1.2]
+#11 33.34 - fastcluster            [* -> 1.3.0]
+#11 33.34 - fastDummies            [* -> 1.7.5]
+#11 33.34 - fastmap                [* -> 1.2.0]
+#11 33.34 - fastmatch              [* -> 1.1-8]
+#11 33.34 - flashClust             [* -> 1.1-4]
+#11 33.34 - fontawesome            [* -> 0.5.3]
+#11 33.34 - fontBitstreamVera      [* -> 0.1.1]
+#11 33.34 - fontLiberation         [* -> 0.1.0]
+#11 33.34 - fontquiver             [* -> 0.2.1]
+#11 33.34 - forcats                [* -> 1.0.1]
+#11 33.34 - foreach                [* -> 1.5.2]
+#11 33.34 - forecast               [* -> 9.0.2]
+#11 33.34 - formatR                [* -> 1.14]
+#11 33.34 - Formula                [* -> 1.2-5]
+#11 33.34 - fracdiff               [* -> 1.5-3]
+#11 33.34 - fresh                  [* -> 0.2.2]
+#11 33.34 - fs                     [* -> 2.0.1]
+#11 33.34 - futile.logger          [* -> 1.4.9]
+#11 33.34 - futile.options         [* -> 1.0.1]
+#11 33.34 - gargle                 [* -> 1.6.1]
+#11 33.34 - gdtools                [* -> 0.5.0]
+#11 33.34 - generics               [* -> 0.1.4]
+#11 33.34 - gert                   [* -> 2.3.1]
+#11 33.34 - GetoptLong             [* -> 1.1.0]
+#11 33.34 - ggdendro               [* -> 0.2.0]
+#11 33.34 - ggforce                [* -> 0.5.0]
+#11 33.34 - ggfun                  [* -> 0.2.0]
+#11 33.34 - ggiraph                [* -> 0.9.6]
+#11 33.34 - ggnewscale             [* -> 0.5.2]
+#11 33.34 - ggplot2                [* -> 4.0.2]
+#11 33.34 - ggplotify              [* -> 0.1.3]
+#11 33.34 - ggpmisc                [* -> 0.7.0]
+#11 33.34 - ggpp                   [* -> 0.6.0]
+#11 33.34 - ggprism                [* -> 1.0.7]
+#11 33.34 - ggpubr                 [* -> 0.6.3]
+#11 33.34 - ggraph                 [* -> 2.2.2]
+#11 33.34 - ggrepel                [* -> 0.9.8]
+#11 33.34 - ggsci                  [* -> 4.2.0]
+#11 33.34 - ggsignif               [* -> 0.6.4]
+#11 33.34 - ggtangle               [* -> 0.1.1]
+#11 33.34 - gh                     [* -> 1.5.0]
+#11 33.34 - gitcreds               [* -> 0.1.2]
+#11 33.34 - GlobalOptions          [* -> 0.1.3]
+#11 33.34 - glue                   [* -> 1.8.0]
+#11 33.34 - googledrive            [* -> 2.1.2]
+#11 33.34 - googlesheets4          [* -> 1.1.2]
+#11 33.34 - gplots                 [* -> 3.3.0]
+#11 33.34 - graphlayouts           [* -> 1.2.3]
+#11 33.34 - gridExtra              [* -> 2.3]
+#11 33.34 - gridGraphics           [* -> 0.5-1]
+#11 33.34 - gson                   [* -> 0.1.0]
+#11 33.34 - gsubfn                 [* -> 0.7]
+#11 33.34 - gtable                 [* -> 0.3.6]
+#11 33.34 - gtools                 [* -> 3.9.5]
+#11 33.34 - hash                   [* -> 2.2.6.4]
+#11 33.34 - haven                  [* -> 2.5.5]
+#11 33.34 - highr                  [* -> 0.12]
+#11 33.34 - Hmisc                  [* -> 5.2-5]
+#11 33.34 - hms                    [* -> 1.1.4]
+#11 33.34 - htmlTable              [* -> 2.4.3]
+#11 33.34 - htmltools              [* -> 0.5.9]
+#11 33.34 - htmlwidgets            [* -> 1.6.4]
+#11 33.34 - httpuv                 [* -> 1.6.17]
+#11 33.34 - httr                   [* -> 1.4.8]
+#11 33.34 - httr2                  [* -> 1.2.2]
+#11 33.34 - ids                    [* -> 1.0.1]
+#11 33.34 - igraph                 [* -> 2.2.2]
+#11 33.34 - ini                    [* -> 0.3.1]
+#11 33.34 - isoband                [* -> 0.3.0]
+#11 33.34 - iterators              [* -> 1.0.14]
+#11 33.34 - jquerylib              [* -> 0.1.4]
+#11 33.34 - jsonlite               [* -> 2.0.0]
+#11 33.34 - kernlab                [* -> 0.9-33]
+#11 33.34 - knitr                  [* -> 1.51]
+#11 33.34 - labeling               [* -> 0.4.3]
+#11 33.34 - lambda.r               [* -> 1.2.4]
+#11 33.34 - later                  [* -> 1.4.8]
+#11 33.34 - lazyeval               [* -> 0.2.2]
+#11 33.34 - leaps                  [* -> 3.2]
+#11 33.34 - lifecycle              [* -> 1.0.5]
+#11 33.34 - lme4                   [* -> 2.0-1]
+#11 33.34 - lmodel2                [* -> 1.7-4]
+#11 33.34 - lmtest                 [* -> 0.9-40]
+#11 33.34 - locfit                 [* -> 1.5-9.12]
+#11 33.34 - lubridate              [* -> 1.9.5]
+#11 33.34 - magrittr               [* -> 2.0.4]
+#11 33.34 - MatrixModels           [* -> 0.5-4]
+#11 33.34 - matrixStats            [* -> 1.5.0]
+#11 33.34 - memoise                [* -> 2.0.1]
+#11 33.34 - microbenchmark         [* -> 1.5.0]
+#11 33.34 - mime                   [* -> 0.13]
+#11 33.34 - miniUI                 [* -> 0.1.2]
+#11 33.34 - minqa                  [* -> 1.2.8]
+#11 33.34 - mixtools               [* -> 2.0.0.1]
+#11 33.34 - modelr                 [* -> 0.1.11]
+#11 33.34 - multcomp               [* -> 1.4-30]
+#11 33.34 - multcompView           [* -> 0.1-11]
+#11 33.34 - mvtnorm                [* -> 1.3-6]
+#11 33.34 - nloptr                 [* -> 2.2.1]
+#11 33.34 - numDeriv               [* -> 2016.8-1.1]
+#11 33.34 - openssl                [* -> 2.3.5]
+#11 33.34 - otel                   [* -> 0.2.0]
+#11 33.34 - pak                    [* -> 0.9.2]
+#11 33.34 - patchwork              [* -> 1.3.2]
+#11 33.34 - pbkrtest               [* -> 0.5.5]
+#11 33.34 - pillar                 [* -> 1.11.1]
+#11 33.34 - pkgbuild               [* -> 1.4.8]
+#11 33.34 - pkgconfig              [* -> 2.0.3]
+#11 33.34 - pkgdown                [* -> 2.2.0]
+#11 33.34 - pkgload                [* -> 1.5.0]
+#11 33.34 - plogr                  [* -> 0.2.0]
+#11 33.34 - plotly                 [* -> 4.12.0]
+#11 33.34 - plotrix                [* -> 3.8-14]
+#11 33.34 - plyr                   [* -> 1.8.9]
+#11 33.34 - png                    [* -> 0.1-9]
+#11 33.34 - polyclip               [* -> 1.10-7]
+#11 33.34 - polynom                [* -> 1.4-1]
+#11 33.34 - praise                 [* -> 1.0.0]
+#11 33.34 - prettyunits            [* -> 1.2.0]
+#11 33.34 - processx               [* -> 3.8.6]
+#11 33.34 - profvis                [* -> 0.4.0]
+#11 33.34 - progress               [* -> 1.2.3]
+#11 33.34 - promises               [* -> 1.5.0]
+#11 33.34 - proto                  [* -> 1.0.0]
+#11 33.34 - proxy                  [* -> 0.4-29]
+#11 33.34 - ps                     [* -> 1.9.2]
+#11 33.34 - purrr                  [* -> 1.2.1]
+#11 33.34 - quadprog               [* -> 1.5-8]
+#11 33.34 - quantmod               [* -> 0.4.28]
+#11 33.34 - quantreg               [* -> 6.1]
+#11 33.34 - R.methodsS3            [* -> 1.8.2]
+#11 33.34 - R.oo                   [* -> 1.27.1]
+#11 33.34 - R.utils                [* -> 2.13.0]
+#11 33.34 - R6                     [* -> 2.6.1]
+#11 33.34 - ragg                   [* -> 1.5.2]
+#11 33.34 - rappdirs               [* -> 0.3.4]
+#11 33.34 - rbibutils              [* -> 2.4.1]
+#11 33.34 - rcmdcheck              [* -> 1.4.0]
+#11 33.34 - RColorBrewer           [* -> 1.1-3]
+#11 33.34 - Rcpp                   [* -> 1.1.1]
+#11 33.34 - RcppArmadillo          [* -> 15.2.4-1]
+#11 33.34 - RcppEigen              [* -> 0.3.4.0.2]
+#11 33.34 - Rdpack                 [* -> 2.6.6]
+#11 33.34 - reactable              [* -> 0.4.5]
+#11 33.34 - reactR                 [* -> 0.6.1]
+#11 33.34 - readr                  [* -> 2.2.0]
+#11 33.34 - readxl                 [* -> 1.4.5]
+#11 33.34 - reformulas             [* -> 0.4.4]
+#11 33.34 - rematch                [* -> 2.0.0]
+#11 33.34 - rematch2               [* -> 2.1.2]
+#11 33.34 - remotes                [* -> 2.5.0]
+#11 33.34 - rentrez                [* -> 1.2.4]
+#11 33.34 - reprex                 [* -> 2.1.1]
+#11 33.34 - reshape2               [* -> 1.4.5]
+#11 33.34 - rjson                  [* -> 0.2.23]
+#11 33.34 - rlang                  [* -> 1.1.7]
+#11 33.34 - rmarkdown              [* -> 2.31]
+#11 33.34 - roxygen2               [* -> 7.3.3]
+#11 33.34 - rprojroot              [* -> 2.1.1]
+#11 33.34 - RSQLite                [* -> 2.4.6]
+#11 33.34 - rstatix                [* -> 0.7.3]
+#11 33.34 - rstudioapi             [* -> 0.18.0]
+#11 33.34 - rversions              [* -> 3.0.0]
+#11 33.34 - rvest                  [* -> 1.0.5]
+#11 33.34 - S7                     [* -> 0.2.1]
+#11 33.34 - sandwich               [* -> 3.1-1]
+#11 33.34 - sass                   [* -> 0.4.10]
+#11 33.34 - scales                 [* -> 1.4.0]
+#11 33.34 - scatterpie             [* -> 0.2.6]
+#11 33.34 - scatterplot3d          [* -> 0.3-45]
+#11 33.34 - segmented              [* -> 2.2-1]
+#11 33.34 - selectr                [* -> 0.5-1]
+#11 33.34 - sessioninfo            [* -> 1.2.3]
+#11 33.34 - shape                  [* -> 1.4.6.1]
+#11 33.34 - shiny                  [* -> 1.13.0]
+#11 33.34 - shinyalert             [* -> 3.1.0]
+#11 33.34 - shinydashboard         [* -> 0.7.3]
+#11 33.34 - shinyjqui              [* -> 0.4.1]
+#11 33.34 - shinyjs                [* -> 2.1.1]
+#11 33.34 - shinyscreenshot        [* -> 0.2.1]
+#11 33.34 - shinythemes            [* -> 1.2.0]
+#11 33.34 - shinyWidgets           [* -> 0.9.1]
+#11 33.34 - snow                   [* -> 0.4-4]
+#11 33.34 - sourcetools            [* -> 0.1.7-2]
+#11 33.34 - SparseM                [* -> 1.84-2]
+#11 33.34 - splus2R                [* -> 1.3-5]
+#11 33.34 - sqldf                  [* -> 0.4-12]
+#11 33.34 - statmod                [* -> 1.5.1]
+#11 33.34 - stringi                [* -> 1.8.7]
+#11 33.34 - stringr                [* -> 1.6.0]
+#11 33.34 - sys                    [* -> 3.4.3]
+#11 33.34 - systemfonts            [* -> 1.3.2]
+#11 33.34 - testthat               [* -> 3.3.2]
+#11 33.34 - textshaping            [* -> 1.0.5]
+#11 33.34 - TH.data                [* -> 1.1-5]
+#11 33.34 - tibble                 [* -> 3.3.1]
+#11 33.34 - tidydr                 [* -> 0.0.6]
+#11 33.34 - tidygraph              [* -> 1.3.1]
+#11 33.34 - tidyr                  [* -> 1.3.2]
+#11 33.34 - tidyselect             [* -> 1.2.1]
+#11 33.34 - tidytree               [* -> 0.4.7]
+#11 33.34 - tidyverse              [* -> 2.0.0]
+#11 33.34 - timechange             [* -> 0.4.0]
+#11 33.34 - timeDate               [* -> 4052.112]
+#11 33.34 - tinytex                [* -> 0.59]
+#11 33.34 - tippy                  [* -> 0.1.0]
+#11 33.34 - tseries                [* -> 0.10-61]
+#11 33.34 - TTR                    [* -> 0.24.4]
+#11 33.34 - tweenr                 [* -> 2.0.3]
+#11 33.34 - tzdb                   [* -> 0.5.0]
+#11 33.34 - urca                   [* -> 1.3-4]
+#11 33.34 - urlchecker             [* -> 1.0.1]
+#11 33.34 - usethis                [* -> 3.2.1]
+#11 33.34 - utf8                   [* -> 1.2.6]
+#11 33.34 - uuid                   [* -> 1.2-2]
+#11 33.34 - vctrs                  [* -> 0.7.2]
+#11 33.34 - viridis                [* -> 0.6.5]
+#11 33.34 - viridisLite            [* -> 0.4.3]
+#11 33.34 - visNetwork             [* -> 2.1.4]
+#11 33.34 - vroom                  [* -> 1.7.1]
+#11 33.34 - waiter                 [* -> 0.2.5.1]
+#11 33.34 - waldo                  [* -> 0.6.2]
+#11 33.34 - webshot2               [* -> 0.1.2]
+#11 33.34 - websocket              [* -> 1.4.4]
+#11 33.34 - WGCNA                  [* -> 1.74]
+#11 33.34 - whisker                [* -> 0.4.1]
+#11 33.34 - withr                  [* -> 3.0.2]
+#11 33.34 - writexl                [* -> 1.5.4]
+#11 33.34 - xfun                   [* -> 0.57]
+#11 33.34 - XML                    [* -> 3.99-0.23]
+#11 33.34 - xml2                   [* -> 1.5.2]
+#11 33.34 - xopen                  [* -> 1.0.1]
+#11 33.34 - xtable                 [* -> 1.8-8]
+#11 33.34 - xts                    [* -> 0.14.2]
+#11 33.34 - yaml                   [* -> 2.3.12]
+#11 33.34 - yulab.utils            [* -> 0.2.4]
+#11 33.34 - zip                    [* -> 2.3.3]
+#11 33.34 - zoo                    [* -> 1.8-15]
+#11 33.34 
+#11 33.34 # GitHub ---------------------------------------------------------------------
+#11 33.34 - createKEGGdb           [* -> YuLab-SMU/createKEGGdb]
+#11 33.34 - reactablefmtr          [* -> kcuilla/reactablefmtr]
+#11 33.34 - ShinyWGCNA             [* -> ShinyWGCNA=ShawnWx2019/WGCNAShinyFun]
+#11 33.34 - summaryBox             [* -> deepanshu88/summaryBox]
+#11 33.34 
+#11 35.84 - Querying repositories for available source packages ... Done!
+#11 50.34 - GitHub authentication credentials are not available.
+#11 50.34 - Please set GITHUB_PAT, or ensure the 'gitcreds' package is installed.
+#11 50.34 - See https://usethis.r-lib.org/articles/git-credentials.html for more details.
+#11 124.5 # Downloading packages -------------------------------------------------------
+#11 127.8 [?25l  (0/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m brio 1.1.5                               [13 kB in 0.23s]
+#11 128.4   (1/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m prettyunits 1.2.0                        [97 kB in 0.23s]
+#11 128.4   (2/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m R6 2.6.1                                 [65 kB in 0.24s]
+#11 128.4   (3/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m pillar 1.11.1                            [410 kB in 0.27s]
+#11 128.4   (4/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m yulab.utils 0.2.4                        [34 kB in 0.55s]
+#11 128.7   (5/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m httr 1.4.8                               [114 kB in 0.63s]
+#11 128.8   (6/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m selectr 0.5-1                            [55 kB in 0.64s]
+#11 128.8   (7/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m TTR 0.24.4                               [319 kB in 0.65s]
+#11 128.8   (8/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m segmented 2.2-1                          [323 kB in 0.48s]
+#11 128.9   (9/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                       [32m✔[0m dashboardthemes 1.1.6                    [37 kB in 0.52s]
+#11 128.9   (10/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                      [32m✔[0m mime 0.13                                [22 kB in 0.79s]
+#11 128.9   (11/358) Downloading: org.At.tair.db, pak, xts, DBI, ...                                                                                                      [32m✔[0m DBI 1.3.0                                [745 kB in 1.1s]
+#11 129.3   (12/358) Downloading: org.At.tair.db, pak, xts, bslib, ...                                                                                                    [32m✔[0m ggplotify 0.1.3                          [118 kB in 1.2s]
+#11 129.3   (13/358) Downloading: org.At.tair.db, pak, xts, bslib, ...                                                                                                    [32m✔[0m reactable 0.4.5                          [981 kB in 0.62s]
+#11 129.3   (14/358) Downloading: org.At.tair.db, pak, xts, bslib, ...                                                                                                    [32m✔[0m xts 0.14.2                               [877 kB in 1.4s]
+#11 129.6   (15/358) Downloading: org.At.tair.db, pak, bslib, BiocParallel, ...                                                                                           [32m✔[0m colorRamps 2.3.4                         [4 kB in 0.76s]
+#11 129.6   (16/358) Downloading: org.At.tair.db, pak, bslib, BiocParallel, ...                                                                                           [32m✔[0m rprojroot 2.1.1                          [60 kB in 1.4s]
+#11 130.3   (17/358) Downloading: org.At.tair.db, pak, bslib, BiocParallel, ...                                                                                           [32m✔[0m bslib 0.10.0                             [5.8 MB in 2.5s]
+#11 130.7   (18/358) Downloading: org.At.tair.db, pak, BiocParallel, gitcreds, ...                                                                                        [32m✔[0m praise 1.0.0                             [6 kB in 1.3s]
+#11 130.7   (19/358) Downloading: org.At.tair.db, pak, BiocParallel, gitcreds, ...                                                                                        [32m✔[0m gitcreds 0.1.2                           [63 kB in 2.5s]
+#11 130.9   (20/358) Downloading: org.At.tair.db, pak, BiocParallel, edgeR, ...                                                                                           [32m✔[0m S7 0.2.1                                 [184 kB in 1.6s]
+#11 130.9   (21/358) Downloading: org.At.tair.db, pak, BiocParallel, edgeR, ...                                                                                           [32m✔[0m edgeR 4.8.2                              [3.1 MB in 2.7s]
+#11 131.2   (22/358) Downloading: org.At.tair.db, pak, BiocParallel, viridis, ...                                                                                         [32m✔[0m limma 3.66.0                             [2.9 MB in 1.9s]
+#11 131.2   (23/358) Downloading: org.At.tair.db, pak, BiocParallel, viridis, ...                                                                                         [32m✔[0m BiocParallel 1.44.0                      [1.1 MB in 3.1s]
+#11 131.2   (24/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m GlobalOptions 0.1.3                      [315 kB in 2.3s]
+#11 131.9   (25/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m htmltools 0.5.9                          [135 kB in 1.3s]
+#11 131.9   (26/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m caTools 1.18.3                           [66 kB in 1.6s]
+#11 131.9   (27/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m polyclip 1.10-7                          [80 kB in 1.3s]
+#11 131.9   (28/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m lambda.r 1.2.4                           [26 kB in 1.4s]
+#11 132.3   (29/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m Hmisc 5.2-5                              [905 kB in 3.5s]
+#11 132.3   (30/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m rematch 2.0.0                            [5 kB in 1.1s]
+#11 132.3   (31/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m e1071 1.7-17                             [318 kB in 1.4s]
+#11 132.6   (32/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m rbibutils 2.4.1                          [1.2 MB in 3.0s]
+#11 132.6   (33/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m ggpubr 0.6.3                             [1.7 MB in 3.7s]
+#11 132.6   (34/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m fansi 1.0.7                              [686 kB in 1.8s]
+#11 132.6   (35/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m remotes 2.5.0                            [164 kB in 0.71s]
+#11 132.6   (36/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m commonmark 2.0.0                         [147 kB in 0.7s]
+#11 132.6   (37/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m ggrepel 0.9.8                            [152 kB in 0.81s]
+#11 133.1   (38/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m rcmdcheck 1.4.0                          [74 kB in 0.8s]
+#11 133.1   (39/358) Downloading: org.At.tair.db, pak, viridis, org.Sc.sgd.db, ...                                                                                        [32m✔[0m viridis 0.6.5                            [3.0 MB in 4.5s]
+#11 133.3   (40/358) Downloading: org.At.tair.db, pak, org.Sc.sgd.db, googledrive, ...                                                                                    [32m✔[0m car 3.1-5                                [379 kB in 0.99s]
+#11 133.3   (41/358) Downloading: org.At.tair.db, pak, org.Sc.sgd.db, googledrive, ...                                                                                    [32m✔[0m googledrive 2.1.2                        [1.6 MB in 2.3s]
+#11 133.5   (42/358) Downloading: org.At.tair.db, pak, org.Sc.sgd.db, factoextra, ...                                                                                     [32m✔[0m forcats 1.0.1                            [295 kB in 0.84s]
+#11 133.5   (43/358) Downloading: org.At.tair.db, pak, org.Sc.sgd.db, factoextra, ...                                                                                     [32m✔[0m scatterplot3d 0.3-45                     [485 kB in 0.84s]
+#11 133.5   (44/358) Downloading: org.At.tair.db, pak, org.Sc.sgd.db, factoextra, ...                                                                                     [32m✔[0m pak 0.9.2                                [3.3 MB in 5.5s]
+#11 133.7   (45/358) Downloading: org.At.tair.db, org.Sc.sgd.db, factoextra, createKEGGdb,                                                                                [32m✔[0m rpart 4.1.27                             [624 kB in 1.1s]
+#11 133.7   (46/358) Downloading: org.At.tair.db, org.Sc.sgd.db, factoextra, createKEGGdb,                                                                                [32m✔[0m scatterpie 0.2.6                         [119 kB in 0.71s]
+#11 133.8   (47/358) Downloading: org.At.tair.db, org.Sc.sgd.db, factoextra, createKEGGdb,                                                                                [32m✔[0m tidyselect 1.2.1                         [104 kB in 0.52s]
+#11 133.8   (48/358) Downloading: org.At.tair.db, org.Sc.sgd.db, factoextra, createKEGGdb,                                                                                [32m✔[0m factoextra 2.0.0                         [1.4 MB in 2.0s]
+#11 134.0   (49/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, ComplexHeat                                                                                [32m✔[0m utf8 1.2.6                               [244 kB in 0.51s]
+#11 134.0   (50/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, ComplexHeat                                                                                [32m✔[0m clue 0.3-68                              [745 kB in 0.9s]
+#11 134.0   (51/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, ComplexHeat                                                                                [32m✔[0m downlit 0.4.5                            [37 kB in 0.53s]
+#11 134.0   (52/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, ComplexHeat                                                                                [32m✔[0m clusterProfiler 4.18.4                   [377 kB in 1.5s]
+#11 134.1   (53/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, ComplexHeat                                                                                [32m✔[0m ComplexHeatmap 2.26.1                    [1.5 MB in 1.5s]
+#11 134.1   (54/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, fgsea, ...                                                                                 [32m✔[0m credentials 2.0.3                        [283 kB in 0.43s]
+#11 134.2   (55/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, fgsea, ...                                                                                 [32m✔[0m rvest 1.0.5                              [122 kB in 0.23s]
+#11 134.2   (56/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, fgsea, ...                                                                                 [32m✔[0m sessioninfo 1.2.3                        [176 kB in 0.67s]
+#11 134.3   (57/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, fgsea, ...                                                                                 [32m✔[0m RColorBrewer 1.1-3                       [12 kB in 0.46s]
+#11 134.5   (58/358) Downloading: org.At.tair.db, org.Sc.sgd.db, createKEGGdb, fgsea, ...                                                                                 [32m✔[0m createKEGGdb 0.0.3                       [26 kB in 2.7s]
+#11 134.6   (59/358) Downloading: org.At.tair.db, org.Sc.sgd.db, fgsea, RSQLite, ...                                                                                      [32m✔[0m uuid 1.2-2                               [81 kB in 0.76s]
+#11 134.9   (60/358) Downloading: org.At.tair.db, org.Sc.sgd.db, fgsea, RSQLite, ...                                                                                      [32m✔[0m cowplot 1.2.0                            [1.6 MB in 2.0s]
+#11 135.4   (61/358) Downloading: org.At.tair.db, org.Sc.sgd.db, fgsea, RSQLite, ...                                                                                      [32m✔[0m org.Sc.sgd.db 3.22.0                     [14.7 MB in 6.8s]
+#11 135.6   (62/358) Downloading: org.At.tair.db, fgsea, RSQLite, gridExtra, ...                                                                                          [32m✔[0m fgsea 1.36.2                             [6.2 MB in 3.1s]
+#11 135.7   (63/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m treeio 1.34.0                            [702 kB in 0.65s]
+#11 136.4   (64/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m tidyverse 2.0.0                          [705 kB in 2.7s]
+#11 136.6   (65/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m tinytex 0.59                             [37 kB in 2.7s]
+#11 136.9   (66/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m lazyeval 0.2.2                           [83 kB in 2.5s]
+#11 136.9   (67/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m gh 1.5.0                                 [46 kB in 2.8s]
+#11 136.9   (68/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m R.oo 1.27.1                              [384 kB in 3.8s]
+#11 137.8   (69/358) Downloading: org.At.tair.db, RSQLite, gridExtra, fs, ...                                                                                             [32m✔[0m org.At.tair.db 3.22.0                    [40.8 MB in 10s]
+#11 138.2   (70/358) Downloading: RSQLite, gridExtra, fs, mixtools, ...                                                                                                   [32m✔[0m gridExtra 2.3                            [1.1 MB in 4.4s]
+#11 138.2   (71/358) Downloading: RSQLite, fs, mixtools, sass, ...                                                                                                        [32m✔[0m scales 1.4.0                             [329 kB in 3.6s]
+#11 138.2   (72/358) Downloading: RSQLite, fs, mixtools, sass, ...                                                                                                        [32m✔[0m mixtools 2.0.0.1                         [702 kB in 4.1s]
+#11 138.3   (73/358) Downloading: RSQLite, fs, sass, carData, ...                                                                                                         [32m✔[0m ellipse 0.5.0                            [160 kB in 2.7s]
+#11 138.3   (74/358) Downloading: RSQLite, fs, sass, carData, ...                                                                                                         [32m✔[0m gsubfn 0.7                               [311 kB in 3.0s]
+#11 138.4   (75/358) Downloading: RSQLite, fs, sass, carData, ...                                                                                                         [32m✔[0m bitops 1.0-9                             [11 kB in 1.6s]
+#11 138.5   (76/358) Downloading: RSQLite, fs, sass, carData, ...                                                                                                         [32m✔[0m fs 2.0.1                                 [1.5 MB in 4.7s]
+#11 138.5   (77/358) Downloading: RSQLite, sass, carData, R.utils, ...                                                                                                    [32m✔[0m R.utils 2.13.0                           [367 kB in 2.2s]
+#11 138.6   (78/358) Downloading: RSQLite, sass, carData, doBy, ...                                                                                                       [32m✔[0m R.methodsS3 1.8.2                        [24 kB in 0.75s]
+#11 138.6   (79/358) Downloading: RSQLite, sass, carData, doBy, ...                                                                                                       [32m✔[0m profvis 0.4.0                            [301 kB in 1.7s]
+#11 138.6   (80/358) Downloading: RSQLite, sass, carData, doBy, ...                                                                                                       [32m✔[0m cpp11 0.5.3                              [302 kB in 1.7s]
+#11 138.6   (81/358) Downloading: RSQLite, sass, carData, doBy, ...                                                                                                       [32m✔[0m labeling 0.4.3                           [10 kB in 0.39s]
+#11 138.6   (82/358) Downloading: RSQLite, sass, carData, doBy, ...                                                                                                       [32m✔[0m KEGGREST 1.50.0                          [240 kB in 0.4s]
+#11 138.6   (83/358) Downloading: RSQLite, sass, carData, doBy, ...                                                                                                       [32m✔[0m carData 3.0-6                            [996 kB in 3.8s]
+#11 138.7   (84/358) Downloading: RSQLite, sass, doBy, proto, ...                                                                                                         [32m✔[0m DelayedArray 0.36.0                      [816 kB in 0.78s]
+#11 139.4   (85/358) Downloading: RSQLite, sass, doBy, proto, ...                                                                                                         [32m✔[0m proto 1.0.0                              [541 kB in 1.5s]
+#11 139.7   (86/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m shape 1.4.6.1                            [646 kB in 1.4s]
+#11 139.7   (87/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m SingleCellExperiment 1.32.0              [988 kB in 0.6s]
+#11 140.0   (88/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m locfit 1.5-9.12                          [207 kB in 1.5s]
+#11 140.0   (89/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m ini 0.3.1                                [3 kB in 1.8s]
+#11 140.4   (90/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m STRINGdb 2.22.0                          [10.4 MB in 2.1s]
+#11 140.5   (91/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m processx 3.8.6                           [165 kB in 1.9s]
+#11 140.6   (92/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m modelr 0.1.11                            [121 kB in 1.3s]
+#11 141.0   (93/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m generics 0.1.4                           [47 kB in 1.1s]
+#11 141.1   (94/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m zoo 1.8-15                               [806 kB in 2.6s]
+#11 141.1   (95/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m multcomp 1.4-30                          [689 kB in 2.5s]
+#11 141.1   (96/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m dplyr 1.2.0                              [922 kB in 2.7s]
+#11 141.2   (97/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m evaluate 1.0.5                           [39 kB in 0.7s]
+#11 141.3   (98/358) Downloading: RSQLite, sass, doBy, promises, ...                                                                                                      [32m✔[0m sass 0.4.10                              [3.0 MB in 6.9s]
+#11 141.4   (99/358) Downloading: RSQLite, doBy, promises, ape, ...                                                                                                       [32m✔[0m shinythemes 1.2.0                        [972 kB in 1.4s]
+#11 141.8   (100/358) Downloading: RSQLite, doBy, promises, ape, ...                                                                                                      [32m✔[0m tippy 0.1.0                              [30 kB in 0.68s]
+#11 141.8   (101/358) Downloading: RSQLite, doBy, promises, ape, ...                                                                                                      [32m✔[0m fastcluster 1.3.0                        [203 kB in 0.68s]
+#11 141.8   (102/358) Downloading: RSQLite, doBy, promises, ape, ...                                                                                                      [32m✔[0m ape 5.8-1                                [1.4 MB in 3.1s]
+#11 141.8   (103/358) Downloading: RSQLite, doBy, promises, shiny, ...                                                                                                    [32m✔[0m rlang 1.1.7                              [770 kB in 2.1s]
+#11 141.8   (104/358) Downloading: RSQLite, doBy, promises, shiny, ...                                                                                                    [32m✔[0m RSQLite 2.4.6                            [4.4 MB in 8.6s]
+#11 141.9   (105/358) Downloading: doBy, promises, shiny, bs4Dash, ...                                                                                                    [32m✔[0m httr2 1.2.2                              [277 kB in 0.85s]
+#11 141.9   (106/358) Downloading: doBy, promises, shiny, bs4Dash, ...                                                                                                    [32m✔[0m websocket 1.4.4                          [202 kB in 0.78s]
+#11 141.9   (107/358) Downloading: doBy, promises, shiny, bs4Dash, ...                                                                                                    [32m✔[0m reshape2 1.4.5                           [38 kB in 0.51s]
+#11 141.9   (108/358) Downloading: doBy, promises, shiny, bs4Dash, ...                                                                                                    [32m✔[0m otel 0.2.0                               [73 kB in 0.65s]
+#11 141.9   (109/358) Downloading: doBy, promises, shiny, bs4Dash, ...                                                                                                    [32m✔[0m bs4Dash 2.3.5                            [1.4 MB in 2.0s]
+#11 142.0   (110/358) Downloading: doBy, promises, shiny, corrplot, ...                                                                                                   [32m✔[0m promises 1.5.0                           [3.2 MB in 3.8s]
+#11 142.1   (111/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m fracdiff 1.5-3                           [59 kB in 0.73s]
+#11 142.5   (112/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m conflicted 1.2.0                         [17 kB in 0.73s]
+#11 142.5   (113/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m devtools 2.5.0                           [410 kB in 0.81s]
+#11 142.6   (114/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m gert 2.3.1                               [130 kB in 0.71s]
+#11 142.6   (115/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m withr 3.0.2                              [103 kB in 0.68s]
+#11 142.6   (116/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m ellipsis 0.3.2                           [8 kB in 0.74s]
+#11 142.6   (117/358) Downloading: doBy, shiny, corrplot, BH, ...                                                                                                         [32m✔[0m shiny 1.13.0                             [2.7 MB in 4.0s]
+#11 142.7   (118/358) Downloading: doBy, corrplot, BH, plotrix, ...                                                                                                       [32m✔[0m plotrix 3.8-14                           [320 kB in 0.9s]
+#11 142.7   (119/358) Downloading: doBy, corrplot, BH, colorspace, ...                                                                                                    [32m✔[0m futile.logger 1.4.9                      [24 kB in 0.65s]
+#11 142.8   (120/358) Downloading: doBy, corrplot, BH, colorspace, ...                                                                                                    [32m✔[0m doBy 4.7.1                               [4.5 MB in 6.2s]
+#11 142.8   (121/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m tibble 3.3.1                             [557 kB in 0.81s]
+#11 142.9   (122/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m gargle 1.6.1                             [630 kB in 1.0s]
+#11 143.0   (123/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m BiocGenerics 0.56.0                      [62 kB in 0.19s]
+#11 143.0   (124/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m plyr 1.8.9                               [401 kB in 0.52s]
+#11 143.1   (125/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m Deriv 4.2.0                              [39 kB in 0.8s]
+#11 143.3   (126/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m aplot 0.2.9                              [57 kB in 0.65s]
+#11 143.3   (127/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m MatrixModels 0.5-4                       [25 kB in 0.65s]
+#11 143.3   (128/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m xtable 1.8-8                             [619 kB in 0.79s]
+#11 143.4   (129/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m shinyscreenshot 0.2.1                    [271 kB in 0.99s]
+#11 143.5   (130/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m sys 3.4.3                                [20 kB in 0.69s]
+#11 143.7   (131/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m sqldf 0.4-12                             [61 kB in 0.66s]
+#11 143.7   (132/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m systemfonts 1.3.2                        [595 kB in 1.1s]
+#11 143.9   (133/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m stringr 1.6.0                            [196 kB in 0.61s]
+#11 143.9   (134/358) Downloading: corrplot, BH, colorspace, data.table, ...                                                                                              [32m✔[0m colorspace 2.1-2                         [2.1 MB in 2.2s]
+#11 144.1   (135/358) Downloading: corrplot, BH, data.table, reactablefmtr, ...                                                                                           [32m✔[0m reactR 0.6.1                             [712 kB in 1.6s]
+#11 144.9   (136/358) Downloading: corrplot, BH, data.table, reactablefmtr, ...                                                                                           [32m✔[0m broom 1.0.12                             [510 kB in 1.6s]
+#11 144.9   (137/358) Downloading: corrplot, BH, data.table, reactablefmtr, ...                                                                                           [32m✔[0m corrplot 0.95                            [3.7 MB in 4.8s]
+#11 145.3   (138/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m chromote 0.5.1                           [298 kB in 2.2s]
+#11 145.6   (139/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m googlesheets4 1.1.2                      [231 kB in 2.2s]
+#11 146.2   (140/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m lifecycle 1.0.5                          [107 kB in 2.0s]
+#11 146.2   (141/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m httpuv 1.6.17                            [1.9 MB in 4.3s]
+#11 147.1   (142/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m GO.db 3.22.0                             [25.2 MB in 3.4s]
+#11 147.1   (143/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m proxy 0.4-29                             [71 kB in 2.1s]
+#11 147.4   (144/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m ragg 1.5.2                               [438 kB in 2.5s]
+#11 147.5   (145/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m fastDummies 1.7.5                        [27 kB in 1.8s]
+#11 147.5   (146/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m highr 0.12                               [14 kB in 1.3s]
+#11 147.5   (147/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m Seqinfo 1.0.0                            [255 kB in 0.26s]
+#11 147.7   (148/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m rmarkdown 2.31                           [2.2 MB in 5.1s]
+#11 148.0   (149/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m DESeq2 1.50.2                            [2.7 MB in 0.59s]
+#11 148.1   (150/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m vctrs 0.7.2                              [1.1 MB in 4.2s]
+#11 148.2   (151/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m sandwich 3.1-1                           [1.4 MB in 4.5s]
+#11 148.2   (152/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m haven 2.5.5                              [317 kB in 1.4s]
+#11 148.6   (153/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m Biobase 2.70.0                           [2.0 MB in 0.54s]
+#11 148.7   (154/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m clipr 0.8.0                              [22 kB in 1.0s]
+#11 148.8   (155/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m progress 1.2.3                           [30 kB in 0.82s]
+#11 148.8   (156/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m AsioHeaders 1.30.2-1                     [700 kB in 1.7s]
+#11 149.1   (157/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m readxl 1.4.5                             [1.6 MB in 4.2s]
+#11 149.2   (158/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m hash 2.2.6.4                             [17 kB in 1.0s]
+#11 149.2   (159/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m cellranger 1.1.0                         [64 kB in 0.53s]
+#11 149.2   (160/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m pkgload 1.5.0                            [88 kB in 0.68s]
+#11 149.2   (161/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m jquerylib 0.1.4                          [520 kB in 0.51s]
+#11 149.3   (162/358) Downloading: BH, data.table, reactablefmtr, lme4, ...                                                                                               [32m✔[0m lme4 2.0-1                               [3.7 MB in 6.7s]
+#11 149.3   (163/358) Downloading: BH, data.table, reactablefmtr, FactoMineR, ...                                                                                         [32m✔[0m DT 0.34.0                                [1.7 MB in 3.1s]
+#11 149.3   (164/358) Downloading: BH, data.table, reactablefmtr, FactoMineR, ...                                                                                         [32m✔[0m nlme 3.1-169                             [843 kB in 1.8s]
+#11 149.3   (165/358) Downloading: BH, data.table, reactablefmtr, FactoMineR, ...                                                                                         [32m✔[0m FactoMineR 2.13                          [2.8 MB in 6.0s]
+#11 149.4   (166/358) Downloading: BH, data.table, reactablefmtr, visNetwork, ...                                                                                         [32m✔[0m dbplyr 2.5.2                             [553 kB in 1.3s]
+#11 149.4   (167/358) Downloading: BH, data.table, reactablefmtr, visNetwork, ...                                                                                         [32m✔[0m XVector 0.50.0                           [71 kB in 0.18s]
+#11 149.6   (168/358) Downloading: BH, data.table, reactablefmtr, visNetwork, ...                                                                                         [32m✔[0m shinydashboard 0.7.3                     [235 kB in 0.61s]
+#11 149.7   (169/358) Downloading: BH, data.table, reactablefmtr, visNetwork, ...                                                                                         [32m✔[0m minqa 1.2.8                              [55 kB in 0.44s]
+#11 149.7   (170/358) Downloading: BH, data.table, reactablefmtr, visNetwork, ...                                                                                         [32m✔[0m data.table 1.18.2.1                      [6.0 MB in 7.9s]
+#11 149.8   (171/358) Downloading: BH, reactablefmtr, visNetwork, Rcpp, ...                                                                                               [32m✔[0m BH 1.90.0-1                              [14.3 MB in 8.6s]
+#11 149.8   (172/358) Downloading: reactablefmtr, visNetwork, Rcpp, rstudioapi, ...                                                                                       [32m✔[0m rstudioapi 0.18.0                        [126 kB in 0.67s]
+#11 149.8   (173/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m hms 1.1.4                                [45 kB in 0.67s]
+#11 149.9   (174/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m tidytree 0.4.7                           [37 kB in 0.61s]
+#11 149.9   (175/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m cachem 1.1.0                             [27 kB in 0.66s]
+#11 150.0   (176/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m shinyalert 3.1.0                         [437 kB in 0.77s]
+#11 150.1   (177/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m urlchecker 1.0.1                         [13 kB in 0.54s]
+#11 150.1   (178/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m ggtree 4.0.5                             [371 kB in 0.42s]
+#11 150.2   (179/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m enrichplot 1.30.5                        [98 kB in 0.38s]
+#11 150.2   (180/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m pkgbuild 1.4.8                           [51 kB in 0.46s]
+#11 150.4   (181/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m SparseArray 1.10.10                      [479 kB in 0.25s]
+#11 150.5   (182/358) Downloading: reactablefmtr, visNetwork, Rcpp, patchwork, ...                                                                                        [32m✔[0m Rcpp 1.1.1                               [1.9 MB in 1.8s]
+#11 150.7   (183/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m ggfun 0.2.0                              [111 kB in 0.77s]
+#11 150.7   (184/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m pkgdown 2.2.0                            [1.3 MB in 2.0s]
+#11 151.4   (185/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m webshot2 0.1.2                           [530 kB in 1.6s]
+#11 151.5   (186/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m Formula 1.2-5                            [128 kB in 0.92s]
+#11 151.6   (187/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m WGCNA 1.74                               [1.2 MB in 1.9s]
+#11 151.6   (188/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m ggtangle 0.1.1                           [518 kB in 1.5s]
+#11 151.8   (189/358) Downloading: reactablefmtr, visNetwork, patchwork, stringi, ...                                                                                     [32m✔[0m visNetwork 2.1.4                         [4.3 MB in 4.6s]
+#11 151.8   (190/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m GetoptLong 1.1.0                         [1.1 MB in 1.9s]
+#11 151.8   (191/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m htmlwidgets 1.6.4                        [869 kB in 1.5s]
+#11 151.8   (192/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m reprex 2.1.1                             [1.1 MB in 1.8s]
+#11 151.9   (193/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m kernlab 0.9-33                           [1.0 MB in 1.4s]
+#11 151.9   (194/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m tseries 0.10-61                          [238 kB in 1.2s]
+#11 151.9   (195/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m memoise 2.0.1                            [18 kB in 0.23s]
+#11 151.9   (196/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m leaps 3.2                                [29 kB in 0.57s]
+#11 152.0   (197/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m S4Arrays 1.10.1                          [297 kB in 0.22s]
+#11 152.1   (198/358) Downloading: reactablefmtr, patchwork, stringi, plotly, ...                                                                                         [32m✔[0m patchwork 1.3.2                          [3.3 MB in 2.9s]
+#11 152.1   (199/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m splus2R 1.3-5                            [36 kB in 0.55s]
+#11 152.1   (200/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m crayon 1.5.3                             [40 kB in 0.37s]
+#11 152.2   (201/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m rappdirs 0.3.4                           [12 kB in 0.38s]
+#11 152.2   (202/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m confintr 1.0.2                           [69 kB in 0.53s]
+#11 152.3   (203/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m gridGraphics 0.5-1                       [69 kB in 0.56s]
+#11 152.3   (204/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m xopen 1.0.1                              [12 kB in 0.51s]
+#11 152.4   (205/358) Downloading: reactablefmtr, stringi, plotly, ggsci, ...                                                                                             [32m✔[0m ggsci 4.2.0                              [2.1 MB in 2.3s]
+#11 152.4   (206/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m xml2 1.5.2                               [155 kB in 0.53s]
+#11 152.4   (207/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m preprocessCore 1.72.0                    [131 kB in 0.48s]
+#11 152.5   (208/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m GOSemSim 2.36.0                          [611 kB in 0.75s]
+#11 152.8   (209/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m org.Pf.plasmo.db 3.22.0                  [2.8 MB in 1.1s]
+#11 152.9   (210/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m png 0.1-9                                [25 kB in 0.83s]
+#11 153.0   (211/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m pkgconfig 2.0.3                          [6 kB in 0.54s]
+#11 153.0   (212/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m waiter 0.2.5.1                           [382 kB in 1.0s]
+#11 153.1   (213/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m tzdb 0.5.0                               [601 kB in 0.99s]
+#11 153.1   (214/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m fastmap 1.2.0                            [47 kB in 0.87s]
+#11 153.2   (215/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m tidygraph 1.3.1                          [134 kB in 0.85s]
+#11 153.2   (216/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m flashClust 1.1-4                         [9 kB in 0.87s]
+#11 153.3   (217/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m urca 1.3-4                               [681 kB in 1.2s]
+#11 153.6   (218/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m tidyr 1.3.2                              [809 kB in 1.4s]
+#11 153.8   (219/358) Downloading: reactablefmtr, stringi, plotly, dendextend, ...                                                                                        [32m✔[0m plotly 4.12.0                            [4.6 MB in 4.5s]
+#11 154.1   (220/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m chron 2.3-62                             [38 kB in 1.0s]
+#11 154.2   (221/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m whisker 0.4.1                            [29 kB in 1.0s]
+#11 154.2   (222/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m ps 1.9.2                                 [170 kB in 1.2s]
+#11 154.3   (223/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m DOSE 4.4.0                               [5.7 MB in 1.4s]
+#11 154.4   (224/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m cli 3.6.5                                [640 kB in 1.5s]
+#11 154.4   (225/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m SummarizedExperiment 1.40.0              [691 kB in 0.43s]
+#11 154.6   (226/358) Downloading: reactablefmtr, stringi, dendextend, emmeans, ...                                                                                       [32m✔[0m emmeans 2.0.2                            [1.6 MB in 2.3s]
+#11 154.6   (227/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m BiocVersion 3.22.0                       [1 kB in 0.42s]
+#11 155.0   (228/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m ggforce 0.5.0                            [907 kB in 2.0s]
+#11 155.1   (229/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m ggsignif 0.6.4                           [587 kB in 1.8s]
+#11 155.1   (230/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m lubridate 1.9.5                          [430 kB in 1.2s]
+#11 155.3   (231/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m forecast 9.0.2                           [591 kB in 1.7s]
+#11 155.5   (232/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m lmtest 0.9-40                            [230 kB in 1.1s]
+#11 155.5   (233/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m ggiraph 0.9.6                            [906 kB in 2.6s]
+#11 155.8   (234/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m shinyWidgets 0.9.1                       [885 kB in 2.3s]
+#11 155.8   (235/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m textshaping 1.0.5                        [77 kB in 1.2s]
+#11 155.8   (236/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m multcompView 0.1-11                      [157 kB in 1.6s]
+#11 156.7   (237/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m usethis 3.2.1                            [394 kB in 2.3s]
+#11 157.3   (238/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m gdtools 0.5.0                            [79 kB in 2.0s]
+#11 157.3   (239/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m timechange 0.4.0                         [104 kB in 2.0s]
+#11 157.5   (240/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m impute 1.84.0                            [642 kB in 0.64s]
+#11 158.0   (241/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m rversions 3.0.0                          [87 kB in 2.7s]
+#11 158.2   (242/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m lmodel2 1.7-4                            [326 kB in 3.5s]
+#11 158.5   (243/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m ggdendro 0.2.0                           [168 kB in 2.7s]
+#11 158.6   (244/358) Downloading: reactablefmtr, stringi, dendextend, summaryBox, ...                                                                                    [32m✔[0m dendextend 1.19.1                        [4.7 MB in 7.7s]
+#11 159.2   (245/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m askpass 1.2.1                            [6 kB in 3.1s]
+#11 159.8   (246/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m timeDate 4052.112                        [367 kB in 4.2s]
+#11 160.1   (247/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m blob 1.3.0                               [11 kB in 2.7s]
+#11 160.1   (248/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m numDeriv 2016.8-1.1                      [76 kB in 2.9s]
+#11 161.1   (249/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m quantmod 0.4.28                          [157 kB in 3.1s]
+#11 161.7   (250/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m knitr 1.51                               [484 kB in 4.1s]
+#11 162.7   (251/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m rjson 0.2.23                             [79 kB in 2.6s]
+#11 162.7   (252/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m reformulas 0.4.4                         [85 kB in 1.6s]
+#11 162.7   (253/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m viridisLite 0.4.3                        [1.3 MB in 7.1s]
+#11 162.9   (254/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m XML 3.99-0.23                            [962 kB in 5.7s]
+#11 163.1   (255/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m RcppArmadillo 15.2.4-1                   [2.1 MB in 8.7s]
+#11 163.1   (256/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m bit 4.6.0                                [305 kB in 1.6s]
+#11 163.3   (257/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m glue 1.8.0                               [127 kB in 0.79s]
+#11 163.5   (258/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m estimability 1.5.1                       [16 kB in 0.79s]
+#11 163.5   (259/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m quadprog 1.5-8                           [36 kB in 0.66s]
+#11 163.8   (260/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m formatR 1.14                             [96 kB in 1.1s]
+#11 164.0   (261/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m digest 0.6.39                            [237 kB in 0.92s]
+#11 164.0   (262/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m GenomicRanges 1.62.1                     [1.4 MB in 1.0s]
+#11 164.8   (263/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m RcppEigen 0.3.4.0.2                      [1.8 MB in 5.7s]
+#11 165.8   (264/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m readr 2.2.0                              [296 kB in 2.5s]
+#11 165.8   (265/358) Downloading: reactablefmtr, stringi, summaryBox, org.Rn.eg.db, ...                                                                                  [32m✔[0m summaryBox 0.1.0                         [2.4 MB in 14s]
+#11 166.7   (266/358) Downloading: reactablefmtr, stringi, org.Rn.eg.db, ggplot2, ...                                                                                     [32m✔[0m foreach 1.5.2                            [90 kB in 3.6s]
+#11 167.6   (267/358) Downloading: reactablefmtr, stringi, org.Rn.eg.db, ggplot2, ...                                                                                     [32m✔[0m org.Ce.eg.db 3.22.0                      [20.2 MB in 8.8s]
+#11 168.5   (268/358) Downloading: reactablefmtr, stringi, org.Rn.eg.db, ggplot2, ...                                                                                     [32m✔[0m org.Rn.eg.db 3.22.0                      [63.1 MB in 14s]
+#11 168.7   (269/358) Downloading: reactablefmtr, stringi, ggplot2, org.Dr.eg.db, ...                                                                                     [32m✔[0m ggprism 1.0.7                            [2.8 MB in 11s]
+#11 170.0   (270/358) Downloading: reactablefmtr, stringi, ggplot2, org.Dr.eg.db, ...                                                                                     [32m✔[0m tidydr 0.0.6                             [68 kB in 2.6s]
+#11 170.2   (271/358) Downloading: reactablefmtr, stringi, ggplot2, org.Dr.eg.db, ...                                                                                     [32m✔[0m microbenchmark 1.5.0                     [62 kB in 1.6s]
+#11 170.3   (272/358) Downloading: reactablefmtr, stringi, ggplot2, org.Dr.eg.db, ...                                                                                     [32m✔[0m org.Dr.eg.db 3.22.0                      [37.1 MB in 13s]
+#11 170.7   (273/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m vroom 1.7.1                              [620 kB in 5.1s]
+#11 170.9   (274/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m fontBitstreamVera 0.1.1                  [694 kB in 5.1s]
+#11 170.9   (275/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m SparseM 1.84-2                           [553 kB in 4.5s]
+#11 171.2   (276/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m tweenr 2.0.3                             [585 kB in 3.7s]
+#11 172.2   (277/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m org.Dm.eg.db 3.22.0                      [30.8 MB in 8.8s]
+#11 172.3   (278/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m statmod 1.5.1                            [93 kB in 2.7s]
+#11 172.9   (279/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m gson 0.1.0                               [98 kB in 2.1s]
+#11 172.9   (280/358) Downloading: reactablefmtr, stringi, ggplot2, ggpp, ...                                                                                             [32m✔[0m ggpp 0.6.0                               [2.2 MB in 10s]
+#11 173.0   (281/358) Downloading: reactablefmtr, stringi, ggplot2, graphlayouts, ...                                                                                     [32m✔[0m yaml 2.3.12                              [109 kB in 1.7s]
+#11 173.0   (282/358) Downloading: reactablefmtr, stringi, ggplot2, graphlayouts, ...                                                                                     [32m✔[0m isoband 0.3.0                            [1.6 MB in 8.3s]
+#11 173.1   (283/358) Downloading: reactablefmtr, stringi, ggplot2, graphlayouts, ...                                                                                     [32m✔[0m stringi 1.8.7                            [11.9 MB in 24s]
+#11 173.1   (284/358) Downloading: reactablefmtr, ggplot2, graphlayouts, fontLiberation, .                                                                                [32m✔[0m graphlayouts 1.2.3                       [2.2 MB in 9.6s]
+#11 173.1   (285/358) Downloading: reactablefmtr, ggplot2, fontLiberation, fontawesome, ..                                                                                [32m✔[0m qvalue 2.42.0                            [2.8 MB in 1.1s]
+#11 174.1   (286/358) Downloading: reactablefmtr, ggplot2, fontLiberation, fontawesome, ..                                                                                [32m✔[0m AnnotationDbi 1.72.0                     [4.4 MB in 1.1s]
+#11 174.2   (287/358) Downloading: reactablefmtr, ggplot2, fontLiberation, fontawesome, ..                                                                                [32m✔[0m ids 1.0.1                                [91 kB in 1.5s]
+#11 174.4   (288/358) Downloading: reactablefmtr, ggplot2, fontLiberation, fontawesome, ..                                                                                [32m✔[0m later 1.4.8                              [70 kB in 1.5s]
+#11 174.5   (289/358) Downloading: reactablefmtr, ggplot2, fontLiberation, fontawesome, ..                                                                                [32m✔[0m ggplot2 4.0.2                            [6.4 MB in 21s]
+#11 174.8   (290/358) Downloading: reactablefmtr, fontLiberation, fontawesome, ggraph, ...                                                                                [32m✔[0m backports 1.5.0                          [31 kB in 1.8s]
+#11 174.9   (291/358) Downloading: reactablefmtr, fontLiberation, fontawesome, ggraph, ...                                                                                [32m✔[0m openssl 2.3.5                            [1.2 MB in 4.4s]
+#11 175.0   (292/358) Downloading: reactablefmtr, fontLiberation, fontawesome, ggraph, ...                                                                                [32m✔[0m fontawesome 0.5.3                        [1.3 MB in 5.2s]
+#11 175.2   (293/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m rematch2 2.1.2                           [13 kB in 1.1s]
+#11 175.2   (294/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m rstatix 0.7.3                            [417 kB in 2.2s]
+#11 175.3   (295/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m brew 1.0-10                              [71 kB in 1.1s]
+#11 175.3   (296/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m miniUI 0.1.2                             [101 kB in 0.51s]
+#11 175.4   (297/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m ggnewscale 0.5.2                         [415 kB in 2.5s]
+#11 175.4   (298/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m mvtnorm 1.3-6                            [935 kB in 3.4s]
+#11 175.7   (299/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m gtable 0.3.6                             [148 kB in 0.76s]
+#11 175.7   (300/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m waldo 0.6.2                              [46 kB in 0.83s]
+#11 175.8   (301/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m abind 1.4-8                              [22 kB in 1.1s]
+#11 176.2   (302/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m Biostrings 2.78.0                        [12.8 MB in 2.7s]
+#11 178.0   (303/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m GEOquery 2.78.0                          [13.5 MB in 2.8s]
+#11 178.6   (304/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m rentrez 1.2.4                            [68 kB in 3.6s]
+#11 178.7   (305/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m xfun 0.57                                [173 kB in 3.4s]
+#11 178.8   (306/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m quantreg 6.1                             [925 kB in 4.3s]
+#11 178.8   (307/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m crosstalk 1.2.2                          [298 kB in 3.4s]
+#11 178.8   (308/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m callr 3.7.6                              [104 kB in 3.4s]
+#11 179.1   (309/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m nloptr 2.2.1                             [2.3 MB in 7.0s]
+#11 179.2   (310/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m doParallel 1.0.17                        [164 kB in 3.0s]
+#11 179.2   (311/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m diffobj 0.3.6                            [473 kB in 4.7s]
+#11 180.1   (312/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m dynamicTreeCut 1.63-1                    [24 kB in 2.2s]
+#11 180.2   (313/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m curl 7.0.0                               [731 kB in 5.0s]
+#11 180.7   (314/358) Downloading: reactablefmtr, fontLiberation, ggraph, igraph, ...                                                                                     [32m✔[0m fontLiberation 0.1.0                     [4.5 MB in 17s]
+#11 180.9   (315/358) Downloading: reactablefmtr, ggraph, igraph, fontquiver, ...                                                                                         [32m✔[0m futile.options 1.0.1                     [4 kB in 2.5s]
+#11 181.2   (316/358) Downloading: reactablefmtr, ggraph, igraph, fontquiver, ...                                                                                         [32m✔[0m colorRamp2 0.1.0                         [30 kB in 2.7s]
+#11 181.4   (317/358) Downloading: reactablefmtr, ggraph, igraph, fontquiver, ...                                                                                         [32m✔[0m desc 1.4.3                               [80 kB in 2.3s]
+#11 181.5   (318/358) Downloading: reactablefmtr, ggraph, igraph, fontquiver, ...                                                                                         [32m✔[0m ggraph 2.2.2                             [3.5 MB in 11s]
+#11 181.6   (319/358) Downloading: reactablefmtr, igraph, fontquiver, org.Hs.eg.db, ...                                                                                   [32m✔[0m base64enc 0.1-6                          [9 kB in 1.8s]
+#11 181.9   (320/358) Downloading: reactablefmtr, igraph, fontquiver, org.Hs.eg.db, ...                                                                                   [32m✔[0m magrittr 2.0.4                           [282 kB in 2.9s]
+#11 182.0   (321/358) Downloading: reactablefmtr, igraph, fontquiver, org.Hs.eg.db, ...                                                                                   [32m✔[0m fontquiver 0.2.1                         [2.2 MB in 7.9s]
+#11 182.4   (322/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m matrixStats 1.5.0                        [212 kB in 1.5s]
+#11 182.9   (323/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m purrr 1.2.1                              [278 kB in 2.9s]
+#11 183.1   (324/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m iterators 1.0.14                         [300 kB in 2.4s]
+#11 183.1   (325/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m pbkrtest 0.5.5                           [77 kB in 3.0s]
+#11 184.2   (326/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m sourcetools 0.1.7-2                      [25 kB in 1.9s]
+#11 184.2   (327/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m snow 0.4-4                               [20 kB in 2.9s]
+#11 184.4   (328/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m MatrixGenerics 1.22.0                    [35 kB in 0.2s]
+#11 184.4   (329/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m jsonlite 2.0.0                           [1.1 MB in 6.1s]
+#11 184.9   (330/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m ShinyWGCNA 0.1.2                         [19 kB in 2.1s]
+#11 185.0   (331/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m dtplyr 1.3.3                             [200 kB in 3.2s]
+#11 185.1   (332/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m testthat 3.3.2                           [834 kB in 3.3s]
+#11 185.3   (333/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m S4Vectors 0.48.0                         [844 kB in 0.55s]
+#11 185.9   (334/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m checkmate 2.3.4                          [253 kB in 2.2s]
+#11 186.5   (335/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m fastmatch 1.1-8                          [18 kB in 3.6s]
+#11 186.7   (336/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m IRanges 2.44.0                           [496 kB in 0.48s]
+#11 187.0   (337/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, fresh, ...                                                                                        [32m✔[0m fresh 0.2.2                              [1.8 MB in 9.5s]
+#11 188.3   (338/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, shinyjqui, ...                                                                                    [32m✔[0m gtools 3.9.5                             [242 kB in 3.9s]
+#11 188.3   (339/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, shinyjqui, ...                                                                                    [32m✔[0m htmlTable 2.4.3                          [433 kB in 3.8s]
+#11 188.7   (340/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, shinyjqui, ...                                                                                    [32m✔[0m bit64 4.6.0-1                            [142 kB in 1.9s]
+#11 188.9   (341/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, shinyjqui, ...                                                                                    [32m✔[0m writexl 1.5.4                            [278 kB in 4.2s]
+#11 189.3   (342/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, shinyjqui, ...                                                                                    [32m✔[0m roxygen2 7.3.3                           [304 kB in 4.5s]
+#11 189.5   (343/358) Downloading: reactablefmtr, igraph, org.Hs.eg.db, shinyjqui, ...                                                                                    [32m✔[0m igraph 2.2.2                             [5.1 MB in 19s]
+#11 190.0   (344/358) Downloading: reactablefmtr, org.Hs.eg.db, shinyjqui, TH.data, ...                                                                                   [32m✔[0m polynom 1.4-1                            [335 kB in 3.3s]
+#11 190.0   (345/358) Downloading: reactablefmtr, org.Hs.eg.db, shinyjqui, TH.data, ...                                                                                   [32m✔[0m shinyjs 2.1.1                            [992 kB in 7.2s]
+#11 191.7   (346/358) Downloading: reactablefmtr, org.Hs.eg.db, shinyjqui, TH.data, ...                                                                                   [32m✔[0m Rdpack 2.6.6                             [379 kB in 3.6s]
+#11 191.8   (347/358) Downloading: reactablefmtr, org.Hs.eg.db, shinyjqui, TH.data, ...                                                                                   [32m✔[0m org.Hs.eg.db 3.22.0                      [105.0 MB in 14s]
+#11 192.2   (348/358) Downloading: reactablefmtr, shinyjqui, TH.data, Matrix, ...                                                                                         [32m✔[0m zip 2.3.3                                [115 kB in 3.8s]
+#11 192.7   (349/358) Downloading: reactablefmtr, shinyjqui, TH.data, Matrix, ...                                                                                         [32m✔[0m Matrix 1.7-5                             [2.5 MB in 14s]
+#11 195.5   (350/358) Downloading: reactablefmtr, shinyjqui, TH.data, ggpmisc, ...                                                                                        [32m✔[0m farver 2.1.2                             [1.3 MB in 7.4s]
+#11 195.7   (351/358) Downloading: reactablefmtr, shinyjqui, TH.data, ggpmisc, ...                                                                                        [32m✔[0m shinyjqui 0.4.1                          [3.4 MB in 17s]
+#11 195.8   (352/358) Downloading: reactablefmtr, TH.data, ggpmisc, circlize, ...                                                                                         [32m✔[0m ggpmisc 0.7.0                            [2.2 MB in 13s]
+#11 195.8   (353/358) Downloading: reactablefmtr, TH.data, circlize, org.Mm.eg.db, ...                                                                                    [32m✔[0m circlize 0.4.17                          [2.5 MB in 11s]
+#11 196.7   (354/358) Downloading: reactablefmtr, TH.data, org.Mm.eg.db, gplots                                                                                           [32m✔[0m org.Mm.eg.db 3.22.0                      [92.8 MB in 11s]
+#11 200.2   (355/358) Downloading: reactablefmtr, TH.data, gplots                                                                                                         [32m✔[0m gplots 3.3.0                             [4.8 MB in 11s]
+#11 200.4   (356/358) Downloading: reactablefmtr, TH.data                                                                                                                 [32m✔[0m TH.data 1.1-5                            [8.6 MB in 20s]
+#11 200.5   (357/358) Downloading: reactablefmtr                                                                                                                          [32m✔[0m reactablefmtr 2.1.0                      [37.0 MB in 63s]
+#11 205.7                                                                                 [32m✔[0m plogr 0.2.0                             
+#11 212.6 Successfully downloaded 359 packages in 85 seconds.
+#11 212.6 
+#11 212.6 # Installing packages --------------------------------------------------------
+#11 236.1 [32m✔[0m abind 1.4-8                              [built from source in 2.2s]
+#11 237.8 [32m✔[0m AsioHeaders 1.30.2-1                     [built from source in 1.6s]
+#11 240.3 [32m✔[0m backports 1.5.0                          [built from source in 2.5s]
+#11 242.3 [32m✔[0m base64enc 0.1-6                          [built from source in 2.0s]
+#11 250.4 [32m✔[0m BH 1.90.0-1                              [built from source in 8.1s]
+#11 251.8 [32m✔[0m BiocVersion 3.22.0                       [built from source in 1.4s]
+#11 258.1 [32m✔[0m bit 4.6.0                                [built from source in 6.3s]
+#11 260.2 [32m✔[0m bitops 1.0-9                             [built from source in 2.1s]
+#11 262.1 [32m✔[0m brew 1.0-10                              [built from source in 1.9s]
+#11 264.1 [32m✔[0m brio 1.1.5                               [built from source in 2.0s]
+#11 266.7 [32m✔[0m carData 3.0-6                            [built from source in 2.6s]
+#11 270.2 [32m✔[0m chron 2.3-62                             [built from source in 3.5s]
+#11 280.8 [32m✔[0m cli 3.6.5                                [built from source in 11s]
+#11 282.8 [32m✔[0m clipr 0.8.0                              [built from source in 1.9s]
+#11 289.5 [32m✔[0m clue 0.3-68                              [built from source in 6.7s]
+#11 291.3 [32m✔[0m colorRamps 2.3.4                         [built from source in 1.8s]
+#11 299.6 [32m✔[0m colorspace 2.1-2                         [built from source in 8.2s]
+#11 304.6 [32m✔[0m commonmark 2.0.0                         [built from source in 5.0s]
+#11 307.1 [32m✔[0m confintr 1.0.2                           [built from source in 2.5s]
+#11 309.8 [32m✔[0m corrplot 0.95                            [built from source in 2.7s]
+#11 311.8 [32m✔[0m cpp11 0.5.3                              [built from source in 2.0s]
+#11 314.6 [32m✔[0m crayon 1.5.3                             [built from source in 2.8s]
+#11 318.7 [32m✔[0m curl 7.0.0                               [built from source in 4.0s]
+#11 335.1 [32m✔[0m data.table 1.18.2.1                      [built from source in 16s]
+#11 340.7 [32m✔[0m DBI 1.3.0                                [built from source in 5.6s]
+#11 344.3 [32m✔[0m Deriv 4.2.0                              [built from source in 3.5s]
+#11 348.5 [32m✔[0m digest 0.6.39                            [built from source in 4.2s]
+#11 351.2 [32m✔[0m dynamicTreeCut 1.63-1                    [built from source in 2.7s]
+#11 353.4 [32m✔[0m ellipse 0.5.0                            [built from source in 2.2s]
+#11 355.2 [32m✔[0m estimability 1.5.1                       [built from source in 1.8s]
+#11 357.5 [32m✔[0m evaluate 1.0.5                           [built from source in 2.3s]
+#11 360.8 [32m✔[0m fansi 1.0.7                              [built from source in 3.3s]
+#11 381.2 [32m✔[0m farver 2.1.2                             [built from source in 20s]
+#11 386.0 [32m✔[0m fastcluster 1.3.0                        [built from source in 4.8s]
+#11 390.5 [32m✔[0m fastmap 1.2.0                            [built from source in 4.5s]
+#11 392.7 [32m✔[0m fastmatch 1.1-8                          [built from source in 2.1s]
+#11 394.6 [32m✔[0m flashClust 1.1-4                         [built from source in 1.9s]
+#11 396.0 [32m✔[0m fontBitstreamVera 0.1.1                  [built from source in 1.3s]
+#11 397.4 [32m✔[0m fontLiberation 0.1.0                     [built from source in 1.4s]
+#11 399.6 [32m✔[0m formatR 1.14                             [built from source in 2.2s]
+#11 401.5 [32m✔[0m Formula 1.2-5                            [built from source in 1.9s]
+#11 404.3 [32m✔[0m fracdiff 1.5-3                           [built from source in 2.8s]
+#11 409.0 [32m✔[0m fs 2.0.1                                 [built from source in 4.7s]
+#11 410.8 [32m✔[0m futile.options 1.0.1                     [built from source in 1.8s]
+#11 412.9 [32m✔[0m generics 0.1.4                           [built from source in 2.1s]
+#11 415.0 [32m✔[0m gitcreds 0.1.2                           [built from source in 2.1s]
+#11 417.9 [32m✔[0m GlobalOptions 0.1.3                      [built from source in 2.9s]
+#11 420.4 [32m✔[0m glue 1.8.0                               [built from source in 2.5s]
+#11 425.1 [32m✔[0m gridGraphics 0.5-1                       [built from source in 4.7s]
+#11 428.3 [32m✔[0m gtools 3.9.5                             [built from source in 3.2s]
+#11 430.8 [32m✔[0m hash 2.2.6.4                             [built from source in 2.5s]
+#11 432.9 [32m✔[0m impute 1.84.0                            [built from source in 2.2s]
+#11 434.6 [32m✔[0m ini 0.3.1                                [built from source in 1.7s]
+#11 436.7 [32m✔[0m iterators 1.0.14                         [built from source in 2.1s]
+#11 440.4 [32m✔[0m jsonlite 2.0.0                           [built from source in 3.6s]
+#11 466.5 [32m✔[0m kernlab 0.9-33                           [built from source in 26s]
+#11 468.7 [32m✔[0m labeling 0.4.3                           [built from source in 2.2s]
+#11 471.1 [32m✔[0m lazyeval 0.2.2                           [built from source in 2.4s]
+#11 474.3 [32m✔[0m leaps 3.2                                [built from source in 3.2s]
+#11 476.4 [32m✔[0m lmodel2 1.7-4                            [built from source in 2.1s]
+#11 481.7 [32m✔[0m locfit 1.5-9.12                          [built from source in 5.3s]
+#11 483.8 [32m✔[0m magrittr 2.0.4                           [built from source in 2.2s]
+#11 569.0 [32m✔[0m Matrix 1.7-5                             [built from source in 1.4m]
+#11 578.6 [32m✔[0m matrixStats 1.5.0                        [built from source in 9.6s]
+#11 583.3 [32m✔[0m microbenchmark 1.5.0                     [built from source in 4.7s]
+#11 585.3 [32m✔[0m mime 0.13                                [built from source in 2.0s]
+#11 587.8 [32m✔[0m multcompView 0.1-11                      [built from source in 2.4s]
+#11 593.0 [32m✔[0m mvtnorm 1.3-6                            [built from source in 5.2s]
+#11 609.9 [32m✔[0m nlme 3.1-169                             [built from source in 17s]
+#11 614.7 [32m✔[0m nloptr 2.2.1                             [built from source in 4.9s]
+#11 616.7 [32m✔[0m numDeriv 2016.8-1.1                      [built from source in 2.0s]
+#11 619.9 [32m✔[0m otel 0.2.0                               [built from source in 3.1s]
+#11 766.1 [32m✔[0m pak 0.9.2                                [built from source in 2.4m]
+#11 767.9 [32m✔[0m pkgconfig 2.0.3                          [built from source in 1.8s]
+#11 769.5 [32m✔[0m plogr 0.2.0                              [built from source in 1.6s]
+#11 780.5 [32m✔[0m plotrix 3.8-14                           [built from source in 11s]
+#11 782.6 [32m✔[0m png 0.1-9                                [built from source in 2.0s]
+#11 790.1 [32m✔[0m polyclip 1.10-7                          [built from source in 7.6s]
+#11 792.3 [32m✔[0m polynom 1.4-1                            [built from source in 2.2s]
+#11 794.1 [32m✔[0m praise 1.0.0                             [built from source in 1.7s]
+#11 799.9 [32m✔[0m preprocessCore 1.72.0                    [built from source in 5.8s]
+#11 802.1 [32m✔[0m prettyunits 1.2.0                        [built from source in 2.2s]
+#11 803.9 [32m✔[0m proto 1.0.0                              [built from source in 1.8s]
+#11 807.1 [32m✔[0m proxy 0.4-29                             [built from source in 3.2s]
+#11 812.9 [32m✔[0m ps 1.9.2                                 [built from source in 5.8s]
+#11 815.4 [32m✔[0m quadprog 1.5-8                           [built from source in 2.4s]
+#11 817.5 [32m✔[0m R.methodsS3 1.8.2                        [built from source in 2.1s]
+#11 819.7 [32m✔[0m R6 2.6.1                                 [built from source in 2.2s]
+#11 821.7 [32m✔[0m rappdirs 0.3.4                           [built from source in 2.0s]
+#11 825.8 [32m✔[0m rbibutils 2.4.1                          [built from source in 4.1s]
+#11 828.2 [32m✔[0m RColorBrewer 1.1-3                       [built from source in 2.4s]
+#11 844.7 [32m✔[0m Rcpp 1.1.1                               [built from source in 16s]
+#11 846.5 [32m✔[0m rematch 2.0.0                            [built from source in 1.7s]
+#11 851.2 [32m✔[0m remotes 2.5.0                            [built from source in 4.7s]
+#11 854.2 [32m✔[0m rjson 0.2.23                             [built from source in 3.0s]
+#11 869.1 [32m✔[0m rlang 1.1.7                              [built from source in 15s]
+#11 873.4 [32m✔[0m rpart 4.1.27                             [built from source in 4.3s]
+#11 875.6 [32m✔[0m rprojroot 2.1.1                          [built from source in 2.2s]
+#11 878.4 [32m✔[0m rstudioapi 0.18.0                        [built from source in 2.8s]
+#11 882.4 [32m✔[0m S7 0.2.1                                 [built from source in 4.0s]
+#11 884.6 [32m✔[0m scatterplot3d 0.3-45                     [built from source in 2.2s]
+#11 887.1 [32m✔[0m shape 1.4.6.1                            [built from source in 2.5s]
+#11 889.4 [32m✔[0m snow 0.4-4                               [built from source in 2.3s]
+#11 892.8 [32m✔[0m sourcetools 0.1.7-2                      [built from source in 3.4s]
+#11 900.2 [32m✔[0m SparseM 1.84-2                           [built from source in 7.3s]
+#11 905.1 [32m✔[0m splus2R 1.3-5                            [built from source in 4.9s]
+#11 909.9 [32m✔[0m statmod 1.5.1                            [built from source in 4.7s]
+#11 928.5 [32m✔[0m stringi 1.8.7                            [built from source in 19s]
+#11 930.7 [32m✔[0m sys 3.4.3                                [built from source in 2.2s]
+#11 935.2 [32m✔[0m TH.data 1.1-5                            [built from source in 4.5s]
+#11 946.2 [32m✔[0m timeDate 4052.112                        [built from source in 11s]
+#11 948.9 [32m✔[0m utf8 1.2.6                               [built from source in 2.6s]
+#11 955.2 [32m✔[0m uuid 1.2-2                               [built from source in 6.4s]
+#11 957.0 [32m✔[0m viridisLite 0.4.3                        [built from source in 1.8s]
+#11 959.0 [32m✔[0m whisker 0.4.1                            [built from source in 1.9s]
+#11 961.6 [32m✔[0m withr 3.0.2                              [built from source in 2.6s]
+#11 967.3 [32m✔[0m writexl 1.5.4                            [built from source in 5.7s]
+#11 973.2 [32m✔[0m xfun 0.57                                [built from source in 5.9s]
+#11 987.7 [32m✔[0m XML 3.99-0.23                            [built from source in 14s]
+#11 990.5 [32m✔[0m xtable 1.8-8                             [built from source in 2.8s]
+#11 994.2 [32m✔[0m yaml 2.3.12                              [built from source in 3.7s]
+#11 1000.2 [32m✔[0m zip 2.3.3                                [built from source in 5.9s]
+#11 1006.6 [32m✔[0m zoo 1.8-15                               [built from source in 6.4s]
+#11 1012.1 [32m✔[0m checkmate 2.3.4                          [built from source in 5.5s]
+#11 1019.1 [32m✔[0m bit64 4.6.0-1                            [built from source in 7.0s]
+#11 1022.6 [32m✔[0m caTools 1.18.3                           [built from source in 3.4s]
+#11 1025.5 [32m✔[0m sessioninfo 1.2.3                        [built from source in 2.9s]
+#11 1027.7 [32m✔[0m colorRamp2 0.1.0                         [built from source in 2.2s]
+#11 1033.8 [32m✔[0m timechange 0.4.0                         [built from source in 6.1s]
+#11 1042.9 [32m✔[0m tzdb 0.5.0                               [built from source in 9.0s]
+#11 1053.6 [32m✔[0m diffobj 0.3.6                            [built from source in 11s]
+#11 1056.2 [32m✔[0m rversions 3.0.0                          [built from source in 2.6s]
+#11 1058.2 [32m✔[0m fontquiver 0.2.1                         [built from source in 2.1s]
+#11 1060.9 [32m✔[0m lambda.r 1.2.4                           [built from source in 2.7s]
+#11 1065.8 [32m✔[0m BiocGenerics 0.56.0                      [built from source in 4.8s]
+#11 1068.0 [32m✔[0m foreach 1.5.2                            [built from source in 2.3s]
+#11 1088.6 [32m✔[0m MatrixModels 0.5-4                       [built from source in 21s]
+#11 1093.1 [32m✔[0m MatrixGenerics 1.22.0                    [built from source in 4.5s]
+#11 1114.7 [32m✔[0m segmented 2.2-1                          [built from source in 22s]
+#11 1121.5 [32m✔[0m urca 1.3-4                               [built from source in 6.7s]
+#11 1123.7 [32m✔[0m gsubfn 0.7                               [built from source in 2.2s]
+#11 1130.3 [32m✔[0m e1071 1.7-17                             [built from source in 6.6s]
+#11 1137.0 [32m✔[0m R.oo 1.27.1                              [built from source in 6.7s]
+#11 1141.1 [32m✔[0m desc 1.4.3                               [built from source in 4.1s]
+#11 1145.6 [32m✔[0m processx 3.8.6                           [built from source in 4.5s]
+#11 1150.4 [32m✔[0m Rdpack 2.6.6                             [built from source in 4.8s]
+#11 1173.5 [32m✔[0m ape 5.8-1                                [built from source in 23s]
+#11 1179.6 [32m✔[0m minqa 1.2.8                              [built from source in 6.1s]
+#11 1186.5 [32m✔[0m plyr 1.8.9                               [built from source in 6.9s]
+#11 1199.0 [32m✔[0m RcppArmadillo 15.2.4-1                   [built from source in 12s]
+#11 1234.5 [32m✔[0m RcppEigen 0.3.4.0.2                      [built from source in 36s]
+#11 1238.2 [32m✔[0m GetoptLong 1.1.0                         [built from source in 3.6s]
+#11 1241.0 [32m✔[0m cachem 1.1.0                             [built from source in 2.8s]
+#11 1243.4 [32m✔[0m ellipsis 0.3.2                           [built from source in 2.4s]
+#11 1255.3 [32m✔[0m emmeans 2.0.2                            [built from source in 12s]
+#11 1260.7 [32m✔[0m htmltools 0.5.9                          [built from source in 5.4s]
+#11 1267.1 [32m✔[0m isoband 0.3.0                            [built from source in 6.4s]
+#11 1273.9 [32m✔[0m later 1.4.8                              [built from source in 6.7s]
+#11 1276.7 [32m✔[0m lifecycle 1.0.5                          [built from source in 2.8s]
+#11 1283.5 [32m✔[0m xml2 1.5.2                               [built from source in 6.8s]
+#11 1287.0 [32m✔[0m yulab.utils 0.2.4                        [built from source in 3.5s]
+#11 1297.5 [32m✔[0m circlize 0.4.17                          [built from source in 11s]
+#11 1314.6 [32m✔[0m limma 3.66.0                             [built from source in 17s]
+#11 1316.5 [32m✔[0m askpass 1.2.1                            [built from source in 1.9s]
+#11 1318.4 [32m✔[0m highr 0.12                               [built from source in 1.9s]
+#11 1321.1 [32m✔[0m tinytex 0.59                             [built from source in 2.6s]
+#11 1324.9 [32m✔[0m lmtest 0.9-40                            [built from source in 3.9s]
+#11 1329.2 [32m✔[0m sandwich 3.1-1                           [built from source in 4.2s]
+#11 1336.6 [32m✔[0m xts 0.14.2                               [built from source in 7.4s]
+#11 1342.2 [32m✔[0m gplots 3.3.0                             [built from source in 5.5s]
+#11 1351.1 [32m✔[0m lubridate 1.9.5                          [built from source in 8.9s]
+#11 1354.6 [32m✔[0m waldo 0.6.2                              [built from source in 3.5s]
+#11 1357.1 [32m✔[0m futile.logger 1.4.9                      [built from source in 2.5s]
+#11 1367.0 [32m✔[0m Biobase 2.70.0                           [built from source in 9.9s]
+#11 1388.8 [32m✔[0m S4Vectors 0.48.0                         [built from source in 22s]
+#11 1390.9 [32m✔[0m doParallel 1.0.17                        [built from source in 2.1s]
+#11 1406.3 [32m✔[0m quantreg 6.1                             [built from source in 15s]
+#11 1418.2 [32m✔[0m R.utils 2.13.0                           [built from source in 12s]
+#11 1424.2 [32m✔[0m callr 3.7.6                              [built from source in 6.0s]
+#11 1426.1 [32m✔[0m xopen 1.0.1                              [built from source in 1.8s]
+#11 1432.7 [32m✔[0m reformulas 0.4.4                         [built from source in 6.7s]
+#11 1435.2 [32m✔[0m memoise 2.0.1                            [built from source in 2.4s]
+#11 1438.9 [32m✔[0m crosstalk 1.2.2                          [built from source in 3.7s]
+#11 1441.0 [32m✔[0m dashboardthemes 1.1.6                    [built from source in 2.1s]
+#11 1443.6 [32m✔[0m fontawesome 0.5.3                        [built from source in 2.6s]
+#11 1445.8 [32m✔[0m jquerylib 0.1.4                          [built from source in 2.2s]
+#11 1448.2 [32m✔[0m reactR 0.6.1                             [built from source in 2.4s]
+#11 1570.4 [32m✔[0m sass 0.4.10                              [built from source in 2.0m]
+#11 1611.9 [32m✔[0m websocket 1.4.4                          [built from source in 41s]
+#11 1615.2 [32m✔[0m gtable 0.3.6                             [built from source in 3.3s]
+#11 1620.1 [32m✔[0m promises 1.5.0                           [built from source in 4.8s]
+#11 1627.6 [32m✔[0m scales 1.4.0                             [built from source in 7.6s]
+#11 1637.7 [32m✔[0m systemfonts 1.3.2                        [built from source in 10s]
+#11 1649.1 [32m✔[0m vctrs 0.7.2                              [built from source in 11s]
+#11 1651.0 [32m✔[0m urlchecker 1.0.1                         [built from source in 1.9s]
+#11 1662.1 [32m✔[0m edgeR 4.8.2                              [built from source in 11s]
+#11 1666.6 [32m✔[0m openssl 2.3.5                            [built from source in 4.5s]
+#11 1675.1 [32m✔[0m knitr 1.51                               [built from source in 8.5s]
+#11 1683.3 [32m✔[0m multcomp 1.4-30                          [built from source in 8.2s]
+#11 1687.6 [32m✔[0m TTR 0.24.4                               [built from source in 4.3s]
+#11 1702.1 [32m✔[0m BiocParallel 1.44.0                      [built from source in 15s]
+#11 1762.4 [32m✔[0m IRanges 2.44.0                           [built from source in 1.0m]
+#11 1766.1 [32m✔[0m pkgbuild 1.4.8                           [built from source in 3.7s]
+#11 1811.8 [32m✔[0m lme4 2.0-1                               [built from source in 46s]
+#11 1814.4 [32m✔[0m conflicted 1.2.0                         [built from source in 2.6s]
+#11 1816.7 [32m✔[0m summaryBox 0.1.0                         [built from source in 2.3s]
+#11 1823.5 [32m✔[0m bslib 0.10.0                             [built from source in 6.8s]
+#11 1826.4 [32m✔[0m gridExtra 2.3                            [built from source in 2.9s]
+#11 1833.8 [32m✔[0m chromote 0.5.1                           [built from source in 7.4s]
+#11 1849.2 [32m✔[0m httpuv 1.6.17                            [built from source in 15s]
+#11 1856.6 [32m✔[0m gdtools 0.5.0                            [built from source in 7.4s]
+#11 1866.8 [32m✔[0m textshaping 1.0.5                        [built from source in 10s]
+#11 1869.4 [32m✔[0m blob 1.3.0                               [built from source in 2.6s]
+#11 1872.5 [32m✔[0m downlit 0.4.5                            [built from source in 3.1s]
+#11 1900.5 [32m✔[0m ggplot2 4.0.2                            [built from source in 28s]
+#11 1903.4 [32m✔[0m hms 1.1.4                                [built from source in 2.9s]
+#11 1950.9 [32m✔[0m igraph 2.2.2                             [built from source in 47s]
+#11 1956.9 [32m✔[0m pillar 1.11.1                            [built from source in 5.9s]
+#11 1961.8 [32m✔[0m purrr 1.2.1                              [built from source in 5.0s]
+#11 1965.5 [32m✔[0m stringr 1.6.0                            [built from source in 3.7s]
+#11 1969.3 [32m✔[0m tidyselect 1.2.1                         [built from source in 3.7s]
+#11 1977.8 [32m✔[0m tweenr 2.0.3                             [built from source in 8.5s]
+#11 1979.9 [32m✔[0m credentials 2.0.3                        [built from source in 2.1s]
+#11 1985.5 [32m✔[0m httr 1.4.8                               [built from source in 5.6s]
+#11 1993.8 [32m✔[0m httr2 1.2.2                              [built from source in 8.2s]
+#11 1995.8 [32m✔[0m ids 1.0.1                                [built from source in 2.0s]
+#11 2007.2 [32m✔[0m quantmod 0.4.28                          [built from source in 11s]
+#11 2037.7 [32m✔[0m ComplexHeatmap 2.26.1                    [built from source in 31s]
+#11 2084.3 [32m✔[0m S4Arrays 1.10.1                          [built from source in 47s]
+#11 2110.5 [32m✔[0m Seqinfo 1.0.0                            [built from source in 26s]
+#11 2139.2 [32m✔[0m XVector 0.50.0                           [built from source in 29s]
+#11 2143.8 [32m✔[0m pkgload 1.5.0                            [built from source in 4.6s]
+#11 2147.5 [32m✔[0m rcmdcheck 1.4.0                          [built from source in 3.7s]
+#11 2155.0 [32m✔[0m rmarkdown 2.31                           [built from source in 7.5s]
+#11 2158.3 [32m✔[0m webshot2 0.1.2                           [built from source in 3.3s]
+#11 2184.5 [32m✔[0m shiny 1.13.0                             [built from source in 26s]
+#11 2246.4 [32m✔[0m ragg 1.5.2                               [built from source in 1.0m]
+#11 2315.2 [32m✔[0m RSQLite 2.4.6                            [built from source in 1.1m]
+#11 2328.1 [32m✔[0m cowplot 1.2.0                            [built from source in 13s]
+#11 2363.8 [32m✔[0m forecast 9.0.2                           [built from source in 36s]
+#11 2368.9 [32m✔[0m ggdendro 0.2.0                           [built from source in 5.1s]
+#11 2373.5 [32m✔[0m ggnewscale 0.5.2                         [built from source in 4.5s]
+#11 2378.1 [32m✔[0m ggplotify 0.1.3                          [built from source in 4.6s]
+#11 2397.9 [32m✔[0m ggrepel 0.9.8                            [built from source in 20s]
+#11 2403.6 [32m✔[0m ggsci 4.2.0                              [built from source in 5.7s]
+#11 2415.4 [32m✔[0m ggsignif 0.6.4                           [built from source in 12s]
+#11 2430.5 [32m✔[0m patchwork 1.3.2                          [built from source in 15s]
+#11 2434.8 [32m✔[0m viridis 0.6.5                            [built from source in 4.3s]
+#11 2438.1 [32m✔[0m progress 1.2.3                           [built from source in 3.2s]
+#11 2452.8 [32m✔[0m graphlayouts 1.2.3                       [built from source in 15s]
+#11 2458.0 [32m✔[0m tibble 3.3.1                             [built from source in 5.2s]
+#11 2464.7 [32m✔[0m reshape2 1.4.5                           [built from source in 6.7s]
+#11 2476.2 [32m✔[0m selectr 0.5-1                            [built from source in 12s]
+#11 2512.7 [32m✔[0m ggforce 0.5.0                            [built from source in 36s]
+#11 2851.9 [32m✔[0m gert 2.3.1                               [built from source in 5.7m]
+#11 2858.0 [32m✔[0m gargle 1.6.1                             [built from source in 6.1s]
+#11 2861.1 [32m✔[0m rentrez 1.2.4                            [built from source in 2.9s]
+#11 2864.2 [32m✔[0m gh 1.5.0                                 [built from source in 3.2s]
+#11 2869.3 [32m✔[0m tseries 0.10-61                          [built from source in 5.0s]
+#11 2904.7 [32m✔[0m GenomicRanges 1.62.1                     [built from source in 35s]
+#11 2947.2 [32m✔[0m Biostrings 2.78.0                        [built from source in 43s]
+#11 3006.3 [32m✔[0m SparseArray 1.10.10                      [built from source in 59s]
+#11 3017.4 [32m✔[0m roxygen2 7.3.3                           [built from source in 11s]
+#11 3051.7 [32m✔[0m testthat 3.3.2                           [built from source in 34s]
+#11 3054.5 [32m✔[0m htmlwidgets 1.6.4                        [built from source in 2.8s]
+#11 3058.0 [32m✔[0m reprex 2.1.1                             [built from source in 3.5s]
+#11 3063.1 [32m✔[0m fresh 0.2.2                              [built from source in 5.2s]
+#11 3066.7 [32m✔[0m miniUI 0.1.2                             [built from source in 3.5s]
+#11 3068.5 [32m✔[0m shinyalert 3.1.0                         [built from source in 1.8s]
+#11 3071.6 [32m✔[0m shinydashboard 0.7.3                     [built from source in 3.2s]
+#11 3073.9 [32m✔[0m shinyjs 2.1.1                            [built from source in 2.2s]
+#11 3076.7 [32m✔[0m shinyscreenshot 0.2.1                    [built from source in 2.8s]
+#11 3080.1 [32m✔[0m shinythemes 1.2.0                        [built from source in 3.4s]
+#11 3087.7 [32m✔[0m shinyWidgets 0.9.1                       [built from source in 7.6s]
+#11 3094.3 [32m✔[0m waiter 0.2.5.1                           [built from source in 6.5s]
+#11 3099.3 [32m✔[0m sqldf 0.4-12                             [built from source in 5.1s]
+#11 3118.8 [32m✔[0m fgsea 1.36.2                             [built from source in 19s]
+#11 3129.0 [32m✔[0m dendextend 1.19.1                        [built from source in 10s]
+#11 3131.3 [32m✔[0m cellranger 1.1.0                         [built from source in 2.3s]
+#11 3143.7 [32m✔[0m dplyr 1.2.0                              [built from source in 12s]
+#11 3145.8 [32m✔[0m fastDummies 1.7.5                        [built from source in 2.0s]
+#11 3149.1 [32m✔[0m forcats 1.0.1                            [built from source in 3.3s]
+#11 3162.8 [32m✔[0m ggprism 1.0.7                            [built from source in 14s]
+#11 3169.9 [32m✔[0m pkgdown 2.2.0                            [built from source in 7.1s]
+#11 3173.2 [32m✔[0m rematch2 2.1.2                           [built from source in 3.2s]
+#11 3189.5 [32m✔[0m vroom 1.7.1                              [built from source in 16s]
+#11 3195.4 [32m✔[0m qvalue 2.42.0                            [built from source in 5.8s]
+#11 3200.3 [32m✔[0m rvest 1.0.5                              [built from source in 4.9s]
+#11 3206.0 [32m✔[0m googledrive 2.1.2                        [built from source in 5.7s]
+#11 3214.4 [32m✔[0m usethis 3.2.1                            [built from source in 8.4s]
+#11 3227.9 [32m✔[0m KEGGREST 1.50.0                          [built from source in 13s]
+#11 3295.5 [32m✔[0m DelayedArray 0.36.0                      [built from source in 1.1m]
+#11 3299.7 [32m✔[0m DT 0.34.0                                [built from source in 4.1s]
+#11 3305.0 [32m✔[0m htmlTable 2.4.3                          [built from source in 5.3s]
+#11 3307.9 [32m✔[0m profvis 0.4.0                            [built from source in 2.9s]
+#11 3311.2 [32m✔[0m reactable 0.4.5                          [built from source in 3.3s]
+#11 3314.7 [32m✔[0m shinyjqui 0.4.1                          [built from source in 3.5s]
+#11 3317.0 [32m✔[0m tippy 0.1.0                              [built from source in 2.3s]
+#11 3323.5 [32m✔[0m visNetwork 2.1.4                         [built from source in 6.5s]
+#11 3331.3 [32m✔[0m bs4Dash 2.3.5                            [built from source in 7.8s]
+#11 3336.5 [32m✔[0m STRINGdb 2.22.0                          [built from source in 5.2s]
+#11 3346.5 [32m✔[0m readxl 1.4.5                             [built from source in 10s]
+#11 3352.5 [32m✔[0m dtplyr 1.3.3                             [built from source in 5.9s]
+#11 3366.1 [32m✔[0m ggfun 0.2.0                              [built from source in 14s]
+#11 3393.1 [32m✔[0m ggiraph 0.9.6                            [built from source in 27s]
+#11 3415.0 [32m✔[0m ggpp 0.6.0                               [built from source in 22s]
+#11 3424.3 [32m✔[0m tidyr 1.3.2                              [built from source in 9.3s]
+#11 3437.7 [32m✔[0m readr 2.2.0                              [built from source in 13s]
+#11 3443.6 [32m✔[0m googlesheets4 1.1.2                      [built from source in 5.9s]
+#11 3471.8 [32m✔[0m AnnotationDbi 1.72.0                     [built from source in 28s]
+#11 3545.7 [32m✔[0m SummarizedExperiment 1.40.0              [built from source in 1.2m]
+#11 3590.6 [32m✔[0m Hmisc 5.2-5                              [built from source in 45s]
+#11 3596.9 [32m✔[0m devtools 2.5.0                           [built from source in 6.3s]
+#11 3604.1 [32m✔[0m reactablefmtr 2.1.0                      [built from source in 7.2s]
+#11 3610.1 [32m✔[0m aplot 0.2.9                              [built from source in 6.0s]
+#11 3616.7 [32m✔[0m ggtangle 0.1.1                           [built from source in 6.6s]
+#11 3622.6 [32m✔[0m tidydr 0.0.6                             [built from source in 5.9s]
+#11 3632.5 [32m✔[0m broom 1.0.12                             [built from source in 9.9s]
+#11 3649.5 [32m✔[0m dbplyr 2.5.2                             [built from source in 17s]
+#11 3676.5 [32m✔[0m ggpmisc 0.7.0                            [built from source in 27s]
+#11 3680.6 [32m✔[0m gson 0.1.0                               [built from source in 4.0s]
+#11 3694.0 [32m✔[0m plotly 4.12.0                            [built from source in 13s]
+#11 3700.3 [32m✔[0m scatterpie 0.2.6                         [built from source in 6.2s]
+#11 3709.6 [32m✔[0m tidygraph 1.3.1                          [built from source in 9.3s]
+#11 3716.0 [32m✔[0m tidytree 0.4.7                           [built from source in 6.4s]
+#11 3726.4 [32m✔[0m haven 2.5.5                              [built from source in 10s]
+#11 3742.4 [32m✔[0m GO.db 3.22.0                             [built from source in 16s]
+#11 3760.3 [32m✔[0m org.At.tair.db 3.22.0                    [built from source in 18s]
+#11 3776.5 [32m✔[0m org.Ce.eg.db 3.22.0                      [built from source in 16s]
+#11 3793.9 [32m✔[0m org.Dm.eg.db 3.22.0                      [built from source in 17s]
+#11 3810.8 [32m✔[0m org.Dr.eg.db 3.22.0                      [built from source in 17s]
+#11 3831.1 [32m✔[0m org.Hs.eg.db 3.22.0                      [built from source in 20s]
+#11 3849.8 [32m✔[0m org.Mm.eg.db 3.22.0                      [built from source in 19s]
+#11 3866.5 [32m✔[0m org.Pf.plasmo.db 3.22.0                  [built from source in 17s]
+#11 3884.2 [32m✔[0m org.Rn.eg.db 3.22.0                      [built from source in 18s]
+#11 3900.6 [32m✔[0m org.Sc.sgd.db 3.22.0                     [built from source in 16s]
+#11 3967.2 [32m✔[0m DESeq2 1.50.2                            [built from source in 1.1m]
+#11 4042.6 [32m✔[0m GEOquery 2.78.0                          [built from source in 1.3m]
+#11 4111.0 [32m✔[0m SingleCellExperiment 1.32.0              [built from source in 1.1m]
+#11 4150.6 [32m✔[0m WGCNA 1.74                               [built from source in 40s]
+#11 4155.0 [32m✔[0m modelr 0.1.11                            [built from source in 4.4s]
+#11 4178.1 [32m✔[0m mixtools 2.0.0.1                         [built from source in 23s]
+#11 4206.3 [32m✔[0m ggraph 2.2.2                             [built from source in 28s]
+#11 4213.8 [32m✔[0m treeio 1.34.0                            [built from source in 7.5s]
+#11 4259.6 [32m✔[0m GOSemSim 2.36.0                          [built from source in 46s]
+#11 4293.2 [32m✔[0m doBy 4.7.1                               [built from source in 34s]
+#11 4298.9 [32m✔[0m tidyverse 2.0.0                          [built from source in 5.7s]
+#11 4320.1 [32m✔[0m ggtree 4.0.5                             [built from source in 21s]
+#11 4385.7 [32m✔[0m DOSE 4.4.0                               [built from source in 1.1m]
+#11 4396.3 [32m✔[0m pbkrtest 0.5.5                           [built from source in 11s]
+#11 4439.5 [32m✔[0m ShinyWGCNA 0.1.2                         [built from source in 43s]
+#11 4472.9 [32m✔[0m enrichplot 1.30.5                        [built from source in 33s]
+#11 4487.4 [32m✔[0m car 3.1-5                                [built from source in 15s]
+#11 4555.8 [32m✔[0m clusterProfiler 4.18.4                   [built from source in 1.1m]
+#11 4591.1 [32m✔[0m FactoMineR 2.13                          [built from source in 35s]
+#11 4599.2 [32m✔[0m rstatix 0.7.3                            [built from source in 8.1s]
+#11 4629.3 [32m✔[0m createKEGGdb 0.0.3                       [built from source in 30s]
+#11 4649.1 [32m✔[0m ggpubr 0.6.3                             [built from source in 20s]
+#11 4657.6 [32m✔[0m factoextra 2.0.0                         [built from source in 8.5s]
+#11 4657.6 Successfully installed 359 packages in 4400 seconds.
+#11 4657.6 [?25h
+#11 DONE 4658.5s
+
+#12 [6/9] COPY local_pkgs/ /tmp/local_pkgs/
+#12 DONE 0.9s
+
+#13 [7/9] RUN R CMD INSTALL -l /usr/local/lib/R/site-library       /tmp/local_pkgs/ClusterGVis_0.1.4.tar.gz       /tmp/local_pkgs/KEGG.db_1.0.tar.gz       /tmp/local_pkgs/org.Tvaginalis.eg.db_0.1.tar.gz  && rm -rf /tmp/local_pkgs
+#13 6.486 * installing *source* package ‘ClusterGVis’ ...
+#13 6.486 ** this is package ‘ClusterGVis’ version ‘0.1.4’
+#13 6.487 ** using staged installation
+#13 6.506 ** R
+#13 6.525 ** data
+#13 6.527 *** moving datasets to lazyload DB
+#13 8.144 ** inst
+#13 8.146 ** byte-compile and prepare package for lazy loading
+#13 65.32 Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
+#13 65.32 ** help
+#13 65.41 *** installing help indices
+#13 65.45 ** building package indices
+#13 65.78 ** installing vignettes
+#13 65.79 ** testing if installed package can be loaded from temporary location
+#13 75.84 Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
+#13 75.84 ** testing if installed package can be loaded from final location
+#13 85.94 Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
+#13 85.94 ** testing if installed package keeps a record of temporary installation path
+#13 85.95 * DONE (ClusterGVis)
+#13 85.95 
+#13 85.95 * installing *binary* package ‘KEGG.db’ ...
+#13 85.97 * DONE (KEGG.db)
+#13 85.97 
+#13 85.97 * installing *binary* package ‘org.Tvaginalis.eg.db’ ...
+#13 86.09 * DONE (org.Tvaginalis.eg.db)
+#13 DONE 86.5s
+
+#14 [8/9] COPY verify_env.R /opt/iwgcna/verify_env.R
+#14 DONE 0.8s
+
+#15 [9/9] RUN Rscript /opt/iwgcna/verify_env.R
+#15 1.411 R version 4.5.2 (2025-10-31) 
+#15 1.411 BLAS:    /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+#15 1.411 LAPACK:  /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.31.so 
+#15 1.411 Packages checked: 375, mismatched/missing: 0
+#15 1.411 Environment OK
+#15 DONE 1.6s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 44.5s done
+#16 writing image sha256:6abb98b9663cde8690df4ec14eca92c39c2d73783a437b279686576e1debe938 done
+#16 naming to docker.io/iwgcna/base_openblas:v20261205 0.0s done
+#16 DONE 44.7s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 701B done
+#1 DONE 0.3s
+
+#2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/iwgcna/base_openblas:v20261205
+#5 DONE 0.0s
+
+#6 [context app] load .dockerignore
+#6 transferring app: 2B done
+#6 DONE 0.2s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 34B done
+#8 DONE 0.3s
+
+#9 [context app] load from client
+#9 transferring app: 10.93kB 0.0s done
+#9 DONE 0.6s
+
+#10 [stage-0 1/3] FROM docker.io/iwgcna/base_openblas:v20261205
+#10 DONE 2.5s
+
+#11 [stage-0 2/3] COPY --from=app . /root/iWGCNA
+#11 DONE 28.6s
+
+#12 [stage-0 3/3] COPY Rprofile.site /usr/lib/R/etc/
+#12 DONE 3.5s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 49.9s done
+#13 writing image sha256:6ee362e57b86aea3a3d8ce7a444ceb6b7329c35dc5a5588ed53996adc41c4de4 0.0s done
+#13 naming to docker.io/library/iwgcna:v20261205-openblas 0.0s done
+#13 DONE 50.1s

@@ -1,0 +1,14 @@
+Species	Taxon_ID	Organism_group	Input_genes	Mapped_genes	Mapping_rate	STRING_proteins	Significant_GO_BP	Significant_GO_MF	Significant_GO_CC	Significant_GO_terms	Significant_KEGG_pathways	Status
+Arabidopsis_thaliana	3702	Plant	1455	1394	95.81	1397	61	18	43	122	16	ok
+Bos_taurus	9913	Mammal	63	59	93.65	59	75	11	3	89	12	ok
+Caenorhabditis_elegans	6239	Nematode	35	35	100	35	12	11	14	37	0	ok
+Danio_rerio	7955	Fish	2787	2645	94.9	2645	9	5	10	24	0	ok
+Drosophila_melanogaster	7227	Insect	125	125	100	125	110	29	23	162	2	ok
+Glycine_max	3847	Plant	1289	1233	95.66	1178	139	70	87	296	14	ok
+Mus_musculus	10090	Mammal	45	43	95.56	45	108	23	14	145	9	ok
+Oryza_sativa	39947	Plant	115	115	100	115	10	4	30	44	5	ok
+Plasmodium_falciparum	36329	Protist	690	633	91.74	633	0	0	0	0	0	ok
+Rattus_norvegicus	10116	Mammal	244	239	97.95	239	66	21	49	136	6	ok
+Sus_scrofa	9823	Mammal	189	142	75.13	141	20	1	2	23	2	ok
+Trichomonas_vaginalis	5722	Protist	50	50	100	43	16	9	11	36	1	ok
+Zea_mays	4577	Plant	1045	946	90.53	946	71	34	5	110	4	ok

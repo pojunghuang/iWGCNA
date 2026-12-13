@@ -1,0 +1,21 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+.ipynb_checkpoints/
+
+# Large application data (4.3 GB). It is bundled in the dockerpjhuang/iwgcna image and
+# can be restored with app/fetch_app_data.sh; checksums are in app/iWGCNA/DATA_SHA256SUMS.
+app/iWGCNA/Demo/
+app/iWGCNA/stringdb/
+
+# Working folder of the app (one subfolder per analysis session)
+app/iWGCNA/Data/*
+!app/iWGCNA/Data/.gitkeep
+
+# KEGG data may not be redistributed; create the package with r_env/get_kegg_db.sh
+r_env/local_pkgs/KEGG.db_*.tar.gz
