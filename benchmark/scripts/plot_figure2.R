@@ -157,18 +157,21 @@ legend_B <- c("PyWGCNA", "R WGCNA (1× baseline)", "iWGCNA")
 spd$series <- factor(as.character(spd$software), levels = c("PyWGCNA", "R WGCNA", "iWGCNA"),
                      labels = legend_B[c(1, 2, 3)])
 base_line <- data.frame(series = factor(legend_B[2], levels = legend_B))
+# PyWGCNA at 5,000 genes sits between the 1x baseline and the iWGCNA line, with no room for a
+# repelled label (it would be pushed below 0 and dropped); it is placed by hand below the baseline.
+fixed_B <- data.frame(col = "PyWGCNA", k = 5, dx = 0.9, dy = -3.5)
 pB <- ggplot(spd, aes(k, speedup, colour = series)) +
   geom_hline(data = base_line, aes(yintercept = 1, colour = series),
              linetype = "dashed", linewidth = 0.6, key_glyph = "path") +
   geom_line(linewidth = 0.7, key_glyph = "path") +
   geom_point(size = 2.2, show.legend = FALSE) +
-  label_layer(spd, "speedup", "speedup_label", "series", extra_y = 1) +
+  label_layer(spd, "speedup", "speedup_label", "series", extra_y = 1, fixed = fixed_B) +
   x_genes +
   scale_colour_manual(values = setNames(unname(colours), legend_B), drop = FALSE,
                       guide = guide_legend(override.aes = list(
                         linetype = c("solid", "dashed", "solid"), shape = c(16, NA, 16)))) +
   scale_y_continuous("Speedup (×)", breaks = seq(0, 100, 5),
-                     limits = c(0, NA), expand = expansion(mult = c(0.03, 0.08))) +
+                     limits = c(-4, NA), expand = expansion(mult = c(0, 0.08))) +
   ggtitle("Speedup relative to R WGCNA") + base
 
 # ---- C: peak memory -----------------------------------------------------------------------
