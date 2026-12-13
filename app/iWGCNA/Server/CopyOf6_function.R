@@ -42,29 +42,6 @@ observe({
     shinyjs::show("func_kegg_ui")
   }
 })
-# david
-# observe({
-#   req(input$func_go_category)
-#   
-#   if(input$func_go_db == "david") {
-#     category <- input$func_go_category
-#     if(exp.ds$organism == "hsa") {
-#       base_path <- "david_database/homo"
-#       tail <- ".rds"
-#     } else if(exp.ds$organism == "tva") {
-#       base_path <- "david_database/tva"
-#       tail <- "_tva.rds"
-#     }
-#     term2gene_path <- file.path(base_path, paste0(category, "_TERM2GENE", tail))
-#     term2name_path <- file.path(base_path, paste0(category, "_TERM2NAME", tail))
-#     print(paste0(term2gene_path))
-#     exp.ds$TERM2GENE <- readRDS(term2gene_path)
-#     exp.ds$TERM2NAME <- readRDS(term2name_path)
-#   } else {
-#     exp.ds$TERM2GENE <- NULL
-#     exp.ds$TERM2NAME <- NULL
-#   }
-# })
 
 go_topn = eventReactive(input$func_update,{ 
   as.integer(input$func_go_topn)
@@ -215,15 +192,6 @@ observeEvent(input$func_update, {
   )
   
   if (exp.ds$enrich_mode == "GO&KEGG"){
-    # if(input$func_go_db == "david") {
-    #   print("use david database")
-    #   exp.ds$enrich_go <- enrichCluster(
-    #     object = exp.ds$select_modules_cw, type = "ownSet", id.trans = TRUE, 
-    #     fromType = exp.ds$genename_type, toType = exp.ds$toType, OrgDb = exp.ds$OrgDb, 
-    #     TERM2GENE = exp.ds$TERM2GENE, TERM2NAME = exp.ds$TERM2NAME, 
-    #     pvalueCutoff = input$func_go_pvalue, topn = go_topn()
-    #   )
-    # } else {
     print("use orgdb database")
     
     if(input$func_go_category == "all"){
@@ -265,7 +233,6 @@ observeEvent(input$func_update, {
       exp.ds$enrich_go <- exp.ds$enrich_go %>%
         mutate(Description = paste0(input$func_go_category, ": ", Description))
     }
-    # }
     
     exp.ds$enrich_kegg <- myenrichCluster(
       object = exp.ds$select_modules_cw, OrgDb = exp.ds$OrgDb, type = "KEGG", fromType = exp.ds$genename_type,
@@ -281,15 +248,6 @@ observeEvent(input$func_update, {
   } else if (exp.ds$enrich_mode == "GO") {
     print(paste0("Run go, category is: ", input$func_go_category))
     
-    # if(input$func_go_db == "david") {
-    #   print("use david database")
-    #   exp.ds$enrich_go <- myenrichCluster(
-    #     object = exp.ds$select_modules_cw, type = "ownSet", id.trans = TRUE, 
-    #     fromType = exp.ds$genename_type, toType = exp.ds$toType, OrgDb = exp.ds$OrgDb, 
-    #     TERM2GENE = exp.ds$TERM2GENE, TERM2NAME = exp.ds$TERM2NAME, 
-    #     pvalueCutoff = input$func_go_padj, topn = go_topn()
-    #   )
-    # } else {
     print("use orgdb database")
     if(input$func_go_category == "all"){
       exp.ds$enrich_bp <- myenrichCluster(
@@ -330,7 +288,6 @@ observeEvent(input$func_update, {
       exp.ds$enrich_go <- exp.ds$enrich_go %>%
         mutate(Description = paste0(input$func_go_category, ": ", Description))
     }
-    # }
     
     
   } else if (exp.ds$enrich_mode == "KEGG") {

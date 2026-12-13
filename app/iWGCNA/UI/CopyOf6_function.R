@@ -60,15 +60,6 @@ tabItem(
               ),
               shinyjs::hidden(
                 div(id = "func_go_setting_ui",
-                    # prettyRadioButtons(
-                    #   inputId = "func_go_db",
-                    #   label = tags$span(
-                    #     style = "font-size: 16px;", "Select GO Database:"
-                    #     ),
-                    #   choices = (c("org.Hs.eg.db (Bioconductor)" = "orgdb", "DAVID" = "david")),
-                    #   selected = "orgdb",
-                    #   inline = TRUE, status = "info", fill = TRUE
-                    #   ),
                     numericInput(
                       inputId = "func_go_padj", label = div(style = "font-size: 16px;", "P-Adjust Threshold: "),
                       value = 0.05, min = 0, max = 1, step = 0.01,
