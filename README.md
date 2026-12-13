@@ -2,9 +2,9 @@
 
 **iWGCNA** is a web platform for integrative weighted gene co-expression network analysis (WGCNA). It is built on R WGCNA with an optimized BLAS library and adds module–trait analysis, hub-gene detection and multi-species functional enrichment.
 
-This repository accompanies the *GigaScience* Technical Note:
+This repository contains the code, Docker images and data for iWGCNA, described in the manuscript:
 
-> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. *GigaScience* (submitted). DOI: [to be added]
+> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. Manuscript in preparation.
 
 It contains:
 
@@ -63,7 +63,7 @@ logs/                      build logs of the published images
 | `dockerpjhuang/iwgcna:openblas_py` | Benchmark, functional enrichment | R 4.5.2, 375 pinned R packages, Python 3.13, PyWGCNA 2.2.1 | OpenBLAS 0.3.31 (pthread), shared by R and numpy |
 | `dockerpjhuang/iwgcna:refblas` | Benchmark | R 4.5.2, the same 375 R packages, no Python | Reference BLAS/LAPACK 3.12.1 (netlib) |
 
-Digests of the images used in the article:
+Digests of the images used in the manuscript:
 
 | Image | Digest |
 |---|---|
@@ -115,7 +115,7 @@ bash r_env/get_kegg_db.sh        # KEGG.db package (KEGG data may not be redistr
 bash app/fetch_app_data.sh       # app/iWGCNA/Demo and app/iWGCNA/stringdb (4.3 GB)
 ```
 
-Both scripts copy the files out of the published images. `r_env/get_kegg_db.sh --rebuild` builds a new KEGG.db from the current KEGG release instead; KEGG enrichment results can then differ from the article.
+Both scripts copy the files out of the published images. `r_env/get_kegg_db.sh --rebuild` builds a new KEGG.db from the current KEGG release instead; KEGG enrichment results can then differ from the manuscript.
 
 Then build:
 
@@ -165,7 +165,7 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 
 ## Benchmark and functional enrichment validation
 
-- [`benchmark/`](benchmark/README.md): runtime and peak memory of R WGCNA (reference BLAS), PyWGCNA and iWGCNA on 2,000–30,000 genes from 100 ENCODE RNA-seq samples, 3 replicates each. Produces Figure 2 and Supplementary Table S3.
+- [`benchmark/`](benchmark/README.md): runtime and peak memory of R WGCNA (reference BLAS), PyWGCNA and iWGCNA on 2,000–30,000 genes from 100 ENCODE RNA-seq samples, 3 replicates each. Produces Figure 2 and Supplementary Table S3 of the manuscript.
 - [`functional_enrichment/`](functional_enrichment/README.md): STRING-based GO and KEGG enrichment for gene lists from 13 organisms, run in `dockerpjhuang/iwgcna:openblas_py`, with expected outputs.
 
 ## Availability and requirements
@@ -177,7 +177,6 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 - **Programming languages:** R, Python, Bash
 - **Other requirements:** Docker 23 or later; for rebuilding, see above
 - **License:** MIT
-- **RRID / bio.tools ID:** [to be added]
 
 ## Data sources and licences
 
@@ -191,4 +190,4 @@ The code in this repository is released under the [MIT licence](LICENSE). Data b
 
 ## Citation
 
-Please cite the article above; see [`CITATION.cff`](CITATION.cff).
+If you use iWGCNA, please cite this repository; see [`CITATION.cff`](CITATION.cff). The citation will be updated when the manuscript is published.

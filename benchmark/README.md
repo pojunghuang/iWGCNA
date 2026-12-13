@@ -2,11 +2,11 @@
 
 This folder of the [iWGCNA repository](../README.md) contains the code, input data and container information to reproduce the computational
 benchmark (runtime and peak memory) of **WGCNA**, **PyWGCNA** and **iWGCNA**
-reported in the GigaScience Technical Note:
+reported in the manuscript:
 
-> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. *GigaScience* (submitted). DOI: [to be added]
+> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. Manuscript in preparation.
 
-The summarized results are provided in Supplementary Table S3 of the article.
+The summarized results are provided in Supplementary Table S3 of the manuscript.
 
 ## Folder structure
 
@@ -214,8 +214,7 @@ The input matrix was built from 100 ENCODE RNA-seq gene quantification files;
 accessions and download URLs are in `data/sample_manifest.tsv`, and
 `scripts/build_input_matrix.sh` rebuilds the matrix from them. The Docker images are on
 Docker Hub (`dockerpjhuang/iwgcna`); their Dockerfiles are in the same repository
-([`../r_env`](../r_env), [`../openblas_py`](../openblas_py)), and a snapshot of the repository
-is archived in [GigaDB, DOI to be added].
+([`../r_env`](../r_env), [`../openblas_py`](../openblas_py)),.
 
 ## Licence
 
@@ -224,5 +223,5 @@ data are subject to the [ENCODE data use policy](https://www.encodeproject.org/h
 
 ## Citation
 
-If you use this code, please cite the article above (see
+If you use this code, please cite the iWGCNA repository (see
 [`CITATION.cff`](../CITATION.cff)).

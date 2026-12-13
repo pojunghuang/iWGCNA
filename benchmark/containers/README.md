@@ -22,7 +22,7 @@ docker pull dockerpjhuang/iwgcna:refblas
 docker pull dockerpjhuang/iwgcna:openblas_py
 ```
 
-Digests of the images used for the results in the article:
+Digests of the images used for the results in the manuscript:
 
 | Image | Digest |
 | --- | --- |

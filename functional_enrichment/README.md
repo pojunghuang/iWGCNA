@@ -2,7 +2,7 @@
 
 This repository tests whether the functional enrichment step of **iWGCNA** works across species. Gene lists from 13 organisms (mammals, a fish, an insect, a nematode, plants and protists) are mapped to **STRING v12.5** and tested for GO and KEGG enrichment.
 
-This folder of the [iWGCNA repository](../README.md) contains the input data, the analysis code, the container reference and the expected outputs for the cross-species validation reported in the iWGCNA Technical Note submitted to *GigaScience*. The analysis runs in the same Docker image used for the iWGCNA benchmark, `dockerpjhuang/iwgcna:openblas_py`, which is also the base of the iWGCNA web application image.
+This folder of the [iWGCNA repository](../README.md) contains the input data, the analysis code, the container reference and the expected outputs for the cross-species validation reported in the iWGCNA manuscript. The analysis runs in the same Docker image used for the iWGCNA benchmark, `dockerpjhuang/iwgcna:openblas_py`, which is also the base of the iWGCNA web application image.
 
 ## Folder structure
 
@@ -142,7 +142,7 @@ Identifiers from all 13 species were mapped, and every species except *P. falcip
 
 ## Citation
 
-If you use this repository, please cite the iWGCNA paper [FILL IN: journal, year, DOI] and see [`CITATION.cff`](../CITATION.cff).
+If you use this repository, please cite it as described in [`CITATION.cff`](../CITATION.cff).
 
 **Authors:** Mu-Yun Xu†, Sin-Hong Shih†, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng\*, Po-Jung Huang\*
 

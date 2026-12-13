@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the article below."
+message: "If you use this software, please cite it using the metadata from this file."
 title: "iWGCNA: Docker images, web application, benchmark and functional enrichment validation"
 type: software
 license: MIT
@@ -26,28 +26,3 @@ authors:
     given-names: "Wei-Hung"
   - family-names: "Huang"
     given-names: "Po-Jung"
-preferred-citation:
-  type: article
-  title: "iWGCNA: a high-performance platform for integrative gene co-expression network analysis"
-  journal: "GigaScience"
-  authors:
-    - family-names: "Xu"
-      given-names: "Mu-Yun"
-    - family-names: "Shih"
-      given-names: "Sin-Hong"
-    - family-names: "Lin"
-      given-names: "Ching-Hsuan"
-    - family-names: "Chen"
-      given-names: "Pei-Yun"
-    - family-names: "Chen"
-      given-names: "Yi-Chun"
-    - family-names: "Yang"
-      given-names: "Cheng-Chi"
-    - family-names: "Lee"
-      given-names: "Chi-Ching"
-    - family-names: "Yeh"
-      given-names: "Yuan-Ming"
-    - family-names: "Cheng"
-      given-names: "Wei-Hung"
-    - family-names: "Huang"
-      given-names: "Po-Jung"
