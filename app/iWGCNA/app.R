@@ -95,7 +95,7 @@ ui <- dashboardPage(
         class = "nav-item dropdown",
         tags$a(
           class = "nav-link iw-header-link iw-header-github",
-          href = "https://github.com/muyun234/iWGCNA",
+          href = "https://github.com/pojunghuang/iWGCNA",
           target = "_blank",
           rel = "noopener noreferrer",
           icon("github"),
