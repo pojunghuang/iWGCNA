@@ -88,19 +88,6 @@ iWGCNA run the way users run them.
 The selected gene IDs are recorded for every run, and `scripts/summarize_results.R` checks
 that all three tools analysed exactly the same genes.
 
-### Repeated run
-
-In the original benchmark one run was an outlier and was run a second time: PyWGCNA,
-25,000 genes, replicate 1 took 2,856 s (2,041 s of it in soft-threshold selection), against
-953 and 1,125 s for replicates 2 and 3. The second run took 960 s and gave the same genes,
-soft-threshold table, selected power and modules. Supplementary Table S3 and Figure 2 use the
-second run.
-
-To repeat a run, move its rows out of `timings.csv` and `memory.csv` (the launcher skips runs
-that are already recorded) and run, for example,
-`GENES=25000 REPLICATES=1 bash run/run_benchmark.sh pywgcna`. The first run's record is kept in
-`results/pywgcna/superseded/genes_25000_rep_1_2026-12-11/`.
-
 ## Requirements
 
 - x86-64 Linux with at least 32 CPUs, and enough RAM for the largest gene set (one
