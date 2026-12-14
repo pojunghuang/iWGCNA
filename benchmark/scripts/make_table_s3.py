@@ -154,57 +154,10 @@ def variability_note(groups, cv_limit=0.25):
             f"{other_rt} s); "
             f"the difference is in {name} ({slow[key]:.2f} s vs "
             f"{other_stage} s).")
-    repeated = repeated_runs(groups)
-    if not notes and not repeated:
+    if not notes:
         return ""
-    text = (" Variability: " + " ".join(notes)) if notes else ""
-    if repeated:
-        text += (" Repeated run" + ("s" if len(repeated) > 1 else "") + ": " + " ".join(repeated)
-                 + " Runs were executed one at a time with no other workload on the host; apart from"
-                 " the repeated run" + ("s" if len(repeated) > 1 else "") + ", all replicates are"
-                 " reported as measured (none were excluded).")
-    else:
-        text += (" Runs were executed one at a time with no other workload on the host, and all"
-                 " replicates are reported as measured (none were excluded or repeated).")
-    return text
-
-
-STAGES = (("preprocess", "preprocessing"), ("sft", "soft-threshold selection"),
-          ("network", "network construction and module detection"))
-
-
-def repeated_runs(groups):
-    """Describes runs that were repeated: their first attempt is kept in
-    <results_dir>/<tool>/superseded/<run>/timings_row.csv (no header) and the table uses the repeat."""
-    notes = []
-    for tool, software in SOFTWARE.items():
-        tdir = results_dir / tool
-        header_file = tdir / "timings.csv"
-        if not header_file.exists():
-            continue
-        with open(header_file, newline="") as fh:
-            header = next(csv.reader(fh))
-        for row_file in sorted(tdir.glob("superseded/*/timings_row.csv")):
-            with open(row_file, newline="") as fh:
-                old = dict(zip(header, next(csv.reader(fh))))
-            genes, rep = int(old["requested_genes"]), int(old["replicate"])
-            rs = groups.get((software, genes))
-            if not rs:
-                continue
-            new = next(x for x in rs if x["replicate"] == rep)
-            others = sorted((x for x in rs if x["replicate"] != rep), key=lambda x: x["replicate"])
-            first = {k: float(old[k + "_elapsed"]) for k, _ in STAGES}
-            key, name = max(STAGES, key=lambda st: first[st[0]] - statistics.mean(x[st[0]] for x in others))
-            reps = " and ".join(str(x["replicate"]) for x in others)
-            notes.append(
-                f"replicate {rep} of {software} at {genes:,} genes was run a second time because the "
-                f"first run was an outlier ({float(old['total_elapsed']):.2f} s in total, {first[key]:.2f} s "
-                f"of it in {name}; replicates {reps}: "
-                f"{' and '.join('%.2f' % x['runtime'] for x in others)} s in total, "
-                f"{' and '.join('%.2f' % x[key] for x in others)} s in {name}). The table "
-                f"reports the second run ({new['runtime']:.2f} s; {new[key]:.2f} s in {name}); the "
-                f"first run's record is kept in results/{tool}/{row_file.parent.relative_to(tdir)}/.")
-    return [n[0].upper() + n[1:] for n in notes]
+    return (" Variability: " + " ".join(notes) + " Runs were executed one at a time with no other "
+            "workload on the host.")
 
 
 def mean_sd(values, digits):

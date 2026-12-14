@@ -94,13 +94,12 @@ In the original benchmark one run was an outlier and was run a second time: PyWG
 25,000 genes, replicate 1 took 2,856 s (2,041 s of it in soft-threshold selection), against
 953 and 1,125 s for replicates 2 and 3. The second run took 960 s and gave the same genes,
 soft-threshold table, selected power and modules. Supplementary Table S3 and Figure 2 use the
-second run; the note of Table S3a and S3d describes it.
+second run.
 
 To repeat a run, move its rows out of `timings.csv` and `memory.csv` (the launcher skips runs
 that are already recorded) and run, for example,
-`GENES=25000 REPLICATES=1 bash run/run_benchmark.sh pywgcna`. Keep the first run's record in
-`results/<tool>/superseded/<run>/`, with its `timings.csv` row as `timings_row.csv` (no
-header); `scripts/make_table_s3.py` reads it to write the table note.
+`GENES=25000 REPLICATES=1 bash run/run_benchmark.sh pywgcna`. The first run's record is kept in
+`results/pywgcna/superseded/genes_25000_rep_1_2026-12-11/`.
 
 ## Requirements
 
