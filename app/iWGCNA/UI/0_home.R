@@ -29,10 +29,15 @@ bs4Dash::tabItem(
                   style = "simple", color = "primary", size = "lg",
                   no_outline = FALSE, class = "home-button home-button-primary"
                 ),
-                shinyWidgets::actionBttn(
-                  inputId = "home_demo", label = "Try gastric cancer demo",
-                  style = "bordered", color = "primary", size = "lg",
-                  no_outline = FALSE, class = "home-button home-button-secondary"
+                div(
+                  class = "home-demo",
+                  shinyWidgets::actionBttn(
+                    inputId = "home_demo", label = "Run example analysis",
+                    style = "bordered", color = "primary", size = "lg",
+                    no_outline = FALSE, class = "home-button home-button-secondary"
+                  ),
+                  tags$span(class = "home-demo-caption",
+                            "Gastric cancer \u00b7 GSE15459 \u00b7 192 samples")
                 )
               ),
               tags$p(class = "home-note", "No programming or local installation required.")
@@ -87,23 +92,23 @@ bs4Dash::tabItem(
           elevation = 0,
           tags$h2("Performance under the tested configurations"),
           tags$p(class = "home-benchmark-context",
-                 "30,000 genes \u00b7 100 RNA-seq samples \u00b7 full TOM"),
+                 "30,000 genes \u00b7 100 RNA-seq samples \u00b7 32 threads \u00b7 mean of 3 runs"),
           fluidRow(
             column(
               width = 9,
               div(class = "home-chart", HTML('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 232" role="img" aria-labelledby="home-chart-title home-chart-desc">
             <title id="home-chart-title">Network analysis elapsed time</title>
-            <desc id="home-chart-desc">R WGCNA with reference BLAS: 230.80 minutes. PyWGCNA: 34.49 minutes. iWGCNA with OpenBLAS: 6.99 minutes. Lower is faster.</desc>
+            <desc id="home-chart-desc">R WGCNA with reference BLAS: 200.47 minutes. PyWGCNA: 26.84 minutes. iWGCNA with OpenBLAS: 4.14 minutes. Lower is faster.</desc>
             <g font-family="Arial, sans-serif" font-size="16" fill="#292d32">
               <text x="151" y="38" text-anchor="end"><tspan x="151">R WGCNA</tspan><tspan x="151" dy="19">(reference BLAS)</tspan></text>
               <text x="151" y="105" text-anchor="end">PyWGCNA</text>
               <text x="151" y="147" text-anchor="end"><tspan x="151" font-weight="700">iWGCNA</tspan><tspan x="151" dy="19">(OpenBLAS)</tspan></text>
-              <rect x="170" y="28" width="553.92" height="29" rx="2" fill="#adb5bd"/>
-              <rect x="170" y="83" width="82.776" height="29" rx="2" fill="#79d4da"/>
-              <rect x="170" y="138" width="16.776" height="29" rx="2" fill="#17a2b8"/>
-              <text x="735.92" y="48">230.80 min</text>
-              <text x="264.776" y="103">34.49 min</text>
-              <text x="198.776" y="158">6.99 min</text>
+              <rect x="170" y="28" width="481.124" height="29" rx="2" fill="#adb5bd"/>
+              <rect x="170" y="83" width="64.411" height="29" rx="2" fill="#79d4da"/>
+              <rect x="170" y="138" width="9.937" height="29" rx="2" fill="#17a2b8"/>
+              <text x="663.124" y="48">200.47 min</text>
+              <text x="246.411" y="103">26.84 min</text>
+              <text x="191.937" y="158">4.14 min</text>
               <g stroke="#626970" stroke-width="1.5" fill="none">
                 <path d="M170 15V182H770"/>
                 <path d="M170 182v7 M290 182v7 M410 182v7 M530 182v7 M650 182v7 M770 182v7"/>
@@ -121,15 +126,15 @@ bs4Dash::tabItem(
               width = 3,
               div(
                 class = "home-speedups",
-                div(class = "home-speedup", tags$strong("33.02\u00d7"),
+                div(class = "home-speedup", tags$strong("48.42\u00d7"),
                     tags$p("speedup vs R WGCNA with reference BLAS")),
-                div(class = "home-speedup", tags$strong("4.93\u00d7"),
+                div(class = "home-speedup", tags$strong("6.48\u00d7"),
                     tags$p("vs PyWGCNA"))
               )
             )
           ),
           tags$p(class = "home-benchmark-note",
-                 "Timed network-analysis steps; three runs per configuration. Speedups reflect the tested BLAS configurations.")
+                 "Total elapsed time for preprocessing, soft-threshold selection, network construction and module detection (input file reading excluded); dual Intel Xeon Silver 4114. R WGCNA 1.74 with reference BLAS; iWGCNA (R WGCNA 1.74) and PyWGCNA 2.2.1 with OpenBLAS 0.3.31. Speedups reflect the tested BLAS configurations.")
         )
       )
     )

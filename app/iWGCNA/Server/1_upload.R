@@ -94,7 +94,7 @@ output$exp_file_ui <- renderUI({
 # Demo
 observeEvent(input$demo_on, {
   if (input$demo_on) {
-    showModal(modalDialog(title = "Loading...", easyClose = FALSE, footer = NULL))
+    showModal(modalDialog(title = "Loading data", easyClose = FALSE, footer = NULL))
     shinyalert("Success", "Demo gene expression file has been successfully loaded.", type = "success")
     
     exp.ds$switch_genename <- FALSE
@@ -159,7 +159,7 @@ observeEvent(input$data_upload, {
     return()
   }
   
-  showModal(modalDialog(title = "Loading...", easyClose = FALSE, footer = NULL))
+  showModal(modalDialog(title = "Loading data", easyClose = FALSE, footer = NULL))
   
   exp.ds$gene_sample_count <- FALSE
   exp.ds$switch_genename <- FALSE
@@ -264,7 +264,6 @@ observeEvent(input$step2, {
   
   print("Step 2 button clicked, proceed to STEP 2_Data Preprocessing.")
   updateTabItems(session, "steps", "preprocessing")
-  shiny::hideTab(inputId = "pre_tabs", target = "outlier_tab")
 })
 
 ########################################
@@ -285,7 +284,7 @@ addPopover(
     content = "Normalized Read Count: RPKM, FPKM, TPM, CPM",
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE  # Ensure HTML content is parsed
   )
 )

@@ -112,7 +112,7 @@ bs4Dash::tabItem(
               )
             ),
             shinyWidgets::awesomeCheckbox(
-              inputId = "demo_on", label = "Use Demo", value = FALSE, status = "info"
+              inputId = "demo_on", label = "Use demo data", value = FALSE, status = "info"
             ),
             tags$details(
               tags$summary(style = "cursor: pointer;", "Show description"),
@@ -125,7 +125,7 @@ bs4Dash::tabItem(
             ),
             div(
               class = "analysis-next",
-              downloadButton("download", "Download Demo", class = "btn-outline-info analysis-button")
+              downloadButton("download", "Download demo data", class = "btn-outline-info analysis-button")
             )
           )
         )

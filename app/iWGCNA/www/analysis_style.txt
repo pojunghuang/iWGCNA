@@ -84,6 +84,50 @@
 .analysis-page .analysis-results { margin-top: 0; }
 .analysis-page .analysis-plot-scroll { width: 100%; margin-top: 14px; overflow: auto; }
 
+/* Collapsible step cards: add .analysis-collapsible (+ .is-open) to .analysis-step,
+   .analysis-collapse-toggle to its heading, and wrap the content in .analysis-step-body */
+.analysis-page .analysis-collapse-toggle { cursor: pointer; user-select: none; }
+.analysis-page .analysis-collapse-toggle:focus-visible { outline: 3px solid rgba(23,162,184,.35); outline-offset: 4px; border-radius: 8px; }
+.analysis-page .analysis-collapse-icon { flex: 0 0 auto; align-self: center; margin-left: auto; color: #6c757d; font-size: 16px; transition: transform .2s ease; }
+.analysis-page .analysis-collapse-toggle:hover .analysis-collapse-icon { color: var(--analysis-info); }
+.analysis-page .analysis-collapsible.is-open .analysis-collapse-icon { transform: rotate(180deg); }
+.analysis-page .analysis-collapsible:not(.is-open) .analysis-step-body { display: none; }
+.analysis-page .analysis-collapsible:not(.is-open) > .analysis-step-heading { margin-bottom: 0; }
+.analysis-page .analysis-collapsible:not(.is-open) .analysis-switch { margin-top: 12px; }
+
+/* Outlier removal (2. Preprocessing card 4) */
+.analysis-page .btn.analysis-remove-button { width: 100%; min-height: 44px; border-radius: 8px; font-size: 16px; font-weight: 700; background: #fff; border: 2px solid #c0392b; color: #c0392b; }
+.analysis-page .btn.analysis-remove-button:hover { background: #fdecea; border-color: #a93226; color: #a93226; }
+.analysis-page .analysis-removed-note { color: #1e7e34; }
+.analysis-page .analysis-outlier-panel { margin: 4px 0 16px; padding: 16px 18px 10px; border: 1px solid #dfe6e9; border-left: 4px solid #c0392b; border-radius: 10px; background: #fff; }
+.analysis-page .analysis-outlier-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: #c0392b; }
+.analysis-page .analysis-outlier-head h3 { margin: 0; font-size: 18px; font-weight: 700; color: #16353d; }
+.analysis-page .analysis-optional { font-size: 12px; font-weight: 700; color: #5b6f75; background: #eef2f3; border-radius: 999px; padding: 2px 10px; }
+.analysis-page .analysis-outlier-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.analysis-page .analysis-outlier-select { flex: 1 1 320px; }
+.analysis-page .analysis-outlier-select .form-group { margin-bottom: 0; }
+.analysis-page .analysis-outlier-row .btn.analysis-remove-button { width: auto; min-width: 180px; height: 38px; min-height: 38px; padding: 0 18px; font-size: 15px; }
+.analysis-page .analysis-outlier-panel .analysis-hint { margin: 8px 0 4px; }
+
+/* plot_export_box(): maximizable plot box with an export toolbar */
+.analysis-page .analysis-plot-box { margin-top: 14px; }
+.analysis-page .analysis-plot-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-bottom: 6px; }
+.analysis-page .analysis-plot-toolbar .shiny-input-container { width: 108px !important; margin-bottom: 0; }
+.analysis-page .analysis-plot-toolbar .control-label { margin-bottom: 4px; font-size: 13px; font-weight: 600; color: #495057; }
+.analysis-page .analysis-plot-toolbar .form-control,
+.analysis-page .analysis-plot-toolbar .selectize-input { min-height: 36px; font-size: 14px; }
+.analysis-page .analysis-plot-download { height: 38px; padding: 0 16px; font-weight: 600; white-space: nowrap; }
+.analysis-page .analysis-plot-download .fa { margin-right: 6px; }
+.analysis-page .analysis-plot-options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 22px; margin-top: 8px; padding: 10px 12px 2px; border: 1px solid #e3e7ea; border-radius: 8px; background: #f8fafb; }
+.analysis-page .analysis-plot-options > * { flex: 0 1 220px; min-width: 180px; }
+.analysis-page .analysis-plot-options .shiny-input-container { width: 100% !important; margin-bottom: 8px; }
+.analysis-page .analysis-plot-options .control-label { font-size: 13px; font-weight: 600; color: #495057; }
+.analysis-page .analysis-plot-hint { margin: 4px 0 10px; color: #6c757d; font-size: 13px; }
+.analysis-page .analysis-plot-hint .fa { margin-right: 4px; }
+.analysis-page .analysis-plot-area { width: 100%; overflow: auto; }
+.analysis-page .analysis-plot-area img { max-width: none; }
+.maximized-card .analysis-plot-area { overflow: auto; }
+
 /* Small screens */
 @media (max-width: 767px) {
   .analysis-page .analysis-page-heading h2 { font-size: 28px; }
@@ -117,6 +161,9 @@
 .iw-home .home-button-secondary.bttn-bordered:hover { background: var(--analysis-info-soft); }
 .iw-home .home-button:focus-visible { outline: 3px solid rgba(23,162,184,.4); outline-offset: 3px; }
 .iw-home .home-note { margin: 12px 0 0; color: #626970; font-size: 15px; }
+.iw-home .home-actions { align-items: flex-start; }
+.iw-home .home-demo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.iw-home .home-demo-caption { color: #626970; font-size: 13.5px; letter-spacing: .01em; }
 .iw-home .home-illustration { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; }
 .iw-home .home-features > .row > [class*="col-"] { display: flex; }
 .iw-home .home-features .card { width: 100%; }
@@ -154,7 +201,8 @@
   .iw-home .home-hero .card-body, .iw-home .home-performance .card-body { padding: 22px 16px; }
   .iw-home .home-eyebrow { font-size: 17px; }
   .iw-home .home-lead { font-size: 17px; }
-  .iw-home .home-actions { flex-direction: column; }
+  .iw-home .home-actions { flex-direction: column; align-items: stretch; }
+  .iw-home .home-demo { align-items: stretch; text-align: center; }
   .iw-home .home-button { width: 100%; padding-left: 12px; padding-right: 12px; font-size: 17px; }
   .iw-home .home-performance h2 { font-size: 23px; }
   .iw-home .home-benchmark-context { font-size: 16px; }
@@ -440,15 +488,120 @@ body.sidebar-collapse
 }
 
 /* next step button */
+/* Solid dark teal + shadow so "go to next step" stands out from the light
+   page and differs from the lighter teal run buttons; pulses briefly when it
+   appears (shinyjs::show) to draw attention. */
 .analysis-page .btn.analysis-next-button {
-  background: #fff;
-  border: 2px solid #138496;
-  color: #138496;
-  box-shadow: none;
+  background: #0b5e6b;
+  border: 2px solid #0b5e6b;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 94, 107, 0.35);
+  animation: analysis-next-pulse 1.6s ease-out 3;
 }
 
-.analysis-page .btn.analysis-next-button:hover {
-  background: #e8f6f8;
-  border-color: #117a8b;
-  color: #117a8b;
+.analysis-page .btn.analysis-next-button:hover,
+.analysis-page .btn.analysis-next-button:focus {
+  background: #084a55;
+  border-color: #084a55;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(11, 94, 107, 0.45);
 }
+
+.analysis-page .btn.analysis-next-button .fa,
+.analysis-page .btn.analysis-next-button .fas,
+.analysis-page .btn.analysis-next-button .fa-solid {
+  transition: transform 0.2s ease;
+}
+
+.analysis-page .btn.analysis-next-button:hover .fa,
+.analysis-page .btn.analysis-next-button:hover .fas,
+.analysis-page .btn.analysis-next-button:hover .fa-solid {
+  transform: translateX(4px);
+}
+
+@keyframes analysis-next-pulse {
+  0%   { box-shadow: 0 4px 12px rgba(11, 94, 107, 0.35), 0 0 0 0 rgba(23, 162, 184, 0.55); }
+  70%  { box-shadow: 0 4px 12px rgba(11, 94, 107, 0.35), 0 0 0 12px rgba(23, 162, 184, 0); }
+  100% { box-shadow: 0 4px 12px rgba(11, 94, 107, 0.35), 0 0 0 0 rgba(23, 162, 184, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analysis-page .btn.analysis-next-button { animation: none; }
+}
+
+/* Loading modals (every showModal(modalDialog(..., footer = NULL))) */
+@keyframes iw-spin { to { transform: rotate(360deg); } }
+@keyframes iw-slide { 0% { left: -40%; } 100% { left: 100%; } }
+#shiny-modal .modal-dialog:not(:has(.modal-footer)) { max-width: 420px !important; margin: 24vh auto 0 !important; }
+#shiny-modal .modal-content:not(:has(.modal-footer)) {
+  border: 0; border-radius: 14px; overflow: hidden; position: relative;
+  box-shadow: 0 18px 50px rgba(15, 42, 50, .28);
+}
+#shiny-modal .modal-content:not(:has(.modal-footer)) .modal-header {
+  border-bottom: 0; padding: 22px 24px 6px; align-items: center; justify-content: flex-start !important; gap: 14px;
+}
+#shiny-modal .modal-content:not(:has(.modal-footer)) .modal-header::before {
+  content: ""; flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid #d7ecef; border-top-color: #0b5e6b; animation: iw-spin .8s linear infinite;
+}
+#shiny-modal .modal-content:not(:has(.modal-footer)) .modal-title {
+  font-size: 17px; font-weight: 700; color: #16353d; margin: 0;
+}
+#shiny-modal .modal-content:not(:has(.modal-footer)) .modal-body {
+  padding: 4px 24px 26px 64px; color: #5b6f75; font-size: 14px; min-height: 8px;
+}
+#shiny-modal .modal-content:not(:has(.modal-footer)) .modal-body p { margin: 2px 0; }
+#shiny-modal .modal-content:not(:has(.modal-footer))::after {
+  content: ""; position: absolute; bottom: 0; height: 3px; width: 40%;
+  background: linear-gradient(90deg, transparent, #0b5e6b, transparent);
+  animation: iw-slide 1.4s ease-in-out infinite;
+}
+body:has(#shiny-modal) .modal-backdrop.show { opacity: .3; }
+
+/* Outputs that are recalculating: dim + small spinner (replaces waiter::autoWaiter) */
+.shiny-plot-output.recalculating, .shiny-html-output.recalculating,
+.html-widget-output.recalculating, .datatables.recalculating, .reactable.recalculating {
+  position: relative; opacity: 1 !important;
+}
+.shiny-plot-output.recalculating > *, .html-widget-output.recalculating > *,
+.datatables.recalculating > *, .reactable.recalculating > * { opacity: .35; transition: opacity .2s; }
+.shiny-plot-output.recalculating::after, .html-widget-output.recalculating::after,
+.datatables.recalculating::after, .reactable.recalculating::after {
+  content: ""; position: absolute; top: min(45%, 160px); left: 50%; width: 30px; height: 30px; margin-left: -15px;
+  border-radius: 50%; border: 3px solid #d7ecef; border-top-color: #0b5e6b;
+  animation: iw-spin .8s linear infinite; z-index: 5;
+}
+@media (prefers-reduced-motion: reduce) {
+  #shiny-modal .modal-header::before, .recalculating::after { animation-duration: 2.4s; }
+  #shiny-modal .modal-content::after { animation: none; left: 30%; }
+}
+
+/* table headings under plots (5. Hub) */
+.analysis-page .analysis-table-title { font-size: 16px; font-weight: 700; color: #16353d; margin: 18px 0 8px; }
+
+/* Empty state with the main action (5. Hub, before generating) */
+.analysis-page .analysis-empty-state {
+  margin: 16px 0; padding: 40px 28px; text-align: center;
+  border: 2px dashed #9fd3db; border-radius: 14px; background: #f4fafb;
+}
+.analysis-page .analysis-empty-state .analysis-empty-icon { font-size: 34px; color: #0b5e6b; margin-bottom: 12px; }
+.analysis-page .analysis-empty-state h3 { font-size: 20px; font-weight: 700; color: #16353d; margin: 0 0 6px; }
+.analysis-page .analysis-empty-state p { color: #5b6f75; margin: 0 auto 20px; max-width: 460px; }
+.analysis-page .analysis-empty-state .btn.analysis-cta {
+  width: auto; min-width: 280px; padding: 12px 28px; font-size: 17px;
+  background: #0b5e6b; border-color: #0b5e6b; box-shadow: 0 6px 16px rgba(11, 94, 107, .25);
+}
+.analysis-page .analysis-empty-state .btn.analysis-cta:hover { background: #094d58; border-color: #094d58; }
+
+/* Section labels between groups of step cards (page 3) */
+.analysis-page .analysis-phase-label { margin: 4px 2px 10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5b6f75; }
+.analysis-page .analysis-next > .analysis-phase-label { margin-top: 8px; }
+
+/* Info buttons show their popover on hover; keep it readable */
+.popover { max-width: 340px; font-size: 13.5px; line-height: 1.5; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.popover .popover-header { font-size: 13px; font-weight: 700; }
+
+/* Two short inputs side by side inside a step card (page 6) */
+.analysis-page .analysis-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.analysis-page .analysis-fields-row .form-group { margin-bottom: 8px; }
+.analysis-page .analysis-fields-row label { font-size: 13px; }

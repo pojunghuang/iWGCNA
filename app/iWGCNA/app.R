@@ -26,7 +26,16 @@ library(ggprism)
 # WGCNA 
 # library(WGCNA)
 
-WGCNA::enableWGCNAThreads(nThreads = 20)
+# Thread count: IWGCNA_THREADS (set by the macOS app) or up to 20 cores
+WGCNA::enableWGCNAThreads(nThreads = as.integer(Sys.getenv(
+  "IWGCNA_THREADS", min(20L, parallel::detectCores()))))
+# enableWGCNAThreads() also registers a forking foreach backend (used by
+# pickSoftThreshold). On macOS, forked children that call BLAS after Accelerate
+# has started its threads segfault, and their exit deletes the shared tempdir(),
+# breaking every later plot. There, run foreach sequentially; WGCNA's C code keeps
+# its own threads and Accelerate parallelizes the BLAS calls. On Linux (OpenBLAS)
+# the forking backend is kept: it makes pickSoftThreshold 3-5 times faster.
+if (Sys.info()[["sysname"]] == "Darwin") foreach::registerDoSEQ()
 
 # Draw sft plot
 # library(ggrepel)
@@ -51,6 +60,9 @@ conflicts_prefer(bs4Dash::actionButton)
 conflicts_prefer(plotly::layout)
 conflicts_prefer(shinyscreenshot::runExample)
 conflicts_prefer(WGCNA::cor)
+
+# shared figure export toolbar (plot_export_box / plot_export_register)
+source("Server/plot_export.R")
 
 # set the max upload file size
 options(shiny.maxRequestSize = 100 * 1024^2) 
@@ -95,7 +107,7 @@ ui <- dashboardPage(
         class = "nav-item dropdown",
         tags$a(
           class = "nav-link iw-header-link iw-header-github",
-          href = "https://github.com/pojunghuang/iWGCNA",
+          href = "https://github.com/pojunghuang/iWGCNA/",
           target = "_blank",
           rel = "noopener noreferrer",
           icon("github"),
@@ -115,7 +127,7 @@ ui <- dashboardPage(
       menuItem("Home", tabName = "home", icon = icon("home")),
       menuItem("1. Data Upload", tabName = "upload", icon = icon("upload")),
       menuItem("2. Preprocessing", tabName = "preprocessing", icon = icon("filter")),
-      menuItem("3. Network Construction and Gene Group (Module) Detection", tabName = "create", icon = icon("check-to-slot")),
+      menuItem("3. Network Construction and Gene Module Detection", tabName = "create", icon = icon("check-to-slot")),
       menuItem("4. Module-Trait Association", tabName = "interested", icon = icon("location-pin")),
       menuItem("5. Hub Gene Identification", tabName = "hub", icon = icon("star", class = "fa-solid")),
       menuItem("6. Functional Enrichment Analysis", tabName = "function", icon = icon("map")),
@@ -160,7 +172,6 @@ ui <- dashboardPage(
         border: 2px solid #17a2b8;    /* 外框 */
       }
     "),
-    waiter::autoWaiter(html = waiter::spin_3circles()),
     tabItems(
       tabItem(tabName = "home", source("UI/0_home.R", local = TRUE)$value),
       tabItem(tabName = "upload", source("UI/1_upload.R", local = TRUE)$value),

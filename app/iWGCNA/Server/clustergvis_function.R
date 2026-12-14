@@ -1,7 +1,37 @@
+# STRING enrichment request. Replaces STRINGdb's get_enrichment(), which
+# builds the background parameter by appending IDs one at a time (quadratic:
+# minutes for a 20,000-gene background). One response holds every category,
+# so it is cached per gene set and reused for the BP / MF / CC / KEGG calls.
+.string_enrich_cache <- new.env(parent = emptyenv())
+string_enrichment <- function(string_db, ids, category, background = NULL) {
+  ids <- unique(ids[!is.na(ids)])
+  # Hashed: a key built from the gene list itself exceeds R's 10,000-byte
+  # limit on variable names for modules of more than about 1,000 genes.
+  key <- digest::digest(list(string_db$stable_url, string_db$species, sort(ids), sort(background)))
+  ann <- .string_enrich_cache[[key]]
+  if (is.null(ann)) {
+    params <- list(species = string_db$species, identifiers = paste0(ids, "%0d", collapse = ""))
+    if (length(background)) {
+      params$background_string_identifiers <- paste0(background, "%0d", collapse = "")
+    }
+    txt <- STRINGdb:::postFormSmart(paste0(string_db$stable_url, "/api/tsv/enrichment?"), .params = params)
+    ann <- utils::read.table(text = txt, sep = "\t", stringsAsFactors = FALSE,
+                             quote = "", fill = TRUE, header = TRUE)
+    assign(key, ann, envir = .string_enrich_cache)
+  }
+  if (!is.null(category) && category != "All" && "category" %in% names(ann)) {
+    ann <- ann[ann$category == category, , drop = FALSE]
+  }
+  ann
+}
+
 myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), OrgDb = NULL, id.trans = TRUE,
                             fromType = "SYMBOL", toType = c("ENTREZID"), all_genes = NULL, readable = TRUE, 
                             organism = "hsa", padjCutoff = 0.05, topn = 5, add.gene = FALSE, use_internal_data = FALSE,
-                            seed = 2025825, stringdb = FALSE, string_org = NULL, string_version = NULL) {
+                            seed = 2025825, stringdb = FALSE, string_org = NULL, string_version = NULL,
+                            string_bg = NULL) {
+  # string_bg: NULL (STRING's whole-genome background) or a list from
+  # func_string_background(): $map (gene -> STRING_id) and $ids (background IDs).
   type <- match.arg(type)
   
   if(stringdb){
@@ -35,6 +65,10 @@ myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), O
     universe <- unique(universe)
   }
   
+  # Every term that passed padjCutoff (before topn), with full details, for the
+  # downloadable enrichment table; returned as attr(result, "detail").
+  details <- list()
+
   result <- purrr::map_df(seq_along(unique(enrich.data$cluster)), function(x) {
     
     # filter
@@ -53,6 +87,10 @@ myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), O
       }
     } else {
       target.gene <- unique(as.character(tmp$gene))
+      if (!is.null(string_bg)) {
+        # With a background, STRING needs STRING IDs: map with the same table.
+        target.gene <- unique(string_bg$map$STRING_id[string_bg$map$gene %in% target.gene])
+      }
     }
     
     if (length(target.gene) == 0L) return(NULL)
@@ -66,7 +104,7 @@ myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), O
           universe = universe
         )
       } else {
-        ego <- string_db$get_enrichment(target.gene, category = string_type)
+        ego <- string_enrichment(string_db, target.gene, string_type, string_bg$ids)
       }
       
     } else if (type %in% "KEGG") {
@@ -86,7 +124,7 @@ myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), O
           ego <- ego
         }
       } else{
-        ego <- string_db$get_enrichment(target.gene, category = string_type)
+        ego <- string_enrichment(string_db, target.gene, string_type, string_bg$ids)
       }
     }
     
@@ -129,9 +167,26 @@ myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), O
         if (nrow(df) == 0) return(NULL)
       }
       
+      top <- if (is.null(topn)) Inf else if (length(topn) == 1) topn else topn[x]
+      shown <- seq_len(nrow(df)) <= top
+      details[[x]] <<- if (stringdb) {
+        data.frame(group = df$group, Category = type, Term_ID = df$term,
+                   Description = df$description, Gene_count = df$number_of_genes,
+                   Background_gene_count = df$number_of_genes_in_background,
+                   Gene_ratio_percent = df$ratio, P_value = df$p_value,
+                   Adjusted_P_value = df$fdr, Shown_in_plot = shown,
+                   Genes = df$preferredNames, stringsAsFactors = FALSE)
+      } else {
+        data.frame(group = df$group, Category = type, Term_ID = df$ID,
+                   Description = df$Description, Gene_count = df$Count,
+                   Background_gene_count = as.numeric(sub("/.*$", "", df$BgRatio)),
+                   Gene_ratio_percent = df$ratio, P_value = df$pvalue,
+                   Adjusted_P_value = df$p.adjust, Shown_in_plot = shown,
+                   Genes = gsub("/", ",", df$geneID), stringsAsFactors = FALSE)
+      }
+
       # whether save all res
       if(!is.null(topn)){
-        top <- if (length(topn) == 1) topn else topn[x]
         df <- dplyr::slice_head(df, n = top)
       }
       
@@ -166,6 +221,7 @@ myenrichCluster <- function(object = NULL, type = c("BP", "MF", "CC", "KEGG"), O
     }
   }
   
+  attr(result, "detail") <- if (length(details)) do.call(rbind, details) else NULL
   return(result)
 }
 

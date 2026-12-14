@@ -7,8 +7,54 @@ cre_network_name <- function(value) {
   unname(c(unsigned = "Unsigned", signed = "Signed", `signed hybrid` = "Signed hybrid")[value])
 }
 
-# Server
-shiny::hideTab(inputId = "create_tabs", target = "module_detection_tab")
+# 3a and 3b share one page: collapse/expand the step cards from the server.
+cre_cards <- function(open = character(), close = character()) {
+  js <- c(
+    sprintf("$('#%s').addClass('is-open').find('.analysis-collapse-toggle').attr('aria-expanded', true);", open),
+    sprintf("$('#%s').removeClass('is-open').find('.analysis-collapse-toggle').attr('aria-expanded', false);", close)
+  )
+  shinyjs::runjs(paste(js, collapse = "\n"))
+}
+# Demo data: default to power = 10, the value used in the published study
+# (GSE15459, unsigned network), whatever the scale-free fit recommends.
+cre_demo_power <- function() {
+  isTRUE(input$demo_on) && identical(networktype(), "unsigned")
+}
+# Demo data with the default settings: load the precomputed results in Demo/
+# (demo_sft, demo_net, demo_kwithin, demo_tom) instead of recomputing them.
+# They match a fresh run on Linux/OpenBLAS to floating-point precision.
+# step = "sft" checks the data and network type; step = "net" also checks the
+# network settings (power 10, minimum module size 30, merge height 0.25, one block).
+cre_demo_cache <- function(step = c("sft", "net")) {
+  step <- match.arg(step)
+  if (!isTRUE(input$demo_on) || is.null(exp.ds$table2)) return(FALSE)
+  sample_path <- "Demo/demo_sample_ids.RDS"
+  ok <- identical(input$normalized_method, "raw") &&
+    isFALSE(input$low_expression_filter) &&
+    identical(input$gene_selection, "all") &&
+    ncol(exp.ds$table2) == 21653L &&
+    identical(networktype(), "unsigned") &&
+    file.exists(sample_path) &&
+    identical(rownames(exp.ds$table2), readRDS(sample_path))
+  if (ok && step == "net") {
+    ok <- isTRUE(power() == 10) && isTRUE(mms() == 30) && isTRUE(mch() == 0.25) &&
+      isTRUE(mbs() >= ncol(exp.ds$table2)) &&
+      all(file.exists(file.path("Demo", c("demo_net.RDS", "demo_kwithin.RDS", "demo_tom.RDS"))))
+  }
+  isTRUE(ok)
+}
+cre_demo_notice <- function() {
+  showNotification(
+    tagList(icon("circle-info"), " Demo settings match. Loading precomputed results."),
+    type = "message", duration = 10, closeButton = TRUE
+  )
+}
+cre_view_choices <- function(network = FALSE) {
+  ch <- c("Soft-threshold plot" = "sft", "Soft-threshold table" = "sft_table")
+  if (network) ch <- c(ch, "Dendrogram" = "dendro", "TOM heatmap" = "tom",
+                       "Module bar plot and table" = "barplot")
+  ch
+}
 
 ##################################################################
 # step 1 : Calculate Soft threshold ####
@@ -41,49 +87,31 @@ observeEvent(input$cre_run, {
   # Hide prior completion controls before evaluating a new set of parameters.
   shinyjs::hide("cre_power_summary_ui")
   shinyjs::hide("cre_network_summary_ui")
-  shinyjs::hide("step3b_ui")
+  shinyjs::hide("cre_net_settings")
   shinyjs::hide("step4_ui")
   shinyjs::hide("step6_ui")
-  shiny::hideTab(inputId = "create_tabs", target = "module_detection_tab")
   cre_power_summary_saved(NULL)
   cre_network_summary_saved(NULL)
   exp.ds$sft = list()
   
   showModal(modalDialog(
-    title = "Loading...",
+    title = "Evaluating soft-threshold powers",
     easyClose = FALSE,
     footer = NULL,
-    div(id = "creat_step1", tags$p("Calculate the power......")),
-    div(id = "creat_step2", shinyjs::hidden(tags$p("Ploting......")))
+    div(id = "creat_step1", tags$p("Calculating scale-free fit for each power…")),
+    div(id = "creat_step2", shinyjs::hidden(tags$p("Drawing plots…")))
   ))
   
   print(networktype())
   
-  cached_samples <- readRDS("Demo/demo_sample_ids.RDS")
-  current_samples <- rownames(exp.ds$table2)
-  samples_match <- identical(current_samples, cached_samples)
-  
-  use_demo_sft <- isTRUE(input$demo_on) &&
-    identical(input$normalized_method, "raw") &&
-    isFALSE(input$low_expression_filter) &&
-    identical(input$gene_selection, "all") &&
-    ncol(exp.ds$table2) == 21653L &&
-    samples_match &&
-    identical(networktype(), "unsigned")
-  
-  if (isTRUE(use_demo_sft)) {
+  if (cre_demo_cache("sft")) {
     print("Loading precomputed Demo sft")
-    showNotification(
-      tagList(
-        icon("circle-info"), " Demo settings match. Loading precomputed results."
-      ), type = "message", duration = 6, closeButton = TRUE
-    )
+    cre_demo_notice()
     exp.ds$sft <- readRDS("Demo/demo_sft.RDS")
   } else {
     power <- c(c(1:10), seq(from = 12, to = 30, by = 2))
-    
     exp.ds$sft <- WGCNA::pickSoftThreshold(
-      exp.ds$table2, powerVector = power, networkType = networktype(), 
+      exp.ds$table2, powerVector = power, networkType = networktype(),
       RsquaredCut = rscut(), verbose = 5, blockSize = mbs())
   }
     
@@ -110,45 +138,6 @@ observeEvent(input$cre_run, {
     )
   })
   
-  output$cre_choose_ui <- renderUI({
-    radioGroupButtons(
-      inputId = "cre_choose",
-      choices = c(`<i class='fa fa-pie-chart'></i>` = "plot",
-                  `<i class='fa fa-table'></i>` = "table"),
-      selected = "plot", justified = TRUE, width = "50", status = "info"
-    )
-  })
-  
-  ## show sft plot
-  output$cre_sftplot <- renderPlot({
-    if(is.null(exp.ds$table2)){return()}
-    if(length(exp.ds$sft) == 0){return()}
-    print("start plotting")
-    
-    p1 <- ggplot(exp.ds$sft.data, aes(Power, signed_R2, label = Power)) +
-      geom_point(color = "gray10") +
-      ggrepel::geom_text_repel(aes(label = Power)) +
-      geom_hline(yintercept = rscut(), color = "red") +
-      labs(
-        x = "Soft threshold (power)",
-        y = expression(paste("Scale-free topology fit - ", R^{2})),
-        title = "Scale independence"
-      ) + 
-      theme_bw()
-    
-    p2 <- ggplot(exp.ds$sft.data, aes(Power, mean.k., label = Power)) +
-      geom_point(color = "gray10") +
-      ggrepel::geom_text_repel(aes(label = Power)) +
-      labs(
-        x = "Soft threshold (power)",
-        y = "Mean connectivity (k)",
-        title = "Mean connectivity"
-      ) + 
-      theme_bw()
-    
-    patchwork::wrap_plots(p1, p2)
-    
-  }, width = reactive(input$sftplot_width), height = reactive(input$sftplot_height))
   
   ## Show sft table 
   output$cre_sfttab = renderReactable({
@@ -189,17 +178,7 @@ observeEvent(input$cre_run, {
   })
   
   output$powerselect_ui <- renderUI({
-    cached_samples <- readRDS("Demo/demo_sample_ids.RDS")
-    current_samples <- rownames(exp.ds$table2)
-    samples_match <- identical(current_samples, cached_samples)
-    
-    use_demo_net <- isTRUE(input$demo_on) &&
-      identical(input$normalized_method, "raw") &&
-      isFALSE(input$low_expression_filter) &&
-      identical(input$gene_selection, "all") &&
-      ncol(exp.ds$table2) == 21653L &&
-      samples_match &&
-      identical(networktype(), "unsigned")
+    use_demo_net <- cre_demo_power()
     
     if(use_demo_net){
       power <- 10
@@ -220,29 +199,13 @@ observeEvent(input$cre_run, {
   output$powerselect_hint <- renderUI({
     recommended <- exp.ds$recommended_power
     
-    use_demo_net <- FALSE
-    sample_path <- "Demo/demo_sample_ids.RDS"
-    
-    if (
-      isTRUE(input$demo_on) &&
-      identical(input$normalized_method, "raw") &&
-      isFALSE(input$low_expression_filter) &&
-      identical(input$gene_selection, "all") &&
-      !is.null(exp.ds$table2) &&
-      ncol(exp.ds$table2) == 21653L &&
-      identical(networktype(), "unsigned") &&
-      file.exists(sample_path)
-    ) {
-      cached_samples <- readRDS(sample_path)
-      current_samples <- rownames(exp.ds$table2)
-      
-      use_demo_net <- identical(current_samples, cached_samples)
-    }
+    use_demo_net <- cre_demo_power()
     
     hint <- if (use_demo_net) {
       paste0(
-        "For this demo configuration, power = 10 is recommended ",
-        "to match the setting used in the published study. ",
+        if (length(recommended) == 1L && is.finite(recommended))
+          paste0("The scale-free fit recommends power = ", recommended, ". ") else "",
+        "This demo uses power = 10 to match the published study. ",
         "You may select a different value."
       )
     } else if (
@@ -268,17 +231,18 @@ observeEvent(input$cre_run, {
     tags$p(class = "analysis-summary-note", "Settings used for this completed evaluation.")
   ))
   shinyjs::show("cre_power_summary_ui")
-  shinyjs::show("cre_download")
   shinyjs::show("cre_download_2")
-  shinyjs::show("step3b_ui")
-  shiny::showTab(inputId = "create_tabs", target = "module_detection_tab")
+  # These outputs sit in collapsible cards; keep them current while collapsed.
+  for (id in c("recommend", "powerselect_ui", "powerselect_hint")) {
+    outputOptions(output, id, suspendWhenHidden = FALSE)
+  }
+  shinyjs::hide("cre_empty_ui")
+  shinyjs::show("cre_net_settings")
+  updatePrettyRadioButtons(session, "cre_view", choices = cre_view_choices(FALSE),
+                           selected = "sft", inline = TRUE,
+                           prettyOptions = list(status = "info", fill = TRUE))
+  cre_cards(open = c("cre_step3", "cre_step4", "cre_step5"), close = c("cre_step1", "cre_step2"))
   removeModal()
-})
-
-## call next step btn
-observeEvent(input$step3b,{
-  updateTabsetPanel(session, "create_tabs", "module_detection_tab")
-  print("Step 3-2 button clicked, proceed to 3-2_Module detection.")
 })
 
 ##################################################################
@@ -333,11 +297,11 @@ observeEvent(input$cre_run2, {
   print("Creat_module_btn is clicked!!")
   
   showModal(modalDialog(
-    title = "Loading...",
+    title = "Constructing the network",
     easyClose = FALSE,
     footer = NULL,
-    div(id = "creat_step1", tags$p("Building the network......")),
-    div(id = "creat_step2", shinyjs::hidden(tags$p("Analyzing results & plotting......")))
+    div(id = "creat_step1", tags$p("Building the network and detecting modules…")),
+    div(id = "creat_step2", shinyjs::hidden(tags$p("Analyzing results and drawing plots…")))
   ))
   
   exp.ds$plot_tomhm <- FALSE
@@ -352,29 +316,10 @@ observeEvent(input$cre_run2, {
   print(tomtype())
   print(mbs())
   
-  # 是否符合預先儲存的Demo分析設定
-  cached_samples <- readRDS("Demo/demo_sample_ids.RDS")
-  current_samples <- rownames(exp.ds$table2)
-  samples_match <- identical(current_samples, cached_samples)
-  
-  use_demo_net <- isTRUE(input$demo_on) &&
-    identical(input$normalized_method, "raw") &&
-    isFALSE(input$low_expression_filter) &&
-    identical(input$gene_selection, "all") &&
-    ncol(exp.ds$table2) == 21653L &&
-    samples_match &&
-    identical(networktype(), "unsigned") &&
-    power() == 10 &&
-    mms() == 30 &&
-    mch() == 0.25
-  
-  if (isTRUE(use_demo_net)) {
+  use_demo_net <- cre_demo_cache("net")
+  if (use_demo_net) {
     print("Loading precomputed Demo network")
-    showNotification(
-      tagList(
-        icon("circle-info"), " Demo settings match. Loading precomputed results."
-      ), type = "message", duration = 30, closeButton = TRUE
-    )
+    cre_demo_notice()
     exp.ds$net <- readRDS("Demo/demo_net.RDS")
   } else {
     print("Building network")
@@ -414,10 +359,10 @@ observeEvent(input$cre_run2, {
   
   # Save RDS files here
   module_numbers <- as.data.frame(table(exp.ds$moduleColors))
-  colnames(module_numbers) <- c("Gene_Group_name","Gene_count")  
+  colnames(module_numbers) <- c("Gene_Module_name","Gene_count")  
   print(head(module_numbers))
   
-  module_numbers$Gene_count <- sapply(module_numbers$Gene_Group_name, function(name) {
+  module_numbers$Gene_count <- sapply(module_numbers$Gene_Module_name, function(name) {
     paste(exp.ds$Gene2module[exp.ds$Gene2module$Module == name, 1], collapse = ", ")
   })
   exp.ds$module_numbers <- module_numbers
@@ -426,7 +371,7 @@ observeEvent(input$cre_run2, {
   saveRDS(module_numbers, file2_path)
   
   # kWithin
-  if (isTRUE(use_demo_net)) {
+  if (use_demo_net) {
     print("Loading precomputed Demo kWithin")
     df <- readRDS("Demo/demo_kwithin.RDS")
   } else {
@@ -442,8 +387,8 @@ observeEvent(input$cre_run2, {
   
   exp.ds$connectivity_df <- connectivity_df
   
-  # exp.ds$TOM <- TOMsimilarityFromExpr(exp.ds$table2, power = power(), TOMType = tomtype(), networkType = networktype())
-  if (isTRUE(use_demo_net)) {
+  # TOM saved by blockwiseModules (single block), or the precomputed Demo TOM
+  if (use_demo_net) {
     print("Loading precomputed Demo TOM")
     exp.ds$TOM <- readRDS("Demo/demo_tom.RDS")
   } else {
@@ -456,30 +401,6 @@ observeEvent(input$cre_run2, {
   colnames(exp.ds$TOM) <- probes
   
   exp.ds$geneTree = exp.ds$net$dendrograms[[1]]
-  
-  output$cre_choose2_ui <- renderUI({
-    radioGroupButtons(
-      inputId = "cre_choose2",
-      choices = c(`<i class='fa fa-pie-chart'></i>` = "plot",
-                  `<i class='fa fa-table'></i>` = "table"),
-      selected = "plot", justified = TRUE, width = "50", status = "info"
-    )
-  })
-  
-  ## show cluster plot
-  output$cre_clustPlot <- renderPlot({
-    if(is.null(exp.ds$net)){return()}
-    
-    cluster_color <- exp.ds$moduleColors
-    names(cluster_color) <- names(exp.ds$net$colors)
-    
-    cluster_uncolor <- exp.ds$moduleUnColors
-    names(cluster_uncolor) <- names(exp.ds$net$unmergedColors)
-    
-    WGCNA::plotDendroAndColors(exp.ds$net$dendrograms[[1]], cbind(cluster_uncolor, cluster_color),
-                               c("unmerged", "merged"), dendroLabels = FALSE, addGuide = TRUE, hang = 0.03,
-                               guideHang = 0.05)
-  }, width = reactive(input$creplot_width), height = reactive(input$creplot_height))
   
   # plot TOM heatmap
   exp.ds$plot_tomhm <- TRUE
@@ -505,7 +426,7 @@ observeEvent(input$cre_run2, {
     
     reactable(
       exp.ds$module_tb, columns = list(
-        Module = colDef(name = "Gene Group (Number of Genes)", minWidth = 50),
+        Module = colDef(name = "Gene Module (Number of Genes)", minWidth = 50),
         module = colDef(show = FALSE),
         Genes =  colDef(name = "Gene IDs", minWidth = 100)
       ), 
@@ -517,7 +438,7 @@ observeEvent(input$cre_run2, {
           dplyr::select(Module, Gene)
         
         tableId <- paste0("plant_data_", index)
-        fileName <- paste0("Gene_Group_", exp.ds$module_tb$module[index], ".csv")
+        fileName <- paste0("Gene_Module_", exp.ds$module_tb$module[index], ".csv")
         
         htmltools::div(
           style = "padding: 1rem;",
@@ -539,36 +460,11 @@ observeEvent(input$cre_run2, {
     )
   })
   
-  # module bar plot
-  module_size <- exp.ds$Gene2module %>%
-    dplyr::filter(Module != "grey") %>%
-    count(Module, name = "Gene_count") %>%
-    arrange(desc(Gene_count))
-  
-  output$cre_module_barplot <- renderPlot({
-    ggplot(module_size, aes(x = Module, y = Gene_count, fill = Module)) +
-      geom_col(width = 0.8) +
-      geom_text(aes(label = Gene_count), vjust = -0.4, size = 3.5) +
-      scale_fill_manual(
-        values = setNames(
-          as.character(module_size$Module),
-          as.character(module_size$Module)
-        )
-      ) +
-      scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
-      labs(x = "Module", y = "Number of genes") +
-      theme_classic(base_size = 14) +
-      theme(
-        axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "none"
-      )
-  }, width = input$cre_module_barplot_width, input$cre_module_barplot_height)
-  
   cre_network_summary_saved(tagList(
     tags$p(tags$strong("Network type: "), cre_network_name(networktype())),
     tags$p(tags$strong("Soft-threshold power (β): "), power()),
-    tags$p(tags$strong("Minimum gene group size: "), mms()),
-    tags$p(tags$strong("Gene group merge cut height: "), mch()),
+    tags$p(tags$strong("Minimum gene module size: "), mms()),
+    tags$p(tags$strong("Gene module merge cut height: "), mch()),
     tags$p(
       tags$strong("Number of modules (excluding grey): "), length(unique(exp.ds$moduleColors)) - 1L
     ),
@@ -576,38 +472,15 @@ observeEvent(input$cre_run2, {
   ))
   shinyjs::show("cre_network_summary_ui")
   exp.ds$KME <- NULL
-  shinyjs::show("cre_download_4")
-  shinyjs::show("cre_download_5")
   shinyjs::show("cre_download_7")
-  shinyjs::show("cre_download_8")
   shinyjs::show("step4_ui")
   shinyjs::show("step6_ui")
+  updatePrettyRadioButtons(session, "cre_view", choices = cre_view_choices(TRUE),
+                           selected = "dendro", inline = TRUE,
+                           prettyOptions = list(status = "info", fill = TRUE))
+  cre_cards(close = c("cre_step3", "cre_step4", "cre_step5"))
   removeModal()
 })
-
-output$cre_TOMPlot <- renderPlot({
-  req(exp.ds$plot_tomhm)
-  
-  set.seed(123)
-  gene = names(exp.ds$table2)
-  partgene <- sample(gene, size = as.integer(input$cre_tom_num))
-  
-  dissTOM <- 1 - exp.ds$TOM
-  partTOM <- dissTOM[partgene, partgene]
-  
-  selectTree = hclust(as.dist(partTOM), method = "average")
-  selectColors <- exp.ds$Gene2module$Module[match(partgene, exp.ds$Gene2module$GID)]
-  
-  plotTOM = partTOM ^ 7
-  diag(plotTOM) = NA
-  
-  colors <- grDevices::heat.colors(50)
-  
-  name <- paste0("Topological Overlap Matrix heatmap (",as.integer(input$cre_tom_num) , " genes)")
-  
-  WGCNA::TOMplot(plotTOM, selectTree, selectColors, main = name, col = colors)
-}, width = reactive(input$cre_tom_width), height = reactive(input$cre_tom_height))
-
 
 ## call next step btn
 observeEvent(input$step4,{
@@ -622,45 +495,6 @@ observeEvent(input$step6,{
 ##################################################################
 ## download
 
-output$credownload <- downloadHandler(
-  filename = function() {
-    paste("03_SftPlot.png")
-  },
-  content = function(file) {
-    if(is.null(exp.ds$table2)){return()}
-    if(length(exp.ds$sft) == 0){return()}
-    
-    plot_width <- input$sftplot_width / 96 # 將像素轉換為英寸（DPI 假設為 96）
-    plot_height <- input$sftplot_height / 96 # 將像素轉換為英寸（DPI 假設為 96）
-    
-    sft.data <- exp.ds$sft$fitIndices
-    p1 <- ggplot(sft.data, aes(Power, SFT.R.sq, label = Power)) +
-      geom_point(color = "gray10") +
-      ggrepel::geom_text_repel(aes(label = Power)) +
-      geom_hline(yintercept = 0.8, color = "red") +
-      labs(
-        x = "Soft threshold (power)",
-        y = expression(paste("Scale-free topology fit - ", R^{2})),
-        title = "Scale independence"
-      ) + 
-      theme_bw()
-    
-    p2 <- ggplot(sft.data, aes(Power, mean.k., label = Power)) +
-      geom_point(color = "gray10") +
-      ggrepel::geom_text_repel(aes(label = Power)) +
-      labs(
-        x = "Soft threshold (power)",
-        y = "Mean connectivity (k)",
-        title = "Mean connectivity"
-      ) + 
-      theme_bw()
-    
-    sft_plot <- p1 + p2
-    ggsave(filename = file, plot = sft_plot, 
-           width = plot_width, height = plot_height, dpi = 300)
-  }
-)
-
 output$credownload2 <- downloadHandler(
   filename = function() {
     paste("03_SftTable.csv")
@@ -671,59 +505,14 @@ output$credownload2 <- downloadHandler(
   }
 )
 
-output$credownload4 <- downloadHandler(
-  filename = function() {
-    paste("03_ClusterDendrogram.png")
-  },
-  content = function(file) {
-    if (is.null(exp.ds$net)) return()
-    
-    # 因為Layout，所以直接設定好長寬才不會跑掉
-    png(filename = file, width = 3000, height = 2000, res = 300)
-    par(mar = c(2, 2, 1, 1)) # 增加上下左右的邊距
-    # par(mar = c(bottom, left, top, right))
-    
-    cluster_color <- exp.ds$moduleColors
-    names(cluster_color) <- names(exp.ds$net$colors)
-    
-    cluster_uncolor <- exp.ds$moduleUnColors
-    names(cluster_uncolor) <- names(exp.ds$net$unmergedColors)
-    
-    WGCNA::plotDendroAndColors(
-      exp.ds$net$dendrograms[[1]], cbind(cluster_uncolor, cluster_color), c("unmerged", "merged"), 
-      dendroLabels = FALSE, addGuide = TRUE, hang = 0.03, guideHang = 0.05
-    )
-    dev.off()
-  }
-)
-
-output$credownload5 <- renderUI({
-  screenshotButton(
-    label = "Download Plot",
-    download = TRUE, 
-    server_dir = tempdir(), 
-    id = "cre_TOMPlot", 
-    filename = "03_TOMPlot")
-})
-
 output$credownload7 <- downloadHandler(
   filename = function() {
-    paste("03_Gene2GeneGroup.csv")
+    paste("03_Gene2GeneModule.csv")
   },
   content = function(file) {
     write.table(x = exp.ds$module_numbers, file = file, sep = ",", quote = FALSE, row.names = FALSE)
   }
 ) 
-
-output$credownload8 <- renderUI({
-  screenshotButton(
-    label = "Download Plot",
-    download = TRUE, 
-    server_dir = tempdir(), 
-    id = "cre_module_barplot", 
-    filename = "03_Module_bar_plot"
-  )
-})
 
 ##################################################################
 ## show icon info.
@@ -731,12 +520,12 @@ output$credownload8 <- renderUI({
 addPopover(
   id = "Cutoff",
   options = list(
-    content = paste0("Set the cut-off value for the  scale free topology model fit (default: 0.9)",
+    content = paste0("Set the cut-off value for the scale-free topology model fit (default: 0.9)",
                      br(),
                      "Range : 0.0-1.0"),
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE  # Ensure HTML content is parsed
   )
 )
@@ -748,7 +537,7 @@ addPopover(
 #     content = paste0("Choose an appropriate or recommended power."),
 #     title = "More information",
 #     placement = "right",
-#     trigger = "click",
+#     trigger = "hover",
 #     html = TRUE  # Ensure HTML content is parsed
 #   )
 # )
@@ -757,15 +546,13 @@ addPopover(
 addPopover(
   id = "mms2",
   options = list(
-    content = paste0("The gene group minimum size for gene group detection is set to 30 by default",
+    content = paste0("The gene module minimum size for gene module detection is set to 30 by default",
                      br(),
-                     "If there are not enough genes, they cannot be divided into a gene group",
-                     br(),
-                     a("",href = "https://rdrr.io/cran/WGCNA/man/blockwiseModules.html", target="_blank")
+                     "If there are not enough genes, they cannot be divided into a gene module"
     ),
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE  # Ensure HTML content is parsed
   )
 )
@@ -773,11 +560,11 @@ addPopover(
 addPopover(
   id = "mch2",
   options = list(
-    content = paste0("Dendrogram cut height for gene group merging.",br(),
+    content = paste0("Dendrogram cut height for gene module merging.",br(),
                      "By default, the value is 0.25."),
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE  # Ensure HTML content is parsed
   )
 )
@@ -793,7 +580,7 @@ addPopover(
     ),
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE
   )
 )
@@ -809,7 +596,7 @@ addPopover(
     ),
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE
   )
 )
@@ -823,3 +610,90 @@ addPopover(
 
 
 
+
+
+##################################################################
+## figures (toolbar export via Server/plot_export.R)
+
+plot_export_register(
+  input, output, session, "sft", "cre_sftplot",
+  draw = function(o) {
+    req(exp.ds$table2, length(exp.ds$sft) > 0, exp.ds$sft.data)
+    p1 <- ggplot(exp.ds$sft.data, aes(Power, signed_R2, label = Power)) +
+      geom_point(color = "gray10") +
+      ggrepel::geom_text_repel(aes(label = Power), seed = 1) +
+      geom_hline(yintercept = rscut(), color = "red") +
+      labs(
+        x = "Soft threshold (power)",
+        y = expression(paste("Scale-free topology fit - ", R^{2})),
+        title = "Scale independence"
+      ) +
+      theme_bw()
+    p2 <- ggplot(exp.ds$sft.data, aes(Power, mean.k., label = Power)) +
+      geom_point(color = "gray10") +
+      ggrepel::geom_text_repel(aes(label = Power), seed = 1) +
+      labs(x = "Soft threshold (power)", y = "Mean connectivity (k)", title = "Mean connectivity") +
+      theme_bw()
+    patchwork::wrap_plots(p1, p2)
+  },
+  filename = "03_SftPlot"
+)
+
+plot_export_register(
+  input, output, session, "dendro", "cre_clustPlot",
+  draw = function(o) {
+    req(exp.ds$net, exp.ds$moduleColors, exp.ds$moduleUnColors)
+    cluster_color <- exp.ds$moduleColors
+    names(cluster_color) <- names(exp.ds$net$colors)
+    cluster_uncolor <- exp.ds$moduleUnColors
+    names(cluster_uncolor) <- names(exp.ds$net$unmergedColors)
+    WGCNA::plotDendroAndColors(
+      exp.ds$net$dendrograms[[1]], cbind(cluster_uncolor, cluster_color), c("unmerged", "merged"),
+      dendroLabels = FALSE, addGuide = TRUE, hang = 0.03, guideHang = 0.05,
+      main = "Gene clustering dendrogram and module colors"
+    )
+  },
+  filename = "03_ClusterDendrogram"
+)
+
+plot_export_register(
+  input, output, session, "tom", "cre_TOMPlot",
+  draw = function(o) {
+    req(exp.ds$plot_tomhm, exp.ds$TOM, exp.ds$Gene2module, input$cre_tom_num)
+    gene <- names(exp.ds$table2)
+    n <- min(as.integer(input$cre_tom_num), length(gene))
+    set.seed(123)
+    partgene <- sample(gene, size = n)
+    partTOM <- 1 - exp.ds$TOM[partgene, partgene]
+    selectTree <- hclust(as.dist(partTOM), method = "average")
+    selectColors <- exp.ds$Gene2module$Module[match(partgene, exp.ds$Gene2module$GID)]
+    plotTOM <- partTOM^7
+    diag(plotTOM) <- NA
+    WGCNA::TOMplot(plotTOM, selectTree, selectColors,
+                   main = paste0("Topological Overlap Matrix heatmap (", n, " genes)"),
+                   col = grDevices::heat.colors(50))
+  },
+  filename = "03_TOMPlot"
+)
+
+plot_export_register(
+  input, output, session, "modbar", "cre_module_barplot",
+  draw = function(o) {
+    req(exp.ds$Gene2module)
+    module_size <- exp.ds$Gene2module %>%
+      dplyr::filter(Module != "grey") %>%
+      dplyr::count(Module, name = "Gene_count") %>%
+      dplyr::arrange(dplyr::desc(Gene_count))
+    module_size$Module <- factor(module_size$Module, levels = module_size$Module)
+    ggplot(module_size, aes(x = Module, y = Gene_count, fill = Module)) +
+      geom_col(width = 0.8, colour = "grey25", linewidth = 0.2) +
+      geom_text(aes(label = Gene_count), vjust = -0.4, size = 3.5) +
+      scale_fill_manual(values = setNames(as.character(module_size$Module),
+                                          as.character(module_size$Module))) +
+      scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+      labs(x = "Module", y = "Number of genes") +
+      theme_classic(base_size = 14) +
+      theme(axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "none")
+  },
+  filename = "03_Module_bar_plot"
+)

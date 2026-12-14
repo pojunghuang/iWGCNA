@@ -337,7 +337,7 @@ addPopover(
     ),
     title = "More information",
     placement = "right",
-    trigger = "click",
+    trigger = "hover",
     html = TRUE 
   )
 )

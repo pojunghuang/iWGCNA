@@ -5,6 +5,24 @@ bs4Dash::tabItem(
     readLines("www/analysis_style.txt", warn = FALSE, encoding = "UTF-8"),
     collapse = "\n"
   )))),
+  # Collapsible step cards (.analysis-collapsible): click/Enter/Space on the
+  # heading toggles; the low-expression switch opens card 2 instead of toggling.
+  tags$script(HTML("
+    $(document).on('click keydown', '.analysis-collapse-toggle', function(e) {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      if ($(e.target).closest('.analysis-switch, .btn').length) return;
+      e.preventDefault();
+      var card = $(this).closest('.analysis-collapsible').toggleClass('is-open');
+      $(this).attr('aria-expanded', card.hasClass('is-open'));
+      if (card.hasClass('is-open')) $(window).trigger('resize');
+    });
+    $(document).on('change', '#low_expression_filter', function() {
+      if (this.checked) {
+        $('#pre_step2').addClass('is-open')
+          .find('.analysis-collapse-toggle').attr('aria-expanded', true);
+      }
+    });
+  ")),
   div(
     id = "iw-preprocessing", class = "analysis-page",
     div(class = "analysis-page-heading",
@@ -15,34 +33,37 @@ bs4Dash::tabItem(
         id = "data_preprocessing", width = 12, height = "auto",
         status = "info", solidHeader = TRUE, elevation = 1,
         title = "Preprocessing", collapsible = TRUE, maximizable = TRUE,
-        tabsetPanel(
-          id = "pre_tabs",
-          tabPanel(
-            title = "2a. Quality Control", icon = icon("sliders-h"),
             fluidRow(
               column(
                 width = 4,
                 div(class = "analysis-settings",
-                    div(class = "analysis-step",
-                        div(class = "analysis-step-heading",
+                    div(class = "analysis-step analysis-collapsible is-open", id = "pre_step1",
+                        div(class = "analysis-step-heading analysis-collapse-toggle",
+                            role = "button", tabindex = "0", `aria-expanded` = "true", `aria-controls` = "pre_step1_body",
                             span(class = "analysis-step-number", "1"),
-                            div(tags$h3("Expression transformation"),
-                                tags$p("Choose how to transform the uploaded expression values."))),
-                        div(class = "analysis-choice-cards", uiOutput("method_ui")),
-                        uiOutput("transformation_hint")
+                            div(class = "analysis-heading-text",
+                                tags$h3("Expression transformation"),
+                                tags$p("Choose how to transform the uploaded expression values.")),
+                            span(class = "analysis-collapse-icon", icon("chevron-down"))),
+                        div(class = "analysis-step-body", id = "pre_step1_body",
+                            div(class = "analysis-choice-cards", uiOutput("method_ui")),
+                            uiOutput("transformation_hint"))
                     ),
-                    div(class = "analysis-step",
-                        div(class = "analysis-step-heading analysis-heading-with-switch",
+                    div(class = "analysis-step analysis-collapsible", id = "pre_step2",
+                        div(class = "analysis-step-heading analysis-heading-with-switch analysis-collapse-toggle",
+                            role = "button", tabindex = "0", `aria-expanded` = "false", `aria-controls` = "pre_step2_body",
                             span(class = "analysis-step-number", "2"),
                             div(class = "analysis-heading-text",
                                 tags$h3("Low-expression filtering"),
                                 tags$p("Remove genes with low expression across samples.")),
+                            span(class = "analysis-collapse-icon", icon("chevron-down")),
                             div(class = "analysis-switch",
                                 shinyWidgets::switchInput(
                                   "low_expression_filter", label = NULL,
                                   value = FALSE, onLabel = "On", offLabel = "Off",
                                   onStatus = "info", offStatus = "default", size = "small"
                                 ))),
+                        div(class = "analysis-step-body", id = "pre_step2_body",
                         shinyjs::hidden(div(
                             id = "pre-low-controls",
                             class = "analysis-fields-stack",
@@ -59,13 +80,17 @@ bs4Dash::tabItem(
                               )
                             )
                         )),
-                        uiOutput("low_filter_hint")
+                        uiOutput("low_filter_hint"))
                     ),
-                    div(class = "analysis-step",
-                        div(class = "analysis-step-heading",
+                    div(class = "analysis-step analysis-collapsible", id = "pre_step3",
+                        div(class = "analysis-step-heading analysis-collapse-toggle",
+                            role = "button", tabindex = "0", `aria-expanded` = "false", `aria-controls` = "pre_step3_body",
                             span(class = "analysis-step-number", "3"),
-                            div(tags$h3("Variable gene selection"),
-                                tags$p("Rank genes by variability and choose how many to retain."))),
+                            div(class = "analysis-heading-text",
+                                tags$h3("Variable gene selection"),
+                                tags$p("Rank genes by variability and choose how many to retain.")),
+                            span(class = "analysis-collapse-icon", icon("chevron-down"))),
+                        div(class = "analysis-step-body", id = "pre_step3_body",
                         shinyWidgets::pickerInput(
                           "cutMethod", "Ranking method",
                           choices = c("Median absolute deviation (MAD)" = "MAD",
@@ -92,7 +117,7 @@ bs4Dash::tabItem(
                             "reserved_gene_num", "Number of genes to retain",
                             min = 1, max = 100000, value = 10000, step = 100,
                             width = "100%"
-                          )))
+                          ))))
                     ),
                     bs4Dash::actionButton(
                       "pre_filter", "Apply Preprocessing", status = "info",
@@ -117,16 +142,26 @@ bs4Dash::tabItem(
                     uiOutput("pre_choose_ui"),
                     conditionalPanel(
                       "input.pre_choose === 'plot'",
-                      shinyWidgets::dropdownButton(
-                        sliderInput("preplot_width", "Plot Width:", 800, 5000, 1000, step = 100),
-                        sliderInput("preplot_height", "Plot Height:", 300, 1200, 400, step = 10),
-                        selectInput("preplot_format", "Image Format:", c("png", "jpeg", "svg")),
-                        circle = FALSE, status = "info", icon = icon("cog"),
-                        width = "300px", size = "sm",
-                        tooltip = shinyWidgets::tooltipOptions(title = "Adjust Plot Size")
-                      ),
-                      div(class = "analysis-plot-scroll",
-                          plotlyOutput("pre_clustPlot1", height = "auto", width = "auto"))
+                      plot_export_box("preplot", "pre_clustPlot1",
+                                      "Sample clustering for outlier detection"),
+                      shinyjs::hidden(div(
+                        id = "pre_outlier_ui", class = "analysis-outlier-panel",
+                        div(class = "analysis-outlier-head",
+                            icon("scissors"),
+                            tags$h3("Outlier sample removal"),
+                            tags$span(class = "analysis-optional", "Optional")),
+                        div(class = "analysis-outlier-row",
+                            div(class = "analysis-outlier-select",
+                                selectInput("outlier", "Samples to remove", choices = NULL,
+                                            multiple = TRUE, width = "100%")),
+                            bs4Dash::actionButton(
+                              inputId = "remove", label = "Apply Removal", status = "danger",
+                              icon = icon("trash"), class = "analysis-remove-button"
+                            )),
+                        tags$p(class = "analysis-hint",
+                               "Selected samples are shown in red in the clustering tree above."),
+                        uiOutput("outlier_status")
+                      ))
                     ),
                     conditionalPanel(
                       "input.pre_choose === 'table'", DTOutput("pre_table"),
@@ -141,90 +176,6 @@ bs4Dash::tabItem(
                 )
               )
             )
-          ),
-          tabPanel(
-            title = "2b. Outlier Detection and Removal", icon = icon("trash"),
-            value = "outlier_tab",
-            fluidRow(
-              column(
-                width = 4,
-                div(
-                  class = "analysis-settings",
-                  div(
-                    class = "analysis-step",
-                    div(
-                      class = "analysis-step-heading",
-                      span(class = "analysis-step-number", "1"),
-                      div(
-                        tags$h3("Outlier sample removal"),
-                        tags$p("Select outlier samples identified from the sample clustering plot.")
-                      )
-                    ),
-                    selectInput(
-                      inputId = "outlier", label = "Samples to remove",
-                      choices = NULL, multiple = TRUE, width = "100%"
-                    ),
-                    tags$p(
-                      class = "analysis-hint",
-                      "Selected samples will be excluded from downstream analysis after applying removal."
-                    )
-                  ),
-                  bs4Dash::actionButton(
-                    inputId = "remove", label = "Apply Removal", status = "info",
-                    icon = icon("check"), class = "analysis-button analysis-run"
-                  ),
-                  shinyjs::hidden(
-                    div(
-                      id = "step2_2_remove_ui", class = "analysis-next",
-                      bs4Dash::actionButton(
-                        inputId = "step2_2_remove", label = "STEP 3. Network Construction",
-                        status = "info", icon = icon("arrow-right"), 
-                        class = "analysis-button analysis-next-button"
-                      )
-                    )
-                  )
-                )
-              ),
-              column(
-                width = 8,
-                div(
-                  class = "analysis-results",
-                  uiOutput("pre_choose_remove_ui"),
-                  conditionalPanel(
-                    condition = "input.rm_choose === 'plot' && input.remove > 0",
-                    shinyWidgets::dropdownButton(
-                      sliderInput(
-                        "rm_width", "Plot Width:", min = 800, max = 5000, value = 1000, step = 100
-                      ),
-                      sliderInput(
-                        "rm_height", "Plot Height:", min = 300, max = 1200, value = 400, step = 10
-                      ),
-                      selectInput(
-                        "rm_format", "Image Format:", choices = c("png", "jpeg", "svg")
-                      ),
-                      circle = FALSE, status = "info", icon = icon("cog"), width = "300px", size = "sm",
-                      tooltip = shinyWidgets::tooltipOptions(title = "Adjust Plot Size")
-                    ),
-                    div(
-                      class = "analysis-plot-scroll",
-                      plotlyOutput("pre_clustPlot2", height = "auto", width = "auto")
-                    )
-                  ),
-                  conditionalPanel(
-                    condition = "input.rm_choose === 'table'",
-                    DTOutput("rm_table"),
-                    shinyjs::hidden(
-                      div(
-                        id = "pre_download4_ui",
-                        downloadButton("predownload4", "Download Data")
-                      )
-                    )
-                  )
-                )
-              )
-            )
-          )
-        )
       )
     )
   )

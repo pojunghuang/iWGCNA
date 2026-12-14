@@ -1,7 +1,6 @@
 # server
 
 ## step 1 : Set Normalization set.
-shiny::hideTab(inputId = "pre_tabs", target = "outlier_tab")
 
 output$method_ui <- renderUI({
   req(input$raw_format)
@@ -110,7 +109,14 @@ preprocessing_summary_content <- reactive({
 
 preprocessing_summary_saved <- reactiveVal(NULL)
 output$preprocessing_summary <- renderUI({
-  preprocessing_summary_saved()
+  removed <- exp.ds$outliers_removed
+  tagList(
+    preprocessing_summary_saved(),
+    if (length(removed)) tags$p(
+      tags$strong("Removed outlier samples: "),
+      sprintf("%s (%d samples retained)", paste(removed, collapse = ", "), nrow(exp.ds$table2))
+    )
+  )
 })
 
 
@@ -151,8 +157,11 @@ observeEvent(input$pre_filter, {
     file.copy("Demo/GSE15459.tsv", file.path(data_folder$folder_path))
     
     # reset the preplot width
-    updateSliderInput(session = session, inputId = "preplot_width", value = 2800)
-    updateSliderInput(session = session, inputId = "rm_width", value = 2800)
+    # 192 demo samples: a 16-inch-wide tree keeps sample labels legible (~5 pt)
+    for (id in "preplot") {
+      updateSelectInput(session, paste0(id, "_unit"), selected = "in")
+      updateNumericInput(session, paste0(id, "_width"), value = 16)
+    }
     
   } else {
     current_time <- format(Sys.time(), "%Y_%m_%d_%H_%M_%S")
@@ -165,25 +174,19 @@ observeEvent(input$pre_filter, {
   }
   
   showModal(modalDialog(
-    title = "Loading...",
+    title = "Preprocessing data",
     easyClose = FALSE,
     footer = NULL,
-    div(id = "pre_step1", tags$p("Loading data......")),
-    div(id = "pre_step2", shinyjs::hidden(tags$p("Filtering & clustering data......"))),
-    div(id = "pre_step3", shinyjs::hidden(tags$p("Ploting......")))
+    div(id = "pre_step1", tags$p("Loading data…")),
+    div(id = "pre_step2", shinyjs::hidden(tags$p("Filtering genes and clustering samples…"))),
+    div(id = "pre_step3", shinyjs::hidden(tags$p("Drawing the clustering tree…")))
   ))
-  shiny::hideTab(inputId = "pre_tabs", target = "outlier_tab")
-  
-  # 清空remove outlier的圖
-  shinyjs::hide("step2_2_remove_ui")
-  shinyjs::hide("pre_download4_ui")
+  # reset outlier removal
+  shinyjs::hide("pre_outlier_ui")
+  exp.ds$outliers_removed <- character(0)
   shinyjs::hide("step3_1_ui")
   shinyjs::hide("predownload2_ui")
   shinyjs::hide("pre_summary_ui")
-  output$pre_choose_remove_ui <- renderUI(NULL)
-  output$pre_clustPlot2 = renderPlotly({
-    NULL
-  })
   output$pre_table = DT::renderDataTable({
     NULL
   })
@@ -367,10 +370,10 @@ observeEvent(input$pre_filter, {
       isolate(preprocessing_summary_content())
     )
     
+    shinyjs::show("pre_outlier_ui")
     shinyjs::show("step3_1_ui")
     shinyjs::show("predownload2_ui")
     shinyjs::show("pre_summary_ui")
-    shiny::showTab(inputId = "pre_tabs", target = "outlier_tab")
     removeModal() 
   }
 })
@@ -378,43 +381,6 @@ observeEvent(input$pre_filter, {
 observe({
   req(exp.ds$sample_tree)
   # sample tree
-  output$pre_clustPlot1 <- renderPlotly({
-    if (is.null(exp.ds$data) || any(is.na(exp.ds$data)) || is.null(exp.ds$table2)) {
-      return(NULL)
-    }
-    # Set a temporary graphics device to avoid opening a PDF file
-    pdf(file = NULL)
-    
-    # Create ggplot object using ggdendrogram
-    p <- ggdendrogram(exp.ds$sample_tree, rotate = FALSE, size= 4) +
-      labs(title = "Sample clustering for outlier detection", x = "", y = "") +
-      theme_minimal() +
-      theme(          
-        axis.text.x = element_text(angle = 75, hjust = 1, vjust = 1, size = 12)
-      )
-    # Convert ggplot object to plotly object and set configurations
-    plotly_obj <- ggplotly(p, width = input$preplot_width, height = input$preplot_height) %>%
-      plotly::layout(
-        title = list(
-          text = "Sample clustering to detect outlier",  
-          font = list(
-            family = "Courier New, monospace",  
-            size = 20,  
-            color = "#7f7f7f"  
-          )
-        ),
-        xaxis = list(
-          tickangle = -75,  
-          automargin = TRUE  
-        )
-      ) %>%
-      config(toImageButtonOptions = list(format = input$preplot_format))
-    # Close the temporary graphics device
-    dev.off()
-    
-    return(plotly_obj)
-  })
-  
   output$infobox3 <- renderInfoBox({
     infoBox("Retained Samples", nrow(exp.ds$table2), icon = icon("vial"), color = "info")
   })
@@ -422,7 +388,6 @@ observe({
 
 observeEvent(input$step3_1, {
   updateTabItems(session, "steps", "create")
-  updateTabsetPanel(session, "create_tabs", "power_tab")
   print("Step 3-1 button clicked, proceed to STEP 3-1_Create network.")
 })
 
@@ -436,11 +401,19 @@ s_outlier = reactive({
 
 observe({
   req(s_outlier)
-  if(input$demo_on){
+  if (isTRUE(input$demo_on) && !length(exp.ds$outliers_removed)) {
     updateSelectInput(session, "outlier", choices = s_outlier(), selected = "GSM387791")
   } else {
     updateSelectInput(session, "outlier", choices = s_outlier())
   }
+})
+
+output$outlier_status <- renderUI({
+  removed <- exp.ds$outliers_removed
+  if (!length(removed)) return(NULL)
+  tags$p(class = "analysis-hint analysis-removed-note", icon("circle-check"),
+         sprintf(" Removed %d sample(s): %s. Click Apply Preprocessing again to restore all samples.",
+                 length(removed), paste(removed, collapse = ", ")))
 })
 
 observeEvent(input$remove, {
@@ -451,11 +424,11 @@ observeEvent(input$remove, {
   }
   
   showModal(modalDialog(
-    title = "Loading...",
+    title = "Removing outlier samples",
     easyClose = FALSE,
     footer = NULL,
-    div(id = "pre_remove_step1", tags$p("Loading data......")),
-    div(id = "pre_remove_step2", shinyjs::hidden(tags$p("Ploting......")))
+    div(id = "pre_remove_step1", tags$p("Updating the data…")),
+    div(id = "pre_remove_step2", shinyjs::hidden(tags$p("Redrawing the clustering tree…")))
   ))
   
   exp.ds$outliersamples <- as.character(input$outlier)
@@ -463,6 +436,7 @@ observeEvent(input$remove, {
   
   # 確保輸入的欄位存在於資料中
   if (!all(exp.ds$outliersamples %in% s_outlier())) {
+    removeModal()
     return()
   }
   
@@ -473,82 +447,23 @@ observeEvent(input$remove, {
   
   print(nrow(exp.ds$table2))
   
-  output$pre_choose_remove_ui <- renderUI({
-    radioGroupButtons(
-      inputId = "rm_choose",
-      #label = "Choose a graph :", 
-      choices = c(`<i class='fa fa-pie-chart'></i>` = "plot",
-                  `<i class='fa fa-bar-chart'></i>` = "table"),
-      selected = "plot", justified = TRUE, width = "50", status = "info"
-    )
-  })
-  
   # 重新畫圖
   shinyjs::show("pre_remove_step2")
   
   exp.ds$sample_tree <- hclust(dist(exp.ds$table2), method = "average")
+  exp.ds$outliers_removed <- c(exp.ds$outliers_removed, exp.ds$outliersamples)
+  updateSelectInput(session, "outlier", selected = character(0))
   
-  output$pre_clustPlot2 = renderPlotly({
-    if(is.null(exp.ds$table2)){return()}
-    
-    pdf(file = NULL)
-    
-    # 使用 ggdendrogram 生成 ggplot 物件
-    gg_plot <- ggdendrogram(exp.ds$sample_tree, rotate = FALSE, size = 2) +
-      labs(title = "Sample clustering to detect outlier", x = "", y = "") +
-      theme_minimal() +
-      theme(
-        axis.text.x = element_text(angle = 75, hjust = 1, vjust = 1, size = 12)
-      )
-    
-    # Convert ggplot to plotly and configure labels
-    rmplotly_obj <- ggplotly(gg_plot, width = input$rm_width, height = input$rm_height) %>%
-      plotly::layout(
-        title = list(
-          text = "Sample clustering to detect outlier",  # Title text
-          font = list(
-            family = "Courier New, monospace",  # Font family
-            size = 20,  # Font size
-            color = "#7f7f7f"  # Font color
-          )
-        ),
-        xaxis = list(
-          tickangle = -75,  # Rotate tick labels
-          automargin = TRUE  # Adjust margins to fit labels
-        )
-      ) %>%
-      config(toImageButtonOptions = list(format = input$rm_format))
-    
-    dev.off()
-    return(rmplotly_obj)
-  })
-  
-  output$rm_table = DT::renderDataTable({
-    if(is.null(exp.ds$table2)){return()}
-    
-    df2 <- round(exp.ds$table2, digits = 2)
-    datatable(t(df2),class = 'compact stripe', 
-              # selection = list(mode = 'single', selected = c(1)),
-              options = list(pageLength = 10, scrollX = TRUE, autoWidth = TRUE),
-              colnames = c('GeneID' = 1))
-  })
-  
-  shinyjs::show("step2_2_remove_ui")
-  shinyjs::show("pre_download4_ui")
   removeModal()
 })
 
-observeEvent(input$step2_2_remove, {
-  updateTabItems(session, "steps", "create")
-  print("Step 2-2 button clicked, proceed to STEP 3-1_Create network.")
-})
 
 ###########################################################################
 ## download
 
 output$predownload2 <- downloadHandler(
   filename = function() {
-    paste("02_Normalizeddata.csv")
+    if (length(exp.ds$outliers_removed)) "02_RemoveOutlierdata.csv" else "02_Normalizeddata.csv"
   },
   content = function(file) {
     df <- round(exp.ds$table2, digits = 2)
@@ -562,14 +477,72 @@ output$predownload2 <- downloadHandler(
   }
 )
 
-output$predownload4 <- downloadHandler(
-  filename = function() {
-    paste("02_RemoveOutlierdata.csv")
-  },
-  content = function(file) {
-    df2 <- round(exp.ds$table2, digits = 2)
-    
-    write.table(x = t(df2), file = file, sep = ",", quote = FALSE, row.names = T)
-  }
-)
 
+
+
+# Step cards 1-3 can be collapsed; keep their outputs (and the inputs they
+# create) rendering while hidden.
+for (id in c("method_ui", "transformation_hint", "cutoff_ui", "low_filter_hint", "available_gene_count")) {
+  outputOptions(output, id, suspendWhenHidden = FALSE)
+}
+
+# ---- sample clustering figures (2a / 2b), exported via Server/plot_export.R ----
+# Publication-style sample dendrogram. Label size adapts to the plot width so
+# labels never overlap; `highlight` samples (e.g. selected outliers) are red.
+plot_sample_tree <- function(tree, width_in, height_in, highlight = NULL,
+                             title = "Sample clustering to detect outliers") {
+  dd <- ggdendro::dendro_data(tree, type = "rectangle")
+  seg <- ggdendro::segment(dd)
+  lab <- ggdendro::label(dd)
+  n <- nrow(lab)
+  maxh <- max(seg$y)
+
+  # font size (pt): fit n labels across the plotting width, 3-10 pt
+  label_pt <- max(3, min(10, 0.85 * (width_in - 0.9) * 72 / n))
+  lab$out <- as.character(lab$label) %in% highlight
+  # reserve room under the leaves for the rotated labels
+  label_in <- max(nchar(as.character(lab$label))) * label_pt * 0.62 / 72 + 0.05
+  label_in <- min(label_in, 0.6 * height_in)
+
+  ggplot2::ggplot() +
+    ggplot2::geom_segment(data = seg, ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+                          linewidth = 0.35, colour = "#2b3a42", lineend = "square") +
+    ggplot2::geom_text(data = lab, ggplot2::aes(x = x, y = -maxh * 0.012, label = label,
+                                                colour = out, fontface = ifelse(out, "bold", "plain")),
+                       angle = 90, hjust = 1, vjust = 0.5, size = label_pt / ggplot2::.pt) +
+    ggplot2::scale_colour_manual(values = c(`FALSE` = "#3d4852", `TRUE` = "#d62728"), guide = "none") +
+    ggplot2::scale_x_continuous(limits = c(0.2, n + 0.8)) +
+    ggplot2::scale_y_continuous(breaks = scales::breaks_pretty(5),
+                                labels = scales::label_number(scale_cut = scales::cut_short_scale())) +
+    ggplot2::coord_cartesian(ylim = c(0, maxh * 1.02), expand = FALSE, clip = "off") +
+    ggplot2::labs(
+      title = title,
+      subtitle = sprintf("Hierarchical clustering (average linkage, Euclidean distance), n = %d samples%s",
+                         n, if (any(lab$out)) sprintf("; %d selected outlier(s) in red", sum(lab$out)) else ""),
+      x = NULL, y = "Height"
+    ) +
+    ggplot2::theme_classic(base_size = 11) +
+    ggplot2::theme(
+      plot.title = ggplot2::element_text(face = "bold", size = 12),
+      plot.subtitle = ggplot2::element_text(size = 9, colour = "#6c757d"),
+      axis.line.x = ggplot2::element_blank(),
+      axis.ticks.x = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_blank(),
+      axis.line.y = ggplot2::element_line(linewidth = 0.35),
+      axis.ticks.y = ggplot2::element_line(linewidth = 0.35),
+      plot.margin = ggplot2::unit(c(8 / 72, 10 / 72, label_in + 4 / 72, 8 / 72), "in")
+    )
+}
+
+plot_export_register(
+  input, output, session, "preplot", "pre_clustPlot1",
+  draw = function(o) {
+    req(exp.ds$sample_tree, exp.ds$table2)
+    if (is.null(exp.ds$data) || any(is.na(exp.ds$data))) return(NULL)
+    removed <- length(exp.ds$outliers_removed) > 0
+    plot_sample_tree(exp.ds$sample_tree, o$width_in, o$height_in, highlight = input$outlier,
+                     title = if (removed) "Sample clustering after outlier removal"
+                             else "Sample clustering to detect outliers")
+  },
+  filename = "02_sample_clustering"
+)

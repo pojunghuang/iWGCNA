@@ -1,4 +1,16 @@
-# UI: Step 6. Keep the original 3 / 9 column layout.
+# UI: Step 6. Same layout as pages 2-3: collapsible settings cards on the left,
+# results (one radio of views) and the run summary on the right.
+func_card <- function(num, id, title, hint, ..., open = TRUE) {
+  div(class = paste("analysis-step analysis-collapsible", if (open) "is-open"), id = id,
+      div(class = "analysis-step-heading analysis-collapse-toggle",
+          role = "button", tabindex = "0", `aria-expanded` = tolower(open),
+          `aria-controls` = paste0(id, "_body"),
+          span(class = "analysis-step-number", num),
+          div(class = "analysis-heading-text", tags$h3(title), tags$p(hint)),
+          span(class = "analysis-collapse-icon", icon("chevron-down"))),
+      div(class = "analysis-step-body", id = paste0(id, "_body"), ...))
+}
+
 tabItem(
   tabName = "function",
   div(
@@ -9,147 +21,143 @@ tabItem(
     fluidRow(
       box(
         id = "functional_analysis", height = "auto", width = 12,
-        elevation = 1, title = "Functional enrichment",
-        collapsible = TRUE, solidHeader = FALSE, maximizable = TRUE,
+        elevation = 1, title = "Functional Enrichment Analysis",
+        collapsible = TRUE, solidHeader = TRUE, maximizable = TRUE,
         status = "info",
         fluidRow(
           column(
-            width = 3,
-            div(
-              class = "analysis-step",
-              div(class = "analysis-step-heading",
-                  span(class = "analysis-step-number", "1"),
-                  div(tags$h3("Modules"),
-                      tags$p("Choose the modules to analyze."))),
-              selectInput("func_module_select", "Modules:",
-                          choices = NULL, multiple = TRUE, width = "100%"),
-              tags$p(class = "analysis-hint", "Select one or more modules, or All to include every module except grey.")
-            ),
-            div(
-              class = "analysis-step",
-              div(class = "analysis-step-heading",
-                  span(class = "analysis-step-number", "2"),
-                  div(tags$h3("Functional enrichment"),
-                      tags$p("Choose GO categories and/or KEGG pathways."))),
-              div(id = "func_db_type_ui",
-                  selectInput("func_string_version", "STRING database version:",
-                              choices = c("11.5", "12.0", "12.5"),
-                              selected = "12.5", multiple = FALSE, width = "100%")),
-              div(
-                class = "analysis-enrichment-section",
-                tags$h4("Gene Ontology (GO)"),
-                pickerInput(
-                  inputId = "func_go_category", label = "GO category:",
-                  choices = c("None" = "", "Biological Process" = "BP",
-                              "Molecular Function" = "MF", "Cellular Component" = "CC",
-                              "All (BP, MF, CC)" = "all"),
-                  selected = "BP", multiple = FALSE, width = "100%",
-                  options = pickerOptions(clearable = TRUE)
+            width = 4,
+            div(class = "analysis-settings",
+                func_card(
+                  "1", "func_step1", "Modules", "Choose the modules to analyze.",
+                  selectInput("func_module_select", NULL,
+                              choices = NULL, multiple = TRUE, width = "100%"),
+                  tags$p(class = "analysis-hint",
+                         "Select one or more modules, or All to include every module except grey.")
                 ),
-                shinyjs::hidden(div(
-                  id = "func_go_setting_ui",
-                  numericInput("func_go_padj", "Adjusted P-value cutoff:",
-                               value = 0.05, min = 0, max = 1, step = 0.01, width = "100%"),
-                  numericInput("func_go_topn", "GO terms per module (per category):",
-                               value = 10, min = 1, step = 1, width = "100%")
-                ))
-              ),
-              div(
-                id = "func_kegg_ui", class = "analysis-enrichment-section",
-                tags$h4("KEGG pathways"),
-                prettyCheckbox("func_kegg", "KEGG pathway analysis",
-                               value = FALSE, status = "info", shape = "curve", outline = TRUE),
-                shinyjs::hidden(div(
-                  id = "func_kegg_setting_ui",
-                  numericInput("func_kegg_padj", "Adjusted P-value cutoff:",
-                               value = 0.05, min = 0, max = 1, step = 0.01, width = "100%"),
-                  numericInput("func_kegg_topn", "KEGG pathways per module:",
-                               value = 20, min = 1, step = 1, width = "100%")
-                ))
-              )
-            ),
-            div(
-              class = "analysis-step",
-              div(class = "analysis-step-heading",
-                  span(class = "analysis-step-number", "3"),
-                  div(tags$h3("Gene labels"),
-                      tags$p("Optionally label genes on the heatmap."))),
-              selectInput("func_genelist", "Genes to label:", choices = NULL,
-                          selected = NULL, multiple = TRUE, width = "100%"),
-              tags$p(class = "analysis-hint", "This selection only controls heatmap labels. Enrichment uses the selected modules.")
-            ),
-            bs4Dash::actionButton("func_update", "Run enrichment analysis",
-                                  icon = icon("play"), status = "info", class = "analysis-button analysis-run"),
-            uiOutput("func_summary")
+                func_card(
+                  "2", "func_step2", "Gene Ontology (GO)", "Choose a GO category, or None to skip GO.",
+                  pickerInput(
+                    inputId = "func_go_category", label = "GO category",
+                    choices = c("None" = "", "Biological Process" = "BP",
+                                "Molecular Function" = "MF", "Cellular Component" = "CC",
+                                "All (BP, MF, CC)" = "all"),
+                    selected = "BP", multiple = FALSE, width = "100%",
+                    options = pickerOptions(style = "btn-outline-info")
+                  ),
+                  shinyjs::hidden(div(
+                    id = "func_go_setting_ui", class = "analysis-fields-row",
+                    numericInput("func_go_padj", "Adj. P cutoff",
+                                 value = 0.05, min = 0, max = 1, step = 0.01, width = "100%"),
+                    numericInput("func_go_topn", "Top terms",
+                                 value = 10, min = 1, step = 1, width = "100%")
+                  ))
+                ),
+                func_card(
+                  "3", "func_step3", "KEGG pathways", "Optionally add KEGG pathway enrichment.",
+                  div(id = "func_kegg_ui",
+                      prettyCheckbox("func_kegg", "Run KEGG pathway analysis",
+                                     value = FALSE, status = "info", shape = "curve", outline = TRUE)),
+                  shinyjs::hidden(div(
+                    id = "func_kegg_setting_ui", class = "analysis-fields-row",
+                    numericInput("func_kegg_padj", "Adj. P cutoff",
+                                 value = 0.05, min = 0, max = 1, step = 0.01, width = "100%"),
+                    numericInput("func_kegg_topn", "Top pathways",
+                                 value = 20, min = 1, step = 1, width = "100%")
+                  ))
+                ),
+                func_card(
+                  "4", "func_step4", "More options", "STRING version, background genes and heatmap gene labels.",
+                  open = FALSE,
+                  div(id = "func_db_type_ui",
+                      selectInput("func_string_version", "STRING database version",
+                                  choices = c("11.5", "12.0", "12.5"),
+                                  selected = "12.5", multiple = FALSE, width = "100%")),
+                  radioButtons(
+                    "func_bg_type", "Background genes",
+                    choices = c("Whole genome (STRING default)" = "genome",
+                                "All analysed genes" = "analysed",
+                                "Upload a gene list" = "upload"),
+                    selected = "genome", width = "100%"
+                  ),
+                  conditionalPanel(
+                    "input.func_bg_type === 'upload'",
+                    fileInput("func_bg_file", NULL, accept = c(".txt", ".csv", ".tsv"),
+                              placeholder = "One gene symbol per line", width = "100%"),
+                    uiOutput("func_bg_upload_status")
+                  ),
+                  tags$p(class = "analysis-hint",
+                         "Enrichment compares each module with this background. All analysed genes restricts it to the genes in your network."),
+                  selectInput("func_genelist", "Genes to label on the heatmap", choices = NULL,
+                              selected = NULL, multiple = TRUE, width = "100%"),
+                  tags$p(class = "analysis-hint",
+                         "Labels only change the heatmap; enrichment always uses every gene in the selected modules.")
+                ),
+                bs4Dash::actionButton("func_update", "Run Enrichment Analysis",
+                                      icon = icon("play"), status = "info",
+                                      class = "analysis-button analysis-run")
+            )
           ),
           column(
-            width = 9,
-            div(style = "margin-bottom: 20px;"),
-            fluidRow(
-              uiOutput("func_choose_ui")
-            ),
-            conditionalPanel(
-              condition = "input.func_choose === 'heatmap'  && input.func_update >0",
-              box(
-                height = "auto", width = 12, elevation = 2, title = "Combined Heatmap and Annotation",
-                collapsible = FALSE, solidHeader = FALSE, maximizable = TRUE, status = "info",
-                dropdownButton(
-                  sliderInput("func_heatmap_width", "Plot Width:", min = 300, max = 3000, value = 1200, step = 100),
-                  sliderInput("func_heatmap_height", "Plot Height:", min = 300, max = 3000, value = 700, step = 100),
-                  sliderInput("func_heatmap_anno_size", "Text Size:", min = 1, max = 20, value = 12, step = 1),
-                  radioButtons("func_heatmap_box_style", "Text Box Style:", 
-                               choices = c("Link" = "link", "Block" = "block"),
-                               selected = "block", inline = TRUE
-                  ),
-                  # radioButtons("func_heatmap_type", "Plot type:", choices = c("Heatmap" = "heatmap", "Heatmap & Line" = "both"), selected = "both", inline = TRUE),
-                  div(id = "func_heatmap_show_mode_ui", 
-                      radioButtons(
-                        "func_heatmap_show_mode", "Annotation display mode:",
-                        choices = c("Together" = "together", "Separate" = "separate"),
-                        selected = "separate", inline = TRUE
+            width = 8,
+            div(class = "analysis-results",
+                div(id = "func_empty_ui", class = "analysis-empty-state",
+                    div(class = "analysis-empty-icon", icon("map")),
+                    tags$h3("No results yet"),
+                    tags$p("Choose modules and databases, then click Run Enrichment Analysis.")),
+                conditionalPanel(
+                  condition = "input.func_update > 0",
+                  shinyjs::hidden(div(
+                    id = "func_view_ui",
+                    prettyRadioButtons(
+                      inputId = "func_view", label = NULL, inline = TRUE, status = "info", fill = TRUE,
+                      choices = c("Heatmap with enrichment terms" = "heatmap",
+                                  "Enrichment bar plot" = "bar_plot"),
+                      selected = "heatmap"
+                    )
+                  )),
+                  conditionalPanel(
+                    condition = "input.func_view === 'heatmap'",
+                    plot_export_box(
+                      "func_heatmap", "func_heatmap", "Module expression heatmap with enrichment terms",
+                      options = tagList(
+                        sliderInput("func_heatmap_anno_size", "Term text size:", min = 1, max = 20, value = 12, step = 1),
+                        radioButtons("func_heatmap_box_style", "Term box style:",
+                                     choices = c("Link" = "link", "Block" = "block"),
+                                     selected = "block", inline = TRUE),
+                        div(id = "func_heatmap_show_mode_ui",
+                            radioButtons(
+                              "func_heatmap_show_mode", "GO and KEGG terms:",
+                              choices = c("Together" = "together", "Separate" = "separate"),
+                              selected = "separate", inline = TRUE
+                            )),
+                        awesomeCheckbox("func_heatmap_module_color", "Use black term text", value = FALSE),
+                        awesomeCheckbox("func_heatmap_sample_anno", "Show sample color bar and legend", value = FALSE)
                       )
+                    )
                   ),
-                  # selectInput("func_heatmap_module_color", "Gene groups with black annotations: ", choices = NULL, multiple = TRUE),
-                  awesomeCheckbox("func_heatmap_module_color", "Use black annotation text", value = FALSE),
-                  circle = F, status = "info", icon = icon("cog"), width = "300px", size = 'sm',
-                  tooltip = tooltipOptions(title = "Adjust Plot Size")
-                ),
-                tags$div(
-                  class = "analysis-plot-scroll", 
-                  uiOutput("func_heatmap_ui")
-                ),
-                br(),
-                shinyjs::hidden(div(id = "func_download_ui", downloadButton("func_download", "Download Plot")))
-              )
-            ),
-            conditionalPanel(
-              condition = "input.func_choose === 'bar_plot'",
-              dropdownButton(
-                sliderInput("func_bar_width", "Plot Width:", min = 500, max = 1500, value = 800, step = 10),
-                sliderInput("func_bar_height", "Plot Height:", min = 200, max = 1500, value = 500, step = 10),
-                sliderInput("func_bar_x_expand", "Extend X-axis Range:", min = 0, max = 3, value = 0.2, step = 0.05),
-                sliderInput("func_bar_text_size", "Text size on bars:", min = 1, max = 10, value = 3, step = 1),
-                numericInput("func_bar_facet_ncol", "Plots per Row:", value = 3, min = 1, max = 6, step = 1),
-                shinyjs::hidden(
-                  div(id = "func_bar_show_mode_ui", 
-                      radioButtons(
-                        "func_bar_show_mode", "Annotation display mode:",
-                        choices = c("Together" = "together", "Separate" = "separate"),
-                        selected = "separate", inline = TRUE
+                  conditionalPanel(
+                    condition = "input.func_view === 'bar_plot'",
+                    plot_export_box(
+                      "func_bar", "func_bar_plot", "Enrichment bar plot",
+                      options = tagList(
+                        radioButtons("func_bar_metric", "Bar length:",
+                                     choices = c("-log10(adjusted P)" = "padj", "Gene ratio (%)" = "ratio"),
+                                     selected = "padj", inline = TRUE),
+                        sliderInput("func_bar_text_size", "Text size:", min = 7, max = 16, value = 11, step = 1),
+                        numericInput("func_bar_ncol", "Modules per row:", value = 1, min = 1, max = 4, step = 1)
                       )
+                    ),
+                    div(
+                      class = "analysis-table-download",
+                      downloadButton("func_detail_download", "Download enrichment table"),
+                      tags$p(class = "analysis-summary-note",
+                             "CSV of every term that passed the adjusted P-value cutoff, with term ID, P-values ",
+                             "and the module genes in each term. Shown_in_plot marks the terms drawn above.")
+                    )
                   )
                 ),
-                circle = F, status = "info", icon = icon("cog"), width = "300px", size = 'sm',
-                tooltip = tooltipOptions(title = "Adjust Plot Size")
-              ),
-              tags$div(
-                class = "analysis-plot-scroll", 
-                uiOutput("func_bar_plot_ui")
-              ),
-              br(),
-              shinyjs::hidden(div(
-                id = "func_download2_ui", downloadButton("func_download2", "Download Plot")
-              ))
+                uiOutput("func_summary")
             )
           )
         )

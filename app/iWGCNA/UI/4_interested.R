@@ -64,13 +64,13 @@ tabItem(
                     )
                   ),
                   shinyWidgets::awesomeCheckbox(
-                    inputId = "inter_demo", label = "Use Demo Traits",
+                    inputId = "inter_demo", label = "Use demo traits",
                     value = FALSE, status = "info"
                   ),
                   tags$p(class = "analysis-hint", "Use with the matching expression demo and its retained samples."),
                   div(
                     class = "analysis-next",
-                    downloadButton("inter_download_demo", "Download Demo", class = "analysis-button")
+                    downloadButton("inter_download_demo", "Download demo traits", class = "analysis-button")
                   )
                 ),
                 shinyjs::hidden(div(
@@ -130,14 +130,18 @@ tabItem(
                 class = "analysis-results",
                 conditionalPanel(
                   condition = "input.inter_choose === 'plot'",
-                  dropdownButton(
-                    sliderInput("mtplot_width", "Plot Width:", min = 200, max = 1800, value = 800, step = 10),
-                    sliderInput("mtplot_height", "Plot Height:", min = 200, max = 1800, value = 700, step = 10),
-                    circle = FALSE, status = "info", icon = icon("cog"), width = "300px", size = "sm",
-                    tooltip = tooltipOptions(title = "Adjust Plot Size")
-                  ),
-                  div(class = "analysis-plot-scroll", plotOutput("inter_mtplot", height = "800px")),
-                  uiOutput("inter_download")
+                  plot_export_box(
+                    "mtplot", "inter_mtplot", "Module-trait correlation heatmap",
+                    options = tagList(
+                      selectInput("mtplot_label", "Cell labels:",
+                                  choices = c("r + significance stars" = "stars",
+                                              "r + p-value" = "rp",
+                                              "r only" = "r",
+                                              "None" = "none"),
+                                  selected = "rp"),
+                      checkboxInput("mtplot_cluster", "Cluster modules and traits", value = TRUE)
+                    )
+                  )
                 ),
                 conditionalPanel(
                   condition = "input.inter_choose === 'table'",

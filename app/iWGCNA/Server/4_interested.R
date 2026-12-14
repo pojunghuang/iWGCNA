@@ -83,12 +83,24 @@ output$inter_upload_ui <- renderUI({
   )
 })
 
+# Demo run: tick "Use demo traits" automatically on entering 4a (once per network).
+inter_demo_autoticked <- reactiveVal(FALSE)
+observeEvent(exp.ds$net, inter_demo_autoticked(FALSE), ignoreNULL = FALSE)
+observeEvent(input$steps, {
+  if (identical(input$steps, "interested") && isTRUE(input$demo_on) &&
+      !is.null(exp.ds$net) && is.null(inter_trait_source()) &&
+      !isTRUE(input$inter_demo) && !inter_demo_autoticked()) {
+    inter_demo_autoticked(TRUE)
+    updateAwesomeCheckbox(session, "inter_demo", value = TRUE)
+  }
+})
+
 observeEvent(input$inter_demo, {
   if (input$inter_demo) {
     shinyjs::hide("inter_upload_btn_ui")
     
     if(is.null(exp.ds$net)){
-      shinyalert("Error", "Please preprocess the gene group detection", type = "warning")
+      shinyalert("Error", "Please preprocess the gene module detection", type = "warning")
       updateAwesomeCheckbox(session, "inter_demo", value = FALSE)
       updateTabItems(session, "steps", "create")
       return()
@@ -144,7 +156,7 @@ observeEvent(input$trait_file, {
 
 observeEvent(input$inter_data_upload, {
   if(is.null(exp.ds$net)){
-    shinyalert("Error", "Please preprocess the gene group detection", type = "warning")
+    shinyalert("Error", "Please preprocess the gene module detection", type = "warning")
     updateTabItems(session, "steps", "create")
     return()
   }
@@ -223,9 +235,9 @@ observeEvent(input$step4b, {
   traits_used <- exp.ds$phen
   inter_invalidate_association()
   showModal(modalDialog(
-    title = "Loading...", easyClose = FALSE, footer = NULL,
-    div(id = "inter_step1", tags$p("Calculate the correlation.......")),
-    div(id = "inter_step2", shinyjs::hidden(tags$p("Ploting......")))
+    title = "Module–trait association", easyClose = FALSE, footer = NULL,
+    div(id = "inter_step1", tags$p("Correlating module eigengenes with traits…")),
+    div(id = "inter_step2", shinyjs::hidden(tags$p("Drawing the heatmap…")))
   ))
   on.exit(removeModal(), add = TRUE)
   tryCatch({
@@ -302,51 +314,6 @@ observeEvent(input$step4b, {
     print(exp.ds$moduleTraitPvalue)
     
     shinyjs::show("inter_step2")
-    output$inter_mtplot <- renderPlot({
-      exp.ds$heatmap = list()
-      
-      tryCatch({
-        col_fun <- circlize::colorRamp2(c(-1, 0, 1), c("#1F77B4FF", "white", "#D62728FF"))
-        
-        exp.ds$heatmap = ComplexHeatmap::Heatmap(
-          matrix = exp.ds$moduleTraitCor,
-          cluster_rows = T,
-          cluster_columns = T,
-          left_annotation = exp.ds$Left_anno,
-          cell_fun = function(j, i, x, y, width, height, fill) {
-            grid::grid.text(
-              textMatrix[i, j],
-              x, y,
-              gp = grid::gpar(fontsize = 10)
-            )
-          },
-          row_names_side = "left",
-          column_names_rot = 45,
-          heatmap_legend_param = list(
-            at = seq(-1, 1, 0.5),
-            labels = as.character(seq(-1, 1, 0.5)),
-            title = "Correlation",
-            legend_height = unit(9, "cm"),
-            title_position = "lefttop-rot"
-          ),
-          rect_gp = gpar(col = "black", lwd = 1.2),
-          column_title = "Gene-group-trait correlations",
-          column_title_gp = gpar(fontsize = 14, fontface = "bold"),
-          col = col_fun,
-          show_heatmap_legend = TRUE,
-          row_split = NULL,
-          column_split = colnames(exp.ds$moduleTraitCor),
-          row_names_gp = gpar(fontsize = 14),
-          column_names_gp = gpar(fontsize = 12)
-        )
-        
-        draw(exp.ds$heatmap, heatmap_legend_side = "right")
-        
-      }, error = function(e) {
-        showNotification(paste("Error in rendering plot:", e$message), type = "error")
-      })
-    }, width = reactive(input$mtplot_width), height = reactive(input$mtplot_height))
-    
     output$KME <- renderReactable({
       df <- round(exp.ds$KME, digits = 2)
       df$Gene <- rownames(df)
@@ -378,7 +345,7 @@ observeEvent(input$step4b, {
             dplyr::rename(`Module Membership (kME)` = all_of(mm_col))
           
           tableId <- paste0("plant_data_", index)
-          fileName <- paste0("Gene_Group_", exp.ds$module_tb$module[index], ".csv")
+          fileName <- paste0("Gene_Module_", exp.ds$module_tb$module[index], ".csv")
           
           htmltools::div(
             style = "padding: 1rem;",
@@ -468,15 +435,6 @@ observe({
 })
 
 observeEvent(exp.ds$phen, {
-  output$inter_download <- renderUI({
-    screenshotButton(
-      label = "Download Plot",
-      download = TRUE,
-      server_dir = tempdir(),
-      id = "inter_mtplot",
-      filename = "04_GeneGroup2Trait")
-  })
-  
   output$inter_download2 <- downloadHandler(
     filename = function() {
       paste("04_kMETable.csv")
@@ -489,3 +447,92 @@ observeEvent(exp.ds$phen, {
   )
 })
 ###################################################################
+
+##################################################################
+## figure (toolbar export via Server/plot_export.R)
+# Suggested height: enough room per module row for the chosen cell labels.
+observeEvent(list(exp.ds$moduleTraitCor, input$mtplot_label), {
+  req(exp.ds$moduleTraitCor)
+  n <- nrow(exp.ds$moduleTraitCor)
+  per_row <- switch(if (is.null(input$mtplot_label)) "rp" else input$mtplot_label,
+                    rp = 0.34, none = 0.16, 0.2)
+  h_in <- min(40, max(5, round(2.8 + n * per_row, 1)))
+  f <- if (identical(input$mtplot_unit, "cm")) 2.54 else 1
+  updateNumericInput(session, "mtplot_height", value = round(h_in * f, 1))
+}, ignoreInit = FALSE)
+
+plot_export_register(
+  input, output, session, "mtplot", "inter_mtplot",
+  draw = function(o) {
+    req(exp.ds$moduleTraitCor, exp.ds$moduleTraitPvalue)
+    mat  <- exp.ds$moduleTraitCor
+    pval <- exp.ds$moduleTraitPvalue
+    mode <- if (is.null(input$mtplot_label)) "rp" else input$mtplot_label
+    clus <- !isFALSE(input$mtplot_cluster)
+    n <- nrow(mat); m <- ncol(mat)
+
+    stars <- ifelse(is.na(pval), "", ifelse(pval < 0.001, "***", ifelse(pval < 0.01, "**", ifelse(pval < 0.05, "*", ""))))
+    r_txt <- matrix(sub("^-(0\\.00)$", "\\1", sprintf("%.2f", mat)), n, m)
+    p_txt <- matrix(paste0("(", trimws(formatC(pval, format = "g", digits = 1)), ")"), n, m)
+    main_txt <- if (mode %in% c("stars", "rp")) matrix(paste0(r_txt, stars), n, m) else r_txt
+
+    # Size text to the cells: estimate the heatmap body from the figure size.
+    col_fs <- 12
+    row_lab_in <- max(nchar(rownames(mat))) * 0.085 + 0.4      # names + color strip
+    col_lab_in <- max(nchar(colnames(mat))) * col_fs * 0.55 / 72 * 0.71 + 0.15
+    body_w_pt <- max(0.5, o$width_in - row_lab_in - 1.2 - (if (clus) 0.55 else 0)) * 72 / m
+    body_h_pt <- max(0.5, o$height_in - col_lab_in - 0.45 - 0.3 - (if (clus && m > 2) 0.45 else 0)) * 72 / n
+    fs_h <- if (mode == "rp") body_h_pt / 2.25 else body_h_pt / 1.45
+    fs_w <- body_w_pt / (max(nchar(main_txt)) * 0.6 + 0.8)
+    cell_fs <- max(4, min(11, fs_h, fs_w))
+    name_fs <- max(5, min(12, body_h_pt * 0.75))
+
+    col_fun <- circlize::colorRamp2(c(-1, 0, 1), c("#2166AC", "#F7F7F7", "#B2182B"))
+    cell_fun <- if (mode == "none") NULL else function(j, i, x, y, width, height, fill) {
+      txt_col <- if (abs(mat[i, j]) >= 0.6) "white" else "#1a1a1a"
+      if (mode == "rp") {
+        grid::grid.text(main_txt[i, j], x, y + grid::unit(cell_fs * 0.5, "points"),
+                        gp = grid::gpar(fontsize = cell_fs, col = txt_col, fontface = if (nzchar(stars[i, j])) "bold" else "plain"))
+        grid::grid.text(p_txt[i, j], x, y - grid::unit(cell_fs * 0.6, "points"),
+                        gp = grid::gpar(fontsize = cell_fs * 0.85, col = txt_col))
+      } else {
+        grid::grid.text(main_txt[i, j], x, y,
+                        gp = grid::gpar(fontsize = cell_fs, col = txt_col,
+                                        fontface = if (nzchar(stars[i, j])) "bold" else "plain"))
+      }
+    }
+    mod_col <- setNames(rownames(mat), rownames(mat))
+    left_anno <- ComplexHeatmap::rowAnnotation(
+      Module = rownames(mat), col = list(Module = mod_col),
+      show_legend = FALSE, show_annotation_name = FALSE,
+      simple_anno_size = grid::unit(min(0.45, body_h_pt / 72 * 0.9), "cm"),
+      gp = grid::gpar(col = "white", lwd = 0.5)
+    )
+    ht <- ComplexHeatmap::Heatmap(
+      mat, name = "Correlation", col = col_fun,
+      cluster_rows = clus, cluster_columns = clus && m > 2,
+      show_row_dend = clus, show_column_dend = clus && m > 2,
+      row_dend_width = grid::unit(0.5, "in"), column_dend_height = grid::unit(0.4, "in"),
+      left_annotation = left_anno, row_names_side = "left",
+      row_names_gp = grid::gpar(fontsize = name_fs),
+      column_names_gp = grid::gpar(fontsize = col_fs),
+      column_names_rot = 45,
+      rect_gp = grid::gpar(col = "white", lwd = 1),
+      cell_fun = cell_fun,
+      column_title = "Module-trait correlations",
+      column_title_gp = grid::gpar(fontsize = 14, fontface = "bold"),
+      heatmap_legend_param = list(
+        at = seq(-1, 1, 0.5), title = "Correlation (r)",
+        legend_height = grid::unit(min(6, o$height_in * 2.54 * 0.4), "cm"),
+        title_position = "leftcenter-rot"
+      )
+    )
+    note <- if (mode %in% c("stars", "rp")) "* p < 0.05   ** p < 0.01   *** p < 0.001 (Student's t-test on Pearson r)" else NULL
+    ComplexHeatmap::draw(ht, heatmap_legend_side = "right",
+                         padding = grid::unit(c(if (is.null(note)) 2 else 8, 2, 2, 2), "mm"))
+    if (!is.null(note)) grid::grid.text(note, x = grid::unit(2, "mm"), y = grid::unit(3, "mm"),
+                                        just = c("left", "bottom"),
+                                        gp = grid::gpar(fontsize = 8, col = "grey35"))
+  },
+  filename = "04_GeneModule2Trait"
+)
