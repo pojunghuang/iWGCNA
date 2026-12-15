@@ -152,8 +152,9 @@ bs4Dash::tabItem(
                             tags$span(class = "analysis-optional", "Optional")),
                         div(class = "analysis-outlier-row",
                             div(class = "analysis-outlier-select",
-                                selectInput("outlier", "Samples to remove", choices = NULL,
-                                            multiple = TRUE, width = "100%")),
+                                selectizeInput("outlier", "Samples to remove", choices = NULL,
+                                               multiple = TRUE, width = "100%",
+                                               options = list(plugins = list("remove_button")))),
                             bs4Dash::actionButton(
                               inputId = "remove", label = "Apply Removal", status = "danger",
                               icon = icon("trash"), class = "analysis-remove-button"

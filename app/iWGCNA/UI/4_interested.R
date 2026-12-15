@@ -145,8 +145,21 @@ tabItem(
                 ),
                 conditionalPanel(
                   condition = "input.inter_choose === 'table'",
-                  reactableOutput("KME"),
-                  downloadButton("inter_download2", "Download Data")
+                  bs4Dash::box(
+                    title = "Genes in each module", width = 12, status = "info",
+                    solidHeader = FALSE, collapsible = FALSE, elevation = 1,
+                    tags$p(class = "analysis-hint cre-gene-intro",
+                           "Click a module to list its genes, or search all modules for genes. ",
+                           "Genes are ranked within each module by module membership (kME)."),
+                    uiOutput("inter_module_chips"),
+                    textInput("inter_gene_search", NULL, width = "100%",
+                              placeholder = "Search genes: one name (partial match) or several, separated by commas or spaces"),
+                    uiOutput("inter_gene_note"),
+                    reactableOutput("KME"),
+                    div(class = "cre-gene-downloads",
+                        downloadButton("inter_download_shown", "Download shown genes"),
+                        downloadButton("inter_download2", "Download kME of all genes"))
+                  )
                 ),
                 shinyjs::hidden(div(
                   id = "inter_association_summary_ui", class = "analysis-summary",

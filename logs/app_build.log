@@ -11,7 +11,7 @@
 #3 DONE 0.0s
 
 #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#2 DONE 1.2s
+#2 DONE 1.4s
 
 #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
@@ -31,7 +31,7 @@
 #7 DONE 0.0s
 
 #8 [internal] load build context
-#8 transferring context: 120.89kB 0.0s done
+#8 transferring context: 46.55kB 0.0s done
 #8 DONE 0.0s
 
 #9 [1/4] FROM docker.io/dockerpjhuang/iwgcna:openblas_py@sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7
@@ -39,22 +39,22 @@
 #9 CACHED
 
 #10 [2/4] COPY iWGCNA/ /root/iWGCNA/
-#10 DONE 69.5s
+#10 DONE 11.4s
 
 #11 [3/4] RUN mkdir -p /root/iWGCNA/Data && rm -f /root/iWGCNA/Data/.gitkeep
 #11 DONE 0.2s
 
 #12 [4/4] COPY Rprofile.site /usr/lib/R/etc/
-#12 DONE 30.3s
+#12 DONE 0.0s
 
 #13 exporting to image
 #13 exporting layers
-#13 exporting layers 425.9s done
-#13 exporting manifest sha256:30dba3a7e3642aad4fa0116be72282bcafcbb6586d34953c7eacafd6858760e1 done
-#13 exporting config sha256:27ee559111a03e87a438aeff88d2bc16951135d68699681b7097a62ba9a5b339 done
-#13 exporting attestation manifest sha256:411c2e7f4bd659312be3402a4edd4bf004012acc2e505cae208fb74313ee478b 0.0s done
-#13 exporting manifest list sha256:d5778222a8cd4c6e97df46ce2a7743b281267c12d87fbed34d2edfd37eef33ec done
+#13 exporting layers 433.7s done
+#13 exporting manifest sha256:2272c275e76847558fee7f5156437aabd860ddbe3ff8b72f4ac9abae1628c5a7 done
+#13 exporting config sha256:55ec68ce9427442403f78d951a08a9a41d60d94978536a7e20f4974f750146a4 done
+#13 exporting attestation manifest sha256:90a30d8a16fc9f77c473b37668605540e4dbbc582b672f92294704ab8fc5eb78 done
+#13 exporting manifest list sha256:778918ec768b1448695931cf3703ee563d897db5660f9cd62d3d17d5566a36aa done
 #13 naming to docker.io/dockerpjhuang/iwgcna:latest done
 #13 unpacking to docker.io/dockerpjhuang/iwgcna:latest
-#13 unpacking to docker.io/dockerpjhuang/iwgcna:latest 53.5s done
-#13 DONE 479.5s
+#13 unpacking to docker.io/dockerpjhuang/iwgcna:latest 48.4s done
+#13 DONE 482.2s

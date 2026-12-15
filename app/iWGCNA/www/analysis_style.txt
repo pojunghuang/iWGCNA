@@ -605,3 +605,23 @@ body:has(#shiny-modal) .modal-backdrop.show { opacity: .3; }
 .analysis-page .analysis-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .analysis-page .analysis-fields-row .form-group { margin-bottom: 8px; }
 .analysis-page .analysis-fields-row label { font-size: 13px; }
+
+/* 3. Network construction: genes in each module */
+.analysis-page .cre-module-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+.analysis-page .cre-module-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border: 1px solid #d5dde0; border-radius: 999px; background: #fff;
+  font-size: 13px; color: #24343a; cursor: pointer; line-height: 1.4;
+}
+.analysis-page .cre-module-chip:hover { border-color: #17a2b8; background: #f2fafb; }
+.analysis-page .cre-module-chip.active { border-color: #0b5e6b; background: #e3f3f5; font-weight: 600; }
+.analysis-page .cre-chip-dot {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25); flex: none;
+}
+.analysis-page .cre-chip-n { color: #6c757d; font-variant-numeric: tabular-nums; }
+.analysis-page .cre-module-cell { display: inline-flex; align-items: center; gap: 7px; }
+.analysis-page .cre-gene-note { margin: 0 0 6px; font-size: 14px; }
+.analysis-page .cre-gene-missing { margin: 0 0 6px; font-size: 14px; color: #b23b3b; }
+.analysis-page .cre-gene-intro { margin: 0; font-size: 14px; }
+.analysis-page .cre-gene-downloads { display: flex; gap: 8px; margin-top: 12px; }

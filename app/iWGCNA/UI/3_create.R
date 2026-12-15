@@ -164,11 +164,22 @@ tabItem(
                   conditionalPanel(
                     condition = "input.cre_view === 'barplot'",
                     plot_export_box("modbar", "cre_module_barplot", "Number of genes per module"),
-                    tags$h4("Module table"),
-                    reactableOutput("module_gene"),
-                    hr(),
-                    shinyjs::hidden(
-                      div(id = "cre_download_7", downloadButton("credownload7", "Download Data"))
+                    bs4Dash::box(
+                      title = "Genes in each module", width = 12, status = "info",
+                      solidHeader = FALSE, collapsible = FALSE, elevation = 1,
+                      tags$p(class = "analysis-hint cre-gene-intro",
+                             "Click a module to list its genes, or search all modules for genes. ",
+                             "Genes are ranked within each module by intramodular connectivity (kWithin)."),
+                      uiOutput("cre_module_chips"),
+                      textInput("cre_gene_search", NULL, width = "100%",
+                                placeholder = "Search genes: one name (partial match) or several, separated by commas or spaces"),
+                      uiOutput("cre_gene_note"),
+                      reactableOutput("module_gene"),
+                      shinyjs::hidden(div(
+                        id = "cre_download_7", class = "cre-gene-downloads",
+                        downloadButton("credownload7_shown", "Download shown genes"),
+                        downloadButton("credownload7", "Download all genes")
+                      ))
                     )
                   )
                 ),

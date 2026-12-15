@@ -218,6 +218,7 @@ observeEvent(input$pre_filter, {
   
   exp.ds$table = data.frame()
   exp.ds$table2 = data.frame()
+  exp.ds$pre_done <- FALSE
   exp.ds$gnccheck = list()
   exp.ds$GNC_check = list()
   exp.ds$GNC = list()
@@ -329,22 +330,8 @@ observeEvent(input$pre_filter, {
     exp.ds$sample_tree <- hclust(dist(exp.ds$table2), method = "average")
     
     shinyjs::show("pre_step3")
-    # infobox1 for Expression cutoff
-    output$infobox1 <- renderInfoBox({
-      infoBox(
-        "Total Genes", paste0(nrow(exp.ds$data)), icon = icon("list"),
-        color = "purple"
-      )
-    })
-    
-    # infobox2 for CutMethod
-    output$infobox2 <- renderInfoBox({
-      infoBox(
-        "Keep Top-N Variable Genes", paste0(ncol(exp.ds$table2)," / ",nrow(exp.ds$table)), icon = icon("scissors", lib = "glyphicon"),
-        color = "lightblue"
-      )
-    })
-    
+    exp.ds$pre_done <- TRUE
+
     output$pre_choose_ui <- renderUI({
       radioGroupButtons(
         inputId = "pre_choose",
@@ -378,12 +365,33 @@ observeEvent(input$pre_filter, {
   }
 })
 
-observe({
-  req(exp.ds$sample_tree)
-  # sample tree
-  output$infobox3 <- renderInfoBox({
+# Value boxes: shown as soon as data is loaded; the gene and sample counts
+# after filtering replace the placeholders once preprocessing has run on it.
+observeEvent(exp.ds$data, exp.ds$pre_done <- FALSE, ignoreNULL = FALSE)
+
+output$infobox1 <- renderInfoBox({
+  req(exp.ds$data)
+  infoBox("Total Genes", nrow(exp.ds$data), icon = icon("list"), color = "purple")
+})
+
+output$infobox2 <- renderInfoBox({
+  req(exp.ds$data)
+  value <- if (isTRUE(exp.ds$pre_done)) {
+    paste0(ncol(exp.ds$table2), " / ", nrow(exp.ds$table))
+  } else {
+    "Not run yet"
+  }
+  infoBox("Keep Top-N Variable Genes", value,
+          icon = icon("scissors", lib = "glyphicon"), color = "lightblue")
+})
+
+output$infobox3 <- renderInfoBox({
+  req(exp.ds$data)
+  if (isTRUE(exp.ds$pre_done)) {
     infoBox("Retained Samples", nrow(exp.ds$table2), icon = icon("vial"), color = "info")
-  })
+  } else {
+    infoBox("Samples", ncol(exp.ds$data) - 1L, icon = icon("vial"), color = "info")
+  }
 })
 
 observeEvent(input$step3_1, {

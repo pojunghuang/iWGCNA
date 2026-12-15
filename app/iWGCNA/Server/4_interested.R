@@ -314,65 +314,6 @@ observeEvent(input$step4b, {
     print(exp.ds$moduleTraitPvalue)
     
     shinyjs::show("inter_step2")
-    output$KME <- renderReactable({
-      df <- round(exp.ds$KME, digits = 2)
-      df$Gene <- rownames(df)
-      df <- merge(df, exp.ds$Gene2module, by.x = "Gene", by.y = "GID", all.x = TRUE)
-      
-      csvDownloadButton <- function(tableId, label = "Download CSV", filename = "data.csv") {
-        htmltools::tags$button(
-          label,
-          onclick = sprintf("Reactable.downloadDataCSV('%s', '%s')", tableId, filename)
-        )
-      }
-      hex_to_rgba <- function(hex, alpha = 0.05) {
-        rgb <- grDevices::col2rgb(hex) / 255
-        sprintf("rgba(%d,%d,%d,%.2f)", rgb[1]*255, rgb[2]*255, rgb[3]*255, alpha)
-      }
-      
-      reactable(
-        exp.ds$module_tb, columns = list(
-          Module = colDef(name = "Module (Number of Genes)", minWidth = 70),
-          module = colDef(show = FALSE),
-          Genes =  colDef(name = "Genes", minWidth = 100)
-        ),
-        searchable = TRUE, wrap = FALSE,
-        details = function(index) {
-          plant_data <- df[df$Module == exp.ds$module_tb$module[index], ]
-          mm_col <- paste0(exp.ds$module_tb$module[index])
-          plant_data <- plant_data %>%
-            dplyr::select(Gene, Module, all_of(mm_col)) %>%
-            dplyr::rename(`Module Membership (kME)` = all_of(mm_col))
-          
-          tableId <- paste0("plant_data_", index)
-          fileName <- paste0("Gene_Module_", exp.ds$module_tb$module[index], ".csv")
-          
-          htmltools::div(
-            style = "padding: 1rem;",
-            htmltools::browsable(
-              tagList(
-                reactable(
-                  plant_data, outlined = TRUE, searchable = TRUE, defaultPageSize = 10,
-                  showPageSizeOptions = TRUE, pageSizeOptions = c(5, 10, 20, 50),
-                  defaultColDef = colDef(
-                    align = "left", minWidth = 150
-                  ),
-                  columns = list(
-                    Gene = colDef(minWidth = 200)
-                  ),
-                  theme = reactableTheme(
-                    headerStyle = list(backgroundColor = hex_to_rgba(exp.ds$module_tb$module[index], 0.5))
-                  ),
-                  elementId = tableId
-                ),
-                csvDownloadButton(tableId, "Download CSV", filename = fileName)
-              )
-            )
-          )
-        }
-      )
-    })
-    
     inter_association_summary_saved(tagList(
       tags$p(tags$strong("Trait file: "), trait_source_used$name),
       tags$p(tags$strong("Samples: "), nrow(traits_used)),
@@ -535,4 +476,134 @@ plot_export_register(
                                         gp = grid::gpar(fontsize = 8, col = "grey35"))
   },
   filename = "04_GeneModule2Trait"
+)
+
+##################################################################
+## Module details: module chips + searchable gene table with kME
+## (same layout as Step 3; helpers cre_module_order, cre_search_terms and
+## cre_th come from Server/3_create.R)
+inter_gene_table_max <- 5000L
+
+inter_kme_df <- reactive({
+  req(exp.ds$KME, exp.ds$Gene2module)
+  kme <- exp.ds$KME
+  g2m <- exp.ds$Gene2module
+  g2m <- g2m[g2m$GID %in% rownames(kme), , drop = FALSE]
+  col <- match(g2m$Module, colnames(kme))
+  own <- rep(NA_real_, nrow(g2m))
+  ok <- !is.na(col)
+  own[ok] <- as.matrix(kme)[cbind(match(g2m$GID[ok], rownames(kme)), col[ok])]
+  d <- data.frame(Gene = g2m$GID, Module = g2m$Module, kME = own, stringsAsFactors = FALSE)
+  d$Module_size <- as.vector(table(d$Module)[d$Module])
+  d$Rank_in_module <- stats::ave(-d$kME, d$Module, FUN = function(v) rank(v, ties.method = "first", na.last = TRUE))
+  d
+})
+
+inter_module_filter <- reactiveVal("")
+observeEvent(inter_kme_df(), {
+  inter_module_filter(cre_module_order(inter_kme_df())[1])
+  updateTextInput(session, "inter_gene_search", value = "")
+})
+observeEvent(input$inter_gene_module, {
+  inter_module_filter(input$inter_gene_module)
+  updateTextInput(session, "inter_gene_search", value = "")
+})
+
+inter_gene_query <- debounce(reactive(input$inter_gene_search), 400)
+
+output$inter_module_chips <- renderUI({
+  df <- inter_kme_df()
+  searching <- length(cre_search_terms(inter_gene_query())) > 0
+  sel <- if (searching) "" else inter_module_filter()
+  n <- table(df$Module)
+  div(class = "cre-module-chips",
+      lapply(cre_module_order(df), function(m) {
+        tags$button(
+          type = "button",
+          class = paste("cre-module-chip", if (identical(sel, m)) "active"),
+          onclick = sprintf("Shiny.setInputValue('inter_gene_module', '%s', {priority: 'event'})", m),
+          span(class = "cre-chip-dot", style = paste0("background:", m)),
+          span(class = "cre-chip-name", if (m == "grey") "grey (unassigned)" else m),
+          span(class = "cre-chip-n", format(n[[m]], big.mark = ","))
+        )
+      }))
+})
+
+inter_gene_rows <- reactive({
+  df <- inter_kme_df()
+  terms <- cre_search_terms(inter_gene_query())
+  m <- if (length(terms)) "" else inter_module_filter()
+  missing <- character(0)
+  if (length(terms) == 1) {
+    df <- df[grepl(tolower(terms), tolower(df$Gene), fixed = TRUE), , drop = FALSE]
+  } else if (length(terms) > 1) {
+    missing <- terms[!toupper(terms) %in% toupper(df$Gene)]
+    df <- df[toupper(df$Gene) %in% toupper(terms), , drop = FALSE]
+  }
+  if (nzchar(m)) df <- df[df$Module == m, , drop = FALSE]
+  df <- df[order(match(df$Module, cre_module_order(inter_kme_df())), df$Rank_in_module), , drop = FALSE]
+  list(rows = df, terms = terms, missing = missing, module = m)
+})
+
+output$inter_gene_note <- renderUI({
+  r <- inter_gene_rows()
+  n <- format(nrow(r$rows), big.mark = ",")
+  msg <- if (length(r$terms) > 1) {
+    paste0(n, " of ", length(r$terms), " genes found (all modules).")
+  } else if (length(r$terms) == 1) {
+    paste0(n, " genes match “", r$terms, "” (all modules).")
+  } else if (r$module == "grey") {
+    paste0(n, " genes not assigned to any module (grey).")
+  } else {
+    paste0(n, " genes in the ", r$module, " module.")
+  }
+  if (nrow(r$rows) > inter_gene_table_max) {
+    msg <- paste0(msg, " The table shows the first ", format(inter_gene_table_max, big.mark = ","),
+                  "; use Download shown genes for all of them.")
+  }
+  tagList(
+    tags$p(class = "analysis-hint cre-gene-note", msg),
+    if (length(r$missing)) tags$p(class = "analysis-hint cre-gene-missing",
+                                  "Not in the network: ", paste(r$missing, collapse = ", "))
+  )
+})
+
+output$KME <- renderReactable({
+  df <- utils::head(inter_gene_rows()$rows, inter_gene_table_max)
+  tab <- data.frame(Gene = df$Gene, Module = df$Module, kME = df$kME,
+                    Rank = df$Rank_in_module, Size = df$Module_size)
+  reactable(
+    tab, compact = TRUE, striped = TRUE, highlight = TRUE, borderless = TRUE,
+    defaultPageSize = 10, showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 50, 100),
+    paginationType = "jump",
+    columns = list(
+      Gene = colDef(name = "Gene", minWidth = 130, style = list(fontWeight = 600)),
+      Module = colDef(name = "Module", minWidth = 130, cell = function(value) {
+        div(class = "cre-module-cell",
+            span(class = "cre-chip-dot", style = paste0("background:", value)),
+            if (value == "grey") "grey (unassigned)" else value)
+      }),
+      kME = colDef(header = cre_th("kME", "Module membership: correlation of the gene with its module eigengene"),
+                   minWidth = 90, format = colFormat(digits = 2)),
+      Rank = colDef(header = cre_th("Rank in module", "Rank by kME within the module (1 = highest)"),
+                    minWidth = 110, cell = function(value, index) {
+                      paste0(value, " / ", format(tab$Size[index], big.mark = ","))
+                    }),
+      Size = colDef(show = FALSE)
+    ),
+    language = reactableLang(noData = "No genes found")
+  )
+})
+
+output$inter_download_shown <- downloadHandler(
+  filename = function() {
+    m <- inter_gene_rows()$module
+    if (nzchar(m)) paste0("04_kME_", m, "_module.csv") else "04_kME_search_result.csv"
+  },
+  content = function(file) {
+    d <- inter_gene_rows()$rows
+    utils::write.csv(data.frame(Gene = d$Gene, Module = d$Module, Module_size = d$Module_size,
+                                kME = d$kME, Rank_in_module = d$Rank_in_module),
+                     file, row.names = FALSE)
+  }
 )

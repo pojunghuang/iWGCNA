@@ -385,6 +385,10 @@ observeEvent(input$cre_run2, {
     df, row.names = NULL
   )
   
+  # rank of each gene within its module by kWithin (1 = most connected)
+  connectivity_df$Module_size <- as.vector(table(connectivity_df$Module)[connectivity_df$Module])
+  connectivity_df$Rank_in_module <- stats::ave(-connectivity_df$kWithin, connectivity_df$Module,
+                                               FUN = function(v) rank(v, ties.method = "first"))
   exp.ds$connectivity_df <- connectivity_df
   
   # TOM saved by blockwiseModules (single block), or the precomputed Demo TOM
@@ -411,54 +415,6 @@ observeEvent(input$cre_run2, {
   
   genes_per_module <- tapply(exp.ds$Gene2module$GID, exp.ds$Gene2module$Module, paste, collapse = ",")
   exp.ds$module_tb$Genes <- genes_per_module[exp.ds$module_tb$module]
-  
-  output$module_gene <- renderReactable({
-    csvDownloadButton <- function(tableId, label = "Download CSV", filename = "data.csv") {
-      htmltools::tags$button(
-        label,
-        onclick = sprintf("Reactable.downloadDataCSV('%s', '%s')", tableId, filename)
-      )
-    }
-    hex_to_rgba <- function(hex, alpha = 0.5) {
-      rgb <- grDevices::col2rgb(hex) / 255
-      sprintf("rgba(%d,%d,%d,%.2f)", rgb[1]*255, rgb[2]*255, rgb[3]*255, alpha)
-    }
-    
-    reactable(
-      exp.ds$module_tb, columns = list(
-        Module = colDef(name = "Gene Module (Number of Genes)", minWidth = 50),
-        module = colDef(show = FALSE),
-        Genes =  colDef(name = "Gene IDs", minWidth = 100)
-      ), 
-      searchable = TRUE, wrap = FALSE,
-      details = function(index) {
-        plant_data <- exp.ds$Gene2module[exp.ds$Gene2module$Module == exp.ds$module_tb$module[index], ]
-        plant_data <- plant_data %>%
-          dplyr::rename(Gene = GID, Module = Module) %>%
-          dplyr::select(Module, Gene)
-        
-        tableId <- paste0("plant_data_", index)
-        fileName <- paste0("Gene_Module_", exp.ds$module_tb$module[index], ".csv")
-        
-        htmltools::div(
-          style = "padding: 1rem;",
-          htmltools::browsable(
-            tagList(
-              reactable(
-                plant_data, outlined = TRUE, searchable = TRUE, defaultPageSize = 10,
-                showPageSizeOptions = TRUE, pageSizeOptions = c(5, 10, 20, 50),
-                theme = reactableTheme(
-                  headerStyle = list(backgroundColor = hex_to_rgba(exp.ds$module_tb$module[index], 0.5))
-                ),
-                elementId = tableId
-              ),
-              csvDownloadButton(tableId, "Download CSV", filename = fileName)
-            )
-          )
-        )
-      }
-    )
-  })
   
   cre_network_summary_saved(tagList(
     tags$p(tags$strong("Network type: "), cre_network_name(networktype())),
@@ -506,13 +462,22 @@ output$credownload2 <- downloadHandler(
 )
 
 output$credownload7 <- downloadHandler(
+  filename = function() "03_Gene2GeneModule.csv",
+  content = function(file) {
+    req(exp.ds$connectivity_df)
+    utils::write.csv(cre_gene_table_csv(exp.ds$connectivity_df), file, row.names = FALSE)
+  }
+)
+
+output$credownload7_shown <- downloadHandler(
   filename = function() {
-    paste("03_Gene2GeneModule.csv")
+    m <- cre_gene_rows()$module
+    if (nzchar(m)) paste0("03_Genes_", m, "_module.csv") else "03_Genes_search_result.csv"
   },
   content = function(file) {
-    write.table(x = exp.ds$module_numbers, file = file, sep = ",", quote = FALSE, row.names = FALSE)
+    utils::write.csv(cre_gene_table_csv(cre_gene_rows()$rows), file, row.names = FALSE)
   }
-) 
+)
 
 ##################################################################
 ## show icon info.
@@ -697,3 +662,136 @@ plot_export_register(
   },
   filename = "03_Module_bar_plot"
 )
+
+##################################################################
+## Gene modules: module chips + searchable gene table
+cre_module_order <- function(df) {
+  n <- table(df$Module)
+  m <- names(sort(n, decreasing = TRUE))
+  c(setdiff(m, "grey"), intersect(m, "grey"))
+}
+
+cre_gene_table_csv <- function(df) {
+  data.frame(Gene = df$Gene, Module = df$Module, Module_size = df$Module_size,
+             kWithin = df$kWithin, Rank_in_module = df$Rank_in_module,
+             kTotal = df$kTotal, kOut = df$kOut, kDiff = df$kDiff, check.names = FALSE)
+}
+
+# The table is sent to the browser whole, so it lists one module at a time
+# (the largest by default) or the search hits across all modules, capped at
+# cre_gene_table_max rows; the downloads always hold every gene.
+cre_gene_table_max <- 5000L
+cre_module_filter <- reactiveVal("")
+observeEvent(exp.ds$connectivity_df, {
+  cre_module_filter(cre_module_order(exp.ds$connectivity_df)[1])
+  updateTextInput(session, "cre_gene_search", value = "")
+})
+observeEvent(input$cre_gene_module, {
+  cre_module_filter(input$cre_gene_module)
+  updateTextInput(session, "cre_gene_search", value = "")
+})
+
+cre_gene_query <- debounce(reactive(input$cre_gene_search), 400)
+
+output$cre_module_chips <- renderUI({
+  df <- exp.ds$connectivity_df
+  req(df)
+  searching <- length(cre_search_terms(cre_gene_query())) > 0
+  sel <- if (searching) "" else cre_module_filter()
+  n <- table(df$Module)
+  chip <- function(value, label, count, colour = NULL) {
+    tags$button(
+      type = "button",
+      class = paste("cre-module-chip", if (identical(sel, value)) "active"),
+      onclick = sprintf("Shiny.setInputValue('cre_gene_module', '%s', {priority: 'event'})", value),
+      if (!is.null(colour)) span(class = "cre-chip-dot", style = paste0("background:", colour)),
+      span(class = "cre-chip-name", label),
+      span(class = "cre-chip-n", format(count, big.mark = ","))
+    )
+  }
+  div(class = "cre-module-chips",
+      lapply(cre_module_order(df), function(m) {
+        chip(m, if (m == "grey") "grey (unassigned)" else m, n[[m]], m)
+      }))
+})
+
+cre_search_terms <- function(q) {
+  if (is.null(q) || !nzchar(trimws(q))) return(character(0))
+  terms <- unique(strsplit(trimws(q), "[,;[:space:]]+")[[1]])
+  terms[nzchar(terms)]
+}
+
+cre_gene_rows <- reactive({
+  df <- exp.ds$connectivity_df
+  req(df)
+  terms <- cre_search_terms(cre_gene_query())
+  m <- if (length(terms)) "" else cre_module_filter()
+  missing <- character(0)
+  if (length(terms) == 1) {
+    df <- df[grepl(tolower(terms), tolower(df$Gene), fixed = TRUE), , drop = FALSE]
+  } else if (length(terms) > 1) {
+    hit <- toupper(df$Gene) %in% toupper(terms)
+    missing <- terms[!toupper(terms) %in% toupper(df$Gene)]
+    df <- df[hit, , drop = FALSE]
+  }
+  if (nzchar(m)) df <- df[df$Module == m, , drop = FALSE]
+  df <- df[order(match(df$Module, cre_module_order(exp.ds$connectivity_df)), df$Rank_in_module), , drop = FALSE]
+  list(rows = df, terms = terms, missing = missing, module = m)
+})
+
+cre_gene_shown <- reactive(utils::head(cre_gene_rows()$rows, cre_gene_table_max))
+
+output$cre_gene_note <- renderUI({
+  r <- cre_gene_rows()
+  n <- format(nrow(r$rows), big.mark = ",")
+  msg <- if (length(r$terms) > 1) {
+    paste0(n, " of ", length(r$terms), " genes found (all modules).")
+  } else if (length(r$terms) == 1) {
+    paste0(n, " genes match “", r$terms, "” (all modules).")
+  } else if (r$module == "grey") {
+    paste0(n, " genes not assigned to any module (grey).")
+  } else {
+    paste0(n, " genes in the ", r$module, " module.")
+  }
+  if (nrow(r$rows) > cre_gene_table_max) {
+    msg <- paste0(msg, " The table shows the first ", format(cre_gene_table_max, big.mark = ","),
+                  "; use Download shown genes for all of them.")
+  }
+  tagList(
+    tags$p(class = "analysis-hint cre-gene-note", msg),
+    if (length(r$missing)) tags$p(class = "analysis-hint cre-gene-missing",
+                                  "Not in the network: ", paste(r$missing, collapse = ", "))
+  )
+})
+
+cre_th <- function(label, title) tags$span(title = title, style = "cursor: help;", label)
+
+output$module_gene <- renderReactable({
+  df <- cre_gene_shown()
+  tab <- data.frame(Gene = df$Gene, Module = df$Module, kWithin = df$kWithin,
+                    Rank = df$Rank_in_module, Size = df$Module_size, kTotal = df$kTotal)
+  reactable(
+    tab, compact = TRUE, striped = TRUE, highlight = TRUE, borderless = TRUE,
+    defaultPageSize = 10, showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 50, 100),
+    paginationType = "jump",
+    columns = list(
+      Gene = colDef(name = "Gene", minWidth = 130,
+                    style = list(fontWeight = 600)),
+      Module = colDef(name = "Module", minWidth = 130, cell = function(value) {
+        div(class = "cre-module-cell",
+            span(class = "cre-chip-dot", style = paste0("background:", value)),
+            if (value == "grey") "grey (unassigned)" else value)
+      }),
+      kWithin = colDef(header = cre_th("kWithin", "Intramodular connectivity"), minWidth = 90,
+                       format = colFormat(digits = 2)),
+      Rank = colDef(header = cre_th("Rank in module", "Rank by kWithin within the module (1 = most connected)"),
+                    minWidth = 110, cell = function(value, index) {
+        paste0(value, " / ", format(tab$Size[index], big.mark = ","))
+      }),
+      Size = colDef(show = FALSE),
+      kTotal = colDef(header = cre_th("kTotal", "Total connectivity"), minWidth = 90,
+                      format = colFormat(digits = 2))
+    ),
+    language = reactableLang(noData = "No genes found")
+  )
+})

@@ -30,8 +30,9 @@ tabItem(
             div(class = "analysis-settings",
                 func_card(
                   "1", "func_step1", "Modules", "Choose the modules to analyze.",
-                  selectInput("func_module_select", NULL,
-                              choices = NULL, multiple = TRUE, width = "100%"),
+                  selectizeInput("func_module_select", NULL,
+                                 choices = NULL, multiple = TRUE, width = "100%",
+                                 options = list(plugins = list("remove_button"))),
                   tags$p(class = "analysis-hint",
                          "Select one or more modules, or All to include every module except grey.")
                 ),
@@ -88,8 +89,9 @@ tabItem(
                   ),
                   tags$p(class = "analysis-hint",
                          "Enrichment compares each module with this background. All analysed genes restricts it to the genes in your network."),
-                  selectInput("func_genelist", "Genes to label on the heatmap", choices = NULL,
-                              selected = NULL, multiple = TRUE, width = "100%"),
+                  selectizeInput("func_genelist", "Genes to label on the heatmap", choices = NULL,
+                                 selected = NULL, multiple = TRUE, width = "100%",
+                                 options = list(plugins = list("remove_button"))),
                   tags$p(class = "analysis-hint",
                          "Labels only change the heatmap; enrichment always uses every gene in the selected modules.")
                 ),
