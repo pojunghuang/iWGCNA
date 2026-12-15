@@ -51,7 +51,6 @@ openblas_py/               adds Python + PyWGCNA           -> dockerpjhuang/iwgc
   verify_pywgcna.py          build-time check: versions, BLAS linkage, small PyWGCNA run
 benchmark/                 runtime and memory benchmark (see benchmark/README.md)
 functional_enrichment/     cross-species enrichment validation (see functional_enrichment/README.md)
-docs/                      package lists of the original deployment, build notes (Chinese)
 logs/                      build logs of the published images
 ```
 
