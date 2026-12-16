@@ -66,7 +66,7 @@ Digests of the images used in the manuscript:
 
 | Image | Digest |
 |---|---|
-| `dockerpjhuang/iwgcna:latest` | `sha256:778918ec768b1448695931cf3703ee563d897db5660f9cd62d3d17d5566a36aa` |
+| `dockerpjhuang/iwgcna:latest` | `sha256:88e50eb63e48b04941f37100eb29fef0f50dcac434d2270c3801ab3c37d76fc2` |
 | `dockerpjhuang/iwgcna:openblas_py` | `sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7` |
 | `dockerpjhuang/iwgcna:refblas` | `sha256:5695e3cf233c10adc79ef9d1c08b18266647ed99a2cfc938b70b4602b6a73412` |
 

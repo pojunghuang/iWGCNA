@@ -81,9 +81,9 @@ tabItem(
                     ),
                     selectInput(
                       "hub_ppi_level", "PPI network confidence level:",
-                      choices = c("Low (STRING score \u2265 400)" = "400",
-                                  "Medium (STRING score \u2265 700)" = "700",
-                                  "High (STRING score \u2265 900)" = "900"),
+                      choices = c("Medium (STRING score \u2265 400)" = "400",
+                                  "High (STRING score \u2265 700)" = "700",
+                                  "Highest (STRING score \u2265 900)" = "900"),
                       selected = "900", width = "100%"
                     ),
                     sliderInput("hub_ppi_degree_percent", "Top genes by PPI degree:",
