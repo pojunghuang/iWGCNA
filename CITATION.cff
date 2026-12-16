@@ -3,7 +3,7 @@ message: "If you use this software, please cite it using the metadata from this 
 title: "iWGCNA: Docker images, web application, benchmark and functional enrichment validation"
 type: software
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/pojunghuang/iWGCNA"
 authors:
   - family-names: "Xu"
