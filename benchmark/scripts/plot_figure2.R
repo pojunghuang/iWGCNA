@@ -5,7 +5,10 @@
 #     dockerpjhuang/iwgcna:refblas Rscript scripts/plot_figure2.R [results_dir] [output_prefix]
 #   defaults: results  results/Figure2   ->  Figure2.tiff (600 dpi, LZW), Figure2.pdf, Figure2.png
 #
-# Panels (values are means over the completed replicates, as in Supplementary Table S3a):
+# Layout: A across the top, B and C side by side below; drawn at its printed size
+# (170 mm wide, the journal's two-column width) so that all text is at least 7 pt.
+#
+# Panels (values are means over the completed replicates, as in Supplementary Table S1a):
 #   A  total runtime, log2(seconds), labelled in s / min / h
 #   B  speedup relative to R WGCNA (mean WGCNA runtime / mean runtime)
 #   C  peak memory (GiB; maximum RSS), mean ± SD error bars
@@ -26,7 +29,7 @@ colours  <- c("PyWGCNA" = "#E41A1C", "R WGCNA" = "#2F4B9B", "iWGCNA" = "#13866F"
 font     <- "TeX Gyre Heros"   # Helvetica-compatible, installed in the images
 gene_breaks <- c(2, 5, 8, 10, 15, 20, 25, 30)
 
-# ---- Data: completed runs only (same rule as scripts/make_table_s3.py) --------------------
+# ---- Data: completed runs only (same rule as scripts/make_table_s1.py) --------------------
 read_tool <- function(tool) {
   tf <- file.path(results_dir, tool, "timings.csv")
   mf <- file.path(results_dir, tool, "memory.csv")
@@ -64,19 +67,22 @@ fmt_time <- function(s) {
 summ$time_label <- fmt_time(summ$runtime)
 
 # ---- Theme -------------------------------------------------------------------------------
-base <- theme_classic(base_size = 13, base_family = font) +
-  theme(plot.title = element_text(hjust = 0.5, size = 15),
-        axis.text = element_text(colour = "black", size = 12.5),
-        axis.title = element_text(size = 15),
-        legend.text = element_text(size = 13),
+lab_size <- 2.65   # point labels, in mm (2.65 mm = 7.5 pt)
+base <- theme_classic(base_size = 8, base_family = font) +
+  theme(plot.title = element_text(hjust = 0.5, size = 9),
+        axis.text = element_text(colour = "black", size = 7.5),
+        axis.title = element_text(size = 8.5),
+        legend.text = element_text(size = 7.5),
         legend.position = "inside",
         legend.position.inside = c(0.03, 0.97),
         legend.justification = c(0, 1),
         legend.title = element_blank(),
-        legend.background = element_rect(colour = "grey80", linewidth = 0.4),
+        legend.background = element_rect(colour = "grey80", linewidth = 0.3),
         legend.key.width = unit(1.4, "lines"),
-        plot.tag = element_text(face = "bold", size = 17, family = font),
-        plot.margin = margin(8, 12, 8, 8))
+        legend.key.height = unit(0.8, "lines"),
+        legend.margin = margin(2, 4, 2, 3),
+        plot.tag = element_text(face = "bold", size = 10, family = font),
+        plot.margin = margin(4, 6, 4, 4))
 x_genes <- scale_x_continuous("Number of genes (×1000)", breaks = gene_breaks,
                               limits = c(1, 33), expand = expansion(0))
 col_scale <- scale_colour_manual(values = colours, drop = FALSE)
@@ -125,11 +131,11 @@ label_layer <- function(d, y, label, colour_col, extra_y = numeric(0), pad = 0,
                           force = 1), list(...))
   layers <- list(do.call(geom_text_repel, c(list(
     data = lab, mapping = aes(k, y, label = label, colour = col), inherit.aes = FALSE,
-    nudge_y = lab$nudge, direction = direction, family = font, size = 4.6, seed = 1241,
-    segment.size = 0.3, max.overlaps = Inf, max.iter = 20000, show.legend = FALSE), opts)))
+    nudge_y = lab$nudge, direction = direction, family = font, size = lab_size, seed = 1241,
+    segment.size = 0.25, max.overlaps = Inf, max.iter = 20000, show.legend = FALSE), opts)))
   if (!is.null(fixed_lab))
     layers <- c(layers, list(geom_text(data = fixed_lab, aes(x, y, label = label, colour = col),
-                                       inherit.aes = FALSE, family = font, size = 4.6,
+                                       inherit.aes = FALSE, family = font, size = lab_size,
                                        show.legend = FALSE)))
   layers
 }
@@ -137,18 +143,19 @@ label_layer <- function(d, y, label, colour_col, extra_y = numeric(0), pad = 0,
 # ---- A: runtime ---------------------------------------------------------------------------
 # Below 10,000 genes the three curves are close on the log scale; these labels are placed by
 # hand (offsets in x = thousands of genes, y = log2 seconds) in the gaps between the lines.
-fixed_A <- data.frame(col = c("PyWGCNA", "PyWGCNA", "iWGCNA"),
-                      k   = c(5, 8, 2),
-                      dx  = c(1.5, -0.15, 0.1),
-                      dy  = c(0.3, 0.62, -0.55))
+fixed_A <- data.frame(col = c("PyWGCNA", "PyWGCNA", "PyWGCNA", "iWGCNA", "R WGCNA"),
+                      k   = c(5, 8, 10, 2, 2),
+                      dx  = c(1.85, 0.85, 0.9, -1.15, -1.15),
+                      dy  = c(0.28, -0.62, -0.55, -0.25, 0.3))
 pA <- ggplot(summ, aes(k, log2(runtime), colour = software)) +
-  geom_line(linetype = "dashed", linewidth = 0.6) +
-  geom_point(size = 2.2) +
+  geom_line(linetype = "dashed", linewidth = 0.45) +
+  geom_point(size = 1.4) +
   label_layer(transform(summ, ly = log2(runtime)), "ly", "time_label", "software",
               direction = "both", fixed = fixed_A) +
-  x_genes + col_scale +
+  scale_x_continuous("Number of genes (×1000)", breaks = gene_breaks,
+                     limits = c(-0.3, 33), expand = expansion(0)) + col_scale +
   scale_y_continuous(expression(Execution~time~(log[2]~seconds)), breaks = seq(0, 20, 2)) +
-  ggtitle("Runtime of PyWGCNA, R WGCNA and iWGCNA") + base
+  ggtitle("Runtime") + base
 
 # ---- B: speedup ---------------------------------------------------------------------------
 spd <- summ[summ$software != "R WGCNA" & is.finite(summ$speedup), ]
@@ -157,15 +164,15 @@ legend_B <- c("PyWGCNA", "R WGCNA (1× baseline)", "iWGCNA")
 spd$series <- factor(as.character(spd$software), levels = c("PyWGCNA", "R WGCNA", "iWGCNA"),
                      labels = legend_B[c(1, 2, 3)])
 base_line <- data.frame(series = factor(legend_B[2], levels = legend_B))
-# PyWGCNA at 5,000 genes sits between the 1x baseline and the iWGCNA line, with no room for a
-# repelled label (it would be pushed below 0 and dropped); it is placed by hand below the baseline.
-fixed_B <- data.frame(col = "PyWGCNA", k = 5, dx = 0.9, dy = -3.5)
+# Below 10,000 genes the speedups are small and the labels would overlap; only points from
+# 10,000 genes on are labelled (all values are in Supplementary Table S1a).
 pB <- ggplot(spd, aes(k, speedup, colour = series)) +
   geom_hline(data = base_line, aes(yintercept = 1, colour = series),
-             linetype = "dashed", linewidth = 0.6, key_glyph = "path") +
-  geom_line(linewidth = 0.7, key_glyph = "path") +
-  geom_point(size = 2.2, show.legend = FALSE) +
-  label_layer(spd, "speedup", "speedup_label", "series", extra_y = 1, fixed = fixed_B) +
+             linetype = "dashed", linewidth = 0.45, key_glyph = "path") +
+  geom_line(linewidth = 0.55, key_glyph = "path") +
+  geom_point(size = 1.4, show.legend = FALSE) +
+  label_layer(spd[spd$k >= 10, ], "speedup", "speedup_label", "series", extra_y = 1,
+              fixed = data.frame(col = "iWGCNA", k = 20, dx = -2.1, dy = 2)) +
   x_genes +
   scale_colour_manual(values = setNames(unname(colours), legend_B), drop = FALSE,
                       guide = guide_legend(override.aes = list(
@@ -177,19 +184,22 @@ pB <- ggplot(spd, aes(k, speedup, colour = series)) +
 # ---- C: peak memory -----------------------------------------------------------------------
 summ$mem_label <- sprintf("%.1f", summ$mem)
 pC <- ggplot(summ, aes(k, mem, colour = software)) +
-  geom_line(linetype = "dashed", linewidth = 0.6) +
+  geom_line(linetype = "dashed", linewidth = 0.45) +
   geom_errorbar(aes(ymin = mem - mem_sd, ymax = mem + mem_sd), width = 0.35, linewidth = 0.4) +
-  geom_point(size = 2.2) +
-  label_layer(summ, "mem", "mem_label", "software", pad = summ$mem_sd, direction = "both") +
+  geom_point(size = 1.4) +
+  # only the 30,000-gene values are labelled; the curves overlap at smaller gene sets
+  label_layer(summ[summ$k == 30, ], "mem", "mem_label", "software",
+              pad = summ$mem_sd[summ$k == 30], direction = "y") +
   x_genes + col_scale +
   scale_y_continuous("Peak memory usage (GiB)", breaks = seq(0, 500, 10),
                      expand = expansion(mult = c(0.05, 0.08))) +
-  ggtitle("Peak memory usage of PyWGCNA, R WGCNA and iWGCNA") + base
+  ggtitle("Peak memory usage") + base
 
-fig <- (pA / pB / pC) + plot_annotation(tag_levels = list(c("(A)", "(B)", "(C)")))
+fig <- (pA / (pB | pC)) + plot_layout(heights = c(1.3, 1)) +
+  plot_annotation(tag_levels = list(c("(A)", "(B)", "(C)")))
 
-# ---- Output: same size as the submitted figure (4998 x 7938 px at 600 dpi) -----------------
-w_in <- 4998 / 600; h_in <- 7938 / 600
+# ---- Output: 170 x 165 mm (two-column width) at 600 dpi -----------------------------------
+w_in <- 170 / 25.4; h_in <- 165 / 25.4
 dir.create(dirname(out_prefix), recursive = TRUE, showWarnings = FALSE)
 ragg::agg_tiff(paste0(out_prefix, ".tiff"), width = w_in, height = h_in, units = "in",
                res = 600, compression = "lzw")

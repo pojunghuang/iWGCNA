@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Builds Supplementary Table S3 (Excel) from the benchmark outputs.
+"""Builds Supplementary Table S1 (Excel) from the benchmark outputs.
 
 Usage (from the repository root, after run/run_benchmark.sh):
-  python3 scripts/make_table_s3.py [results_dir] [output_xlsx]
-  defaults: results  results/Supplementary_Table_S3.xlsx
+  python3 scripts/make_table_s1.py [results_dir] [output_xlsx]
+  defaults: results  results/Supplementary_Table_S1.xlsx
 Requires: Python 3 with openpyxl (pip install openpyxl).
 
-Sheets (layout and styles come from scripts/templates/Supplementary_Table_S3_template.xlsx):
-  S3a  mean ± SD per software and gene-set size: total runtime, peak memory, speedup vs WGCNA
-  S3b  every replicate: total runtime, peak memory (kB and GiB)
-  S3c  the ENCODE files used (data/sample_manifest.tsv)
-  S3d  mean ± SD of each timed stage (preprocessing, soft threshold, network), selected power and
-       number of modules, per software and gene-set size (built from the S3a layout)
+Sheets, in the order the manuscript cites them (layout and styles come from
+scripts/templates/Supplementary_Table_S1_template.xlsx, whose sheets are renamed here):
+  S1a  mean ± SD per software and gene-set size: total runtime, peak memory, speedup vs WGCNA
+  S1b  every replicate: total runtime, peak memory (KiB and GiB)
+  S1c  mean ± SD of each timed stage (preprocessing, soft threshold, network), selected power and
+       number of modules, per software and gene-set size (built from the S1a layout)
+  S1d  the ENCODE files used (data/sample_manifest.tsv)
 
 Only runs that completed (status "completed", exit status 0) are used. Runtime is
 total_elapsed from timings.csv (preprocessing + soft threshold + network; reading the input file
 is not timed). Peak memory is peak_rss_kb from memory.csv (maximum resident set size, the value
-GNU time %M reports). SD is the sample standard deviation (n - 1).
+GNU time %M reports, in KiB). SD is the sample standard deviation (n - 1).
 """
 import csv
 import re
@@ -29,7 +30,7 @@ from copy import copy
 from openpyxl.styles import Alignment, Border, Font, PatternFill
 
 REPO = Path(__file__).resolve().parent.parent
-TEMPLATE = REPO / "scripts" / "templates" / "Supplementary_Table_S3_template.xlsx"
+TEMPLATE = REPO / "scripts" / "templates" / "Supplementary_Table_S1_template.xlsx"
 MANIFEST = REPO / "data" / "sample_manifest.tsv"
 
 # tool label -> name in the table, in table order
@@ -38,7 +39,7 @@ REFERENCE = "WGCNA"
 KB_PER_GIB = 1024 ** 2
 
 results_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "results"
-output = Path(sys.argv[2]) if len(sys.argv) > 2 else results_dir / "Supplementary_Table_S3.xlsx"
+output = Path(sys.argv[2]) if len(sys.argv) > 2 else results_dir / "Supplementary_Table_S1.xlsx"
 
 
 def read_csv(path):
@@ -80,12 +81,12 @@ def distinct(values):
     return "/".join(str(v) for v in sorted(set(values)))
 
 
-def build_s3d(wb, groups, reps, samples_txt, threads_txt, cpu, ram):
-    """S3d: a copy of the S3a sheet (same styles) with stage-level columns."""
-    ws = wb.copy_worksheet(wb["Supplementary Table S3a"])
-    ws.title = "Supplementary Table S3d"
+def build_s1c(wb, groups, reps, samples_txt, threads_txt, cpu, ram):
+    """S1c: a copy of the S1a sheet (same styles) with stage-level columns."""
+    ws = wb.copy_worksheet(wb["Supplementary Table S1a"])
+    ws.title = "Supplementary Table S1c"
     ncol = 9
-    # one more column than S3a: copy the styles and width of column H into column I
+    # one more column than S1a: copy the styles and width of column H into column I
     for r in range(1, ws.max_row + 1):
         src, dst = ws.cell(r, 8), ws.cell(r, 9)
         if src.has_style:
@@ -95,10 +96,10 @@ def build_s3d(wb, groups, reps, samples_txt, threads_txt, cpu, ram):
     for rng in list(ws.merged_cells.ranges):
         ws.unmerge_cells(str(rng))
         ws.merge_cells(start_row=rng.min_row, start_column=1, end_row=rng.max_row, end_column=ncol)
-    ws["A1"] = "Supplementary Table S3d. Runtime of each analysis stage across gene-set sizes."
+    ws["A1"] = "Supplementary Table S1c. Runtime of each analysis stage across gene-set sizes."
     ws["A2"] = (f"Values are presented as mean ± SD (seconds) from {len(reps)} independent runs using "
                 f"{samples_txt} RNA-seq samples and {threads_txt} threads, on a {cpu} system with {ram} "
-                f"RAM. The three stages add up to the total runtime in Supplementary Table S3a.")
+                f"RAM. The three stages add up to the total runtime in Supplementary Table S1a.")
     headers = ["Software", "Genes (n)", "Runs (n)", "Preprocessing (s), mean ± SD",
                "Soft-threshold selection (s), mean ± SD",
                "Network construction and module detection (s), mean ± SD",
@@ -211,8 +212,13 @@ def main():
     samples_txt = "/".join(map(str, samples))
     threads_txt = "/".join(map(str, threads))
     wb = openpyxl.load_workbook(TEMPLATE)
+    # the template's sheets are S3a-c of an earlier numbering; the ENCODE sheet becomes S1d
+    for old, new in (("S3a", "S1a"), ("S3b", "S1b"), ("S3c", "S1d")):
+        ws = wb["Supplementary Table " + old]
+        ws.title = "Supplementary Table " + new
+        ws["A1"] = ws["A1"].value.replace("Supplementary Table " + old, "Supplementary Table " + new)
 
-    # ---- S3a: summary ----------------------------------------------------------------
+    # ---- S1a: summary ----------------------------------------------------------------
     groups = {}
     for r in runs:
         groups.setdefault((r["software"], r["genes"]), []).append(r)
@@ -226,15 +232,17 @@ def main():
                      mean_sd([x["runtime"] for x in rs], 2),
                      mean_sd([x["rss_kb"] / KB_PER_GIB for x in rs], 3),
                      speedup])
-    ws = wb["Supplementary Table S3a"]
+    ws = wb["Supplementary Table S1a"]
     ws["A2"] = (f"Values are presented as mean ± SD from {len(reps)} independent runs using "
                 f"{samples_txt} RNA-seq samples and {threads_txt} threads. Benchmarking was performed "
                 f"on a {cpu} system with {ram} RAM. Peak memory usage is reported in GiB, and runtime "
                 f"speedup was calculated relative to WGCNA.")
     fill_rows(ws, 5, 28, 8, rows)
+    for r in range(5, 5 + len(rows)):   # speedups always with two decimals (1.10, not 1.1)
+        ws.cell(r, 8).number_format = "0.00"
     ws["A30"] = ("Calculation notes: Runtime represents total elapsed time (preprocessing + "
                  "soft-threshold selection + network construction and module detection; reading the "
-                 "input file is not included). Peak memory (GiB) = peak_memory_kb / 1,048,576 "
+                 "input file is not included). Peak memory (GiB) = peak memory (KiB) / 1,048,576 "
                  "(maximum resident set size, measured inside the container). Speedup = mean WGCNA "
                  "runtime / mean software runtime at the same gene count. WGCNA: R WGCNA 1.74 with "
                  "reference BLAS/LAPACK (dockerpjhuang/iwgcna:refblas); iWGCNA: R WGCNA 1.74 with "
@@ -242,23 +250,25 @@ def main():
                  "0.3.31 (dockerpjhuang/iwgcna:openblas_py)." + variability_note(groups))
     ws.row_dimensions[30].height = 62 if not variability_note(groups) else 110
 
-    # ---- S3b: every replicate --------------------------------------------------------
-    ws = wb["Supplementary Table S3b"]
+    # ---- S1b: every replicate --------------------------------------------------------
+    ws = wb["Supplementary Table S1b"]
     ws["A2"] = (f"{len(reps)} independent runs per software and gene-set size using {samples_txt} "
                 f"RNA-seq samples and {threads_txt} threads. Benchmarking hardware: {cpu}, {ram} RAM. "
-                f"Memory values are reported in kB and GiB.")
+                f"Memory values are reported in KiB and GiB.")
+    ws.cell(4, 7).value = "Peak memory (KiB; Max RSS)"
     fill_rows(ws, 5, 76, 8, [[r["software"], r["genes"], r["samples"], r["threads"], r["replicate"],
                               r["runtime"], r["rss_kb"], r["rss_kb"] / KB_PER_GIB] for r in runs])
 
-    # ---- S3c: ENCODE files -----------------------------------------------------------
-    ws = wb["Supplementary Table S3c"]
+    # ---- S1c: stage runtimes ----------------------------------------------------------
+    build_s1c(wb, groups, reps, samples_txt, threads_txt, cpu, ram)
+
+    # ---- S1d: ENCODE files ------------------------------------------------------------
+    ws = wb["Supplementary Table S1d"]
     with open(MANIFEST, newline="") as handle:
         manifest = list(csv.DictReader(handle, delimiter="\t"))
     fill_rows(ws, 4, 103, 4, [[int(m["no"]), m["encode_accession"], m["file_name"], m["download_url"]]
                               for m in manifest])
-
-    # ---- S3d: stage runtimes -----------------------------------------------------------
-    build_s3d(wb, groups, reps, samples_txt, threads_txt, cpu, ram)
+    wb.move_sheet("Supplementary Table S1d", offset=len(wb.sheetnames) - 1 - wb.sheetnames.index("Supplementary Table S1d"))
 
     output.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output)

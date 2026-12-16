@@ -10,7 +10,7 @@ It contains:
 
 - the source code of the iWGCNA Shiny web application;
 - the Dockerfiles and lock files that rebuild the three published Docker images;
-- the computational benchmark of WGCNA, PyWGCNA and iWGCNA (Figure 2, Supplementary Table S3);
+- the computational benchmark of WGCNA, PyWGCNA and iWGCNA (Figure 2, Supplementary Table S1);
 - the cross-species functional enrichment validation (13 organisms).
 
 ## Quick start
@@ -66,7 +66,7 @@ Digests of the images used in the manuscript:
 
 | Image | Digest |
 |---|---|
-| `dockerpjhuang/iwgcna:latest` | `sha256:88e50eb63e48b04941f37100eb29fef0f50dcac434d2270c3801ab3c37d76fc2` |
+| `dockerpjhuang/iwgcna:latest` | `sha256:2f489fb6e6ace57e88e7b6baaaec19546d42cc39dd1930fe462099f4162ee6b5` |
 | `dockerpjhuang/iwgcna:openblas_py` | `sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7` |
 | `dockerpjhuang/iwgcna:refblas` | `sha256:5695e3cf233c10adc79ef9d1c08b18266647ed99a2cfc938b70b4602b6a73412` |
 
@@ -164,7 +164,7 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 
 ## Benchmark and functional enrichment validation
 
-- [`benchmark/`](benchmark/README.md): runtime and peak memory of R WGCNA (reference BLAS), PyWGCNA and iWGCNA on 2,000–30,000 genes from 100 ENCODE RNA-seq samples, 3 replicates each. Produces Figure 2 and Supplementary Table S3 of the manuscript.
+- [`benchmark/`](benchmark/README.md): runtime and peak memory of R WGCNA (reference BLAS), PyWGCNA and iWGCNA on 2,000–30,000 genes from 100 ENCODE RNA-seq samples, 3 replicates each. Produces Figure 2 and Supplementary Table S1 of the manuscript.
 - [`functional_enrichment/`](functional_enrichment/README.md): STRING-based GO and KEGG enrichment for gene lists from 13 organisms, run in `dockerpjhuang/iwgcna:openblas_py`, with expected outputs.
 
 ## Availability and requirements
@@ -182,7 +182,7 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 The code in this repository is released under the [MIT licence](LICENSE). Data bundled with the application or used by the analyses keep their own terms:
 
 - STRING (protein–protein interactions, enrichment): CC BY 4.0, <https://string-db.org>
-- GEO GSE15459 (demo data): <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15459>
+- GEO GSE15459 (demo data): <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15459>. In the expression file distributed with the original study, spreadsheet software had turned 13 gene symbols into dates. The demo file restores them (1-Mar to 11-Mar → MARCH1 to MARCH11, 15-Sep → SEP15, 1-Dec → DEC1); expression values are unchanged.
 - ENCODE (benchmark input): ENCODE data use policy, <https://www.encodeproject.org/help/citing-encode/>
 - KEGG (KEGG.db in the images): KEGG licence, <https://www.kegg.jp/kegg/legal.html>
 - TrichDB (org.Tvaginalis.eg.db): <https://trichdb.org>

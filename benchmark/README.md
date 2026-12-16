@@ -6,7 +6,7 @@ reported in the manuscript:
 
 > Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. Manuscript in preparation.
 
-The summarized results are provided in Supplementary Table S3 of the manuscript.
+The summarized results are provided in Supplementary Table S1 of the manuscript.
 
 ## Folder structure
 
@@ -15,7 +15,7 @@ benchmark/
 ├── README.md                      This file
 ├── data/
 │   ├── WGCNA_TPM_gene_by_sample.tsv   Input matrix: 59,526 genes × 100 ENCODE RNA-seq samples (TPM)
-│   ├── sample_manifest.tsv            ENCODE file accessions and download URLs (Table S3c)
+│   ├── sample_manifest.tsv            ENCODE file accessions and download URLs (Table S1d)
 │   ├── SHA256SUMS                     Checksum of the input matrix
 │   ├── encode_raw/                    Downloaded ENCODE files (created by build_input_matrix.sh; not tracked)
 │   └── README.md
@@ -25,9 +25,9 @@ benchmark/
 │   ├── pywgcna_benchmark.py           PyWGCNA benchmark, one run
 │   ├── peak_memory.py                 Records peak memory of a run inside the container
 │   ├── summarize_results.R            Mean and SD per tool and gene-set size
-│   ├── make_table_s3.py               Builds Supplementary Table S3 (Excel) from results/
+│   ├── make_table_s1.py               Builds Supplementary Table S1 (Excel) from results/
 │   ├── plot_figure2.R                 Draws Figure 2 (runtime, speedup, peak memory) from results/
-│   └── templates/                     Layout and styles of Supplementary Table S3
+│   └── templates/                     Layout and styles of Supplementary Table S1
 ├── run/
 │   └── run_benchmark.sh               Launcher: runs every tool, gene-set size and replicate
 ├── containers/
@@ -158,15 +158,15 @@ nproc
      dockerpjhuang/iwgcna:refblas Rscript scripts/summarize_results.R
    ```
 
-6. Build Supplementary Table S3 (needs Python 3 with `openpyxl`, `pip install openpyxl`):
+6. Build Supplementary Table S1 (needs Python 3 with `openpyxl`, `pip install openpyxl`):
 
    ```bash
-   python3 scripts/make_table_s3.py        # writes results/Supplementary_Table_S3.xlsx
+   python3 scripts/make_table_s1.py        # writes results/Supplementary_Table_S1.xlsx
    ```
 
-   S3a: mean ± SD of total runtime and peak memory, and speedup vs WGCNA, per software and
-   gene-set size; S3b: every replicate; S3c: the ENCODE files used; S3d: mean ± SD of each
-   timed stage (preprocessing, soft threshold, network), selected power and number of modules.
+   S1a: mean ± SD of total runtime and peak memory, and speedup vs WGCNA, per software and
+   gene-set size; S1b: every replicate; S1c: mean ± SD of each timed stage (preprocessing,
+   soft threshold, network), selected power and number of modules; S1d: the ENCODE files used.
 
 7. Draw Figure 2 (600 dpi TIFF with LZW compression, plus PDF and PNG):
 
@@ -176,7 +176,7 @@ nproc
    ```
 
    (A) total runtime (log2 seconds), (B) speedup relative to R WGCNA, (C) peak memory
-   (GiB, mean ± SD). Values are the same means as in Supplementary Table S3a.
+   (GiB, mean ± SD). Values are the same means as in Supplementary Table S1a.
 
 The launcher can be run from any directory. Runs already recorded as successful are
 skipped, so an interrupted launcher can be restarted. Outputs:
@@ -184,14 +184,14 @@ skipped, so an interrupted launcher can be restarted. Outputs:
 | File | Content |
 | --- | --- |
 | `results/<tool>/timings.csv` | Per run: stage wall-clock and CPU times, selected power, number of modules, gene/sample ID checksums, software and BLAS versions |
-| `results/<tool>/memory.csv` | Per run: peak RSS (kB), container peak memory (kB), wall time, exit status |
+| `results/<tool>/memory.csv` | Per run: peak RSS (KiB), container peak memory (KiB), wall time, exit status |
 | `results/<tool>/environment.txt` | Host CPU and memory, Docker version, image ID and digest of each launch |
 | `results/<tool>/logs/` | One log per run |
 | `results/<tool>/audit/` | Selected gene and sample IDs, soft-threshold tables, module sizes |
-| `results/summary.csv` | Mean and SD per tool and gene-set size (Supplementary Table S3) |
+| `results/summary.csv` | Mean and SD per tool and gene-set size (Supplementary Table S1) |
 | `results/all_runs.csv` | Every run, timings joined with memory |
 | `results/gene_set_check.csv` | Whether all tools used the same genes at each size |
-| `results/Supplementary_Table_S3.xlsx` | Supplementary Table S3a–d |
+| `results/Supplementary_Table_S1.xlsx` | Supplementary Table S1a–d |
 | `results/Figure2.tiff` (`.pdf`, `.png`) | Figure 2 |
 
 ## Data availability
