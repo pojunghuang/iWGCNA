@@ -1,12 +1,14 @@
 # iWGCNA
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25272037.svg)](https://doi.org/10.5281/zenodo.25272037)
+
 **iWGCNA** is a web platform for integrative weighted gene co-expression network analysis (WGCNA). It is built on R WGCNA with an optimized BLAS library and adds module–trait analysis, hub-gene detection and multi-species functional enrichment.
 
 This repository contains the code, Docker images and data for iWGCNA, described in the manuscript:
 
 > Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a web-based platform for accelerated and integrative gene co-expression network analysis. Manuscript submitted.
 
-The version described in the manuscript is release **v1.1.0** (Docker image `dockerpjhuang/iwgcna:1.1.0`).
+The version described in the manuscript is release **v1.1.0** (Docker image `dockerpjhuang/iwgcna:1.1.0`), archived on Zenodo at [doi:10.5281/zenodo.25272037](https://doi.org/10.5281/zenodo.25272037).
 
 It contains:
 
@@ -174,6 +176,7 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 - **Project name:** iWGCNA
 - **Project home page:** <https://github.com/pojunghuang/iWGCNA>
 - **Version:** v1.1.0
+- **Archived version:** Zenodo, [doi:10.5281/zenodo.25272037](https://doi.org/10.5281/zenodo.25272037)
 - **Docker images:** <https://hub.docker.com/r/dockerpjhuang/iwgcna>
 - **Operating system(s):** platform independent (Docker); images are built for linux/amd64
 - **Programming languages:** R, Python, Bash
