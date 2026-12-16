@@ -4,7 +4,9 @@
 
 This repository contains the code, Docker images and data for iWGCNA, described in the manuscript:
 
-> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. Manuscript in preparation.
+> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a web-based platform for accelerated and integrative gene co-expression network analysis. Manuscript submitted.
+
+The version described in the manuscript is release **v1.1.0** (Docker image `dockerpjhuang/iwgcna:1.1.0`).
 
 It contains:
 
@@ -58,7 +60,7 @@ logs/                      build logs of the published images
 
 | Image | Purpose | Contents | BLAS / LAPACK |
 |---|---|---|---|
-| `dockerpjhuang/iwgcna` (`:latest`) | Web application | `openblas_py` + iWGCNA Shiny app and its data; starts the app on port 3838 | OpenBLAS 0.3.31 (pthread) |
+| `dockerpjhuang/iwgcna:1.1.0` (also `:latest`) | Web application | `openblas_py` + iWGCNA Shiny app and its data; starts the app on port 3838 | OpenBLAS 0.3.31 (pthread) |
 | `dockerpjhuang/iwgcna:openblas_py` | Benchmark, functional enrichment | R 4.5.2, 375 pinned R packages, Python 3.13, PyWGCNA 2.2.1 | OpenBLAS 0.3.31 (pthread), shared by R and numpy |
 | `dockerpjhuang/iwgcna:refblas` | Benchmark | R 4.5.2, the same 375 R packages, no Python | Reference BLAS/LAPACK 3.12.1 (netlib) |
 
@@ -66,7 +68,7 @@ Digests of the images used in the manuscript:
 
 | Image | Digest |
 |---|---|
-| `dockerpjhuang/iwgcna:latest` | `sha256:2f489fb6e6ace57e88e7b6baaaec19546d42cc39dd1930fe462099f4162ee6b5` |
+| `dockerpjhuang/iwgcna:1.1.0` | `sha256:2f489fb6e6ace57e88e7b6baaaec19546d42cc39dd1930fe462099f4162ee6b5` |
 | `dockerpjhuang/iwgcna:openblas_py` | `sha256:3478340767d52cdc56a471e8a12c5f46c0959730bb0edd9c74e73dc2e827ded7` |
 | `dockerpjhuang/iwgcna:refblas` | `sha256:5695e3cf233c10adc79ef9d1c08b18266647ed99a2cfc938b70b4602b6a73412` |
 
@@ -171,6 +173,7 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 
 - **Project name:** iWGCNA
 - **Project home page:** <https://github.com/pojunghuang/iWGCNA>
+- **Version:** v1.1.0
 - **Docker images:** <https://hub.docker.com/r/dockerpjhuang/iwgcna>
 - **Operating system(s):** platform independent (Docker); images are built for linux/amd64
 - **Programming languages:** R, Python, Bash
