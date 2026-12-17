@@ -1,6 +1,6 @@
 # iWGCNA
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25272037.svg)](https://doi.org/10.5281/zenodo.25272037)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25272036.svg)](https://doi.org/10.5281/zenodo.25272036)
 
 **iWGCNA** is a web platform for integrative weighted gene co-expression network analysis (WGCNA). It is built on R WGCNA with an optimized BLAS library and adds module–trait analysis, hub-gene detection and multi-species functional enrichment.
 
@@ -8,7 +8,7 @@ This repository contains the code, Docker images and data for iWGCNA, described 
 
 > Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a web-based platform for accelerated and integrative gene co-expression network analysis. Manuscript submitted.
 
-The version described in the manuscript is release **v1.1.0** (Docker image `dockerpjhuang/iwgcna:1.1.0`), archived on Zenodo at [doi:10.5281/zenodo.25272037](https://doi.org/10.5281/zenodo.25272037).
+The version described in the manuscript is release **v1.1.1** (Docker image `dockerpjhuang/iwgcna:1.1.0`), archived on Zenodo at [doi:10.5281/zenodo.25272036](https://doi.org/10.5281/zenodo.25272036) (this DOI covers all versions). Release v1.1.1 adds the demo input files to the repository; the application code and the Docker images are the same as in v1.1.0.
 
 It contains:
 
@@ -37,7 +37,7 @@ build.sh                   builds all images: ./build.sh [all|refblas|openblas|o
 app/                       iWGCNA Shiny application        -> dockerpjhuang/iwgcna:latest
   Dockerfile
   Rprofile.site              shiny.port = 3838, shiny.host = 0.0.0.0
-  fetch_app_data.sh          restores Demo/ and stringdb/ (not stored in git)
+  fetch_app_data.sh          restores the large files of Demo/ and stringdb/ (not in git)
   iWGCNA/                    app.R, UI/, Server/, www/
     DATA_SHA256SUMS          checksums of Demo/ and stringdb/
 r_env/                     R environment (build context shared by both BLAS variants)
@@ -160,7 +160,9 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 
 | Path | Size | In git | Contents |
 |---|---|---|---|
-| `app/iWGCNA/Demo/` | 3.4 GB | no | GSE15459 expression matrix and traits (GEO), precomputed demo results (`demo_*.RDS`) |
+| `app/iWGCNA/Demo/GSE15459.tsv` | 36 MB | yes | demo input: normalized expression of 21,653 genes in 192 gastric tumors (GEO GSE15459) |
+| `app/iWGCNA/Demo/GSE15459_trait.csv` | 5 KB | yes | demo input: clinical traits of the 192 samples (subtype, age, gender, Lauren classification, stage) |
+| `app/iWGCNA/Demo/demo_*.RDS` | 3.4 GB | no | precomputed demo results |
 | `app/iWGCNA/stringdb/` | 862 MB | no | STRING v11.5, v12.0 and v12.5 identifier maps and protein–protein interaction tables for 14 organisms (`<taxid>_<version>_map.RDS`, `<taxid>_<version>_<score>_ppi.RDS`) |
 | `app/iWGCNA/www/` | 3.1 MB | yes | images and styles of the web interface |
 
@@ -175,8 +177,8 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 
 - **Project name:** iWGCNA
 - **Project home page:** <https://github.com/pojunghuang/iWGCNA>
-- **Version:** v1.1.0
-- **Archived version:** Zenodo, [doi:10.5281/zenodo.25272037](https://doi.org/10.5281/zenodo.25272037)
+- **Version:** v1.1.1
+- **Archived version:** Zenodo, [doi:10.5281/zenodo.25272036](https://doi.org/10.5281/zenodo.25272036)
 - **Docker images:** <https://hub.docker.com/r/dockerpjhuang/iwgcna>
 - **Operating system(s):** platform independent (Docker); images are built for linux/amd64
 - **Programming languages:** R, Python, Bash

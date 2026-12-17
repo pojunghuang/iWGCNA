@@ -10,7 +10,10 @@ __pycache__/
 
 # Large application data (4.3 GB). It is bundled in the dockerpjhuang/iwgcna image and
 # can be restored with app/fetch_app_data.sh; checksums are in app/iWGCNA/DATA_SHA256SUMS.
-app/iWGCNA/Demo/
+# The two demo input files (expression matrix and clinical traits) are kept in git.
+app/iWGCNA/Demo/*
+!app/iWGCNA/Demo/GSE15459.tsv
+!app/iWGCNA/Demo/GSE15459_trait.csv
 app/iWGCNA/stringdb/
 
 # Working folder of the app (one subfolder per analysis session)

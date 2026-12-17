@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Restores the large data folders of the iWGCNA app that are not stored in git:
-#   app/iWGCNA/Demo/      GSE15459 demo data and precomputed demo results (3.4 GB)
+#   app/iWGCNA/Demo/      precomputed demo results (3.4 GB); the two GSE15459 input files are in git
 #   app/iWGCNA/stringdb/  STRING protein-protein interaction tables (0.9 GB)
 #
 # They are copied out of the published web-application image and checked against
