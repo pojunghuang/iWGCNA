@@ -69,7 +69,7 @@ bs4Dash::tabItem(
                 )
               ),
               div(id = "upload_ui", uiOutput("exp_file_ui")),
-              tags$p(class = "analysis-hint", "Accepted formats: .txt, .tsv and .csv. Maximum file size: 30 MB.")
+              tags$p(class = "analysis-hint", "Accepted formats: .txt, .tsv and .csv. Maximum file size: 50 MB.")
             ),
             shinyjs::hidden(div(
               id = "run_ui",

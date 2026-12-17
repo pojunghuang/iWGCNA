@@ -39,7 +39,7 @@ tabItem(
                   uiOutput("inter_upload_ui"),
                   tags$p(
                     class = "analysis-hint",
-                    "The first column must contain sample names matching the expression matrix. Subsequent columns contain traits. Accepted formats: .txt, .tsv and .csv; maximum file size: 30 MB."
+                    "The first column must contain sample names matching the expression matrix. Subsequent columns contain traits. Accepted formats: .txt, .tsv and .csv; maximum file size: 50 MB."
                   ),
                   tags$p(
                     class = "analysis-hint",
