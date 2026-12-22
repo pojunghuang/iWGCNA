@@ -4,9 +4,9 @@ This folder of the [iWGCNA repository](../README.md) contains the code, input da
 benchmark (runtime and peak memory) of **WGCNA**, **PyWGCNA** and **iWGCNA**
 reported in the manuscript:
 
-> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a high-performance platform for integrative gene co-expression network analysis. Manuscript in preparation.
+> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a web server for accelerated co-expression network analysis with integrated hub gene prioritization and multi-module enrichment. Manuscript submitted.
 
-The summarized results are provided in Supplementary Table S1 of the manuscript.
+The summarized results are provided in Supplementary Table S2a–c and Supplementary Fig. S1 of the manuscript. The scripts and output files below keep their earlier names: "Figure 2" is Supplementary Fig. S1, "Supplementary Table S1a–c" is Supplementary Table S2a–c, and "Table S1d" (the list of ENCODE files) is `data/sample_manifest.tsv`.
 
 ## Folder structure
 

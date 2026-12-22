@@ -6,7 +6,7 @@
 
 This repository contains the code, Docker images and data for iWGCNA, described in the manuscript:
 
-> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a web-based platform for accelerated and integrative gene co-expression network analysis. Manuscript submitted.
+> Mu-Yun Xu, Sin-Hong Shih, Ching-Hsuan Lin, Pei-Yun Chen, Yi-Chun Chen, Cheng-Chi Yang, Chi-Ching Lee, Yuan-Ming Yeh, Wei-Hung Cheng, Po-Jung Huang. iWGCNA: a web server for accelerated co-expression network analysis with integrated hub gene prioritization and multi-module enrichment. Manuscript submitted.
 
 The version described in the manuscript is release **v1.1.1** (Docker image `dockerpjhuang/iwgcna:1.1.0`), archived on Zenodo at [doi:10.5281/zenodo.25272036](https://doi.org/10.5281/zenodo.25272036) (this DOI covers all versions). Release v1.1.1 adds the demo input files to the repository; the application code and the Docker images are the same as in v1.1.0.
 
@@ -14,7 +14,7 @@ It contains:
 
 - the source code of the iWGCNA Shiny web application;
 - the Dockerfiles and lock files that rebuild the three published Docker images;
-- the computational benchmark of WGCNA, PyWGCNA and iWGCNA (Figure 2, Supplementary Table S1);
+- the computational benchmark of WGCNA, PyWGCNA and iWGCNA (Supplementary Fig. S1, Supplementary Table S2);
 - the cross-species functional enrichment validation (13 organisms).
 
 ## Quick start
@@ -26,6 +26,34 @@ docker run --rm -p 3838:3838 dockerpjhuang/iwgcna
 ```
 
 Then open <http://localhost:3838>. The image is about 6.6 GB to download.
+
+## Run the demo
+
+The demo reanalyses the gastric cancer dataset GSE15459 (192 tumours, 21,653 genes) following Liu *et al.* (2024), *J Cancer* 15:3284–96. The input files are in [`app/iWGCNA/Demo/`](app/iWGCNA/Demo):
+
+- `GSE15459.tsv`: normalized expression matrix; first column gene symbols, one column per sample (GSM IDs).
+- `GSE15459_trait.csv`: clinical traits of the samples (subtype, age, gender, Lauren classification, stage).
+
+Start the application (Quick start above) or open the public server at <https://shiny.cgu.edu.tw/app/iWGCNA>, then:
+
+1. **Home**: click **Run example analysis**. The demo expression data are loaded on the *1. Data Upload* page (normalized values, *Homo sapiens*). Click **STEP 2. Preprocessing**.
+2. **2. Preprocessing**: keep the defaults (input values, no low-expression filtering, all genes) and click **Apply Preprocessing**. In the sample clustering tree, select the outlier **GSM387791** and click **Apply Removal**; 191 samples remain. Click **STEP 3. Network Construction**.
+3. **3. Network Construction and Gene Module Detection**: keep the unsigned network and click **Evaluate Soft-Threshold Power**. With β = 10, minimum module size 30 and merge cut height 0.25 (the demo defaults, as in the published study), click **Construct Network**. With these settings the precomputed demo results are loaded instead of being recomputed. Click **STEP 4. Gene Module-Trait Association**.
+4. **4. Module-Trait Association**: the demo traits are loaded automatically. Click **STEP 4b. Association Heatmap**, then **STEP 5. Hub Gene Identification**.
+5. **5. Hub Gene Identification**: with module **salmon**, trait **Stage**, |MM| ≥ 0.8 and |GS| ≥ 0.2, click **Generate MM–GS Plot**; repeat with module **darkred**. Then open **Hub Gene Networks**, keep the defaults (top 15% kWithin, STRING 11.5 with score ≥ 900, top 15% PPI degree) and click **Generate Hub Gene Network**; select the **Connectivity vs PPI degree** view. Click **STEP 6. Functional Enrichment Analysis**.
+6. **6. Functional Enrichment Analysis**: with modules salmon and darkred, GO (BP, MF, CC) and KEGG, click **Run Enrichment Analysis**.
+
+Expected output:
+
+| Step | Result |
+|---|---|
+| Network construction | 26 gene modules (excluding grey) |
+| Module–trait association (Stage) | salmon r = 0.19 (*P* = 0.0096); darkred r = −0.18 (*P* = 0.013) |
+| MM–GS screening | 12 hub genes in salmon and 2 in darkred (FBXL13, TMED6): all 14 hub genes reported by Liu *et al.* |
+| Connectivity vs PPI degree | 7 genes in the top 15% of both: C1QA, C1QB, C1QC, FCER1G, HCK, ITGB2, TYROBP |
+| Functional enrichment | module expression heatmaps with their GO and KEGG terms in one figure; 27 of 30 GO terms and 18 of 19 KEGG pathways of the original study are recovered |
+
+Every plot and table can be downloaded from the page where it is shown. The **Tutorial** page of the application describes each step and its options.
 
 ## Repository layout
 
@@ -170,7 +198,7 @@ PyWGCNA 2.2.1 does not cap its dependency versions; with pandas 3.x or numpy 2.5
 
 ## Benchmark and functional enrichment validation
 
-- [`benchmark/`](benchmark/README.md): runtime and peak memory of R WGCNA (reference BLAS), PyWGCNA and iWGCNA on 2,000–30,000 genes from 100 ENCODE RNA-seq samples, 3 replicates each. Produces Figure 2 and Supplementary Table S1 of the manuscript.
+- [`benchmark/`](benchmark/README.md): runtime and peak memory of R WGCNA (reference BLAS), PyWGCNA and iWGCNA on 2,000–30,000 genes from 100 ENCODE RNA-seq samples, 3 replicates each. Produces Supplementary Fig. S1 and Supplementary Table S2 of the manuscript; the scripts and output files keep their earlier names (Figure 2, Supplementary Table S1).
 - [`functional_enrichment/`](functional_enrichment/README.md): STRING-based GO and KEGG enrichment for gene lists from 13 organisms, run in `dockerpjhuang/iwgcna:openblas_py`, with expected outputs.
 
 ## Availability and requirements
